@@ -33,7 +33,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Is free setup really included with Pro?',
     answer:
-      'Yes, with both yearly plans (not with the monthly one). <a href="/setup/">Free setup</a> means we install Pro, match the gallery design to your website, set up your categories, add up to 10 cases as drafts and hold one 30-minute call. You never send us passwords, licence keys or patient photos — you turn on temporary, narrow access (“Allow setup help”) inside the plugin and photos stay on your own site.',
+      'Yes, with both yearly plans (not with the monthly one). <a href="/setup/">Free setup</a> means we check that Pro works well on your site, match the gallery design to your website, set up your categories, add up to 10 cases as drafts and hold one 30-minute call. You never send us passwords, licence keys or patient photos — you turn on temporary, narrow access (“Allow setup help”) inside the plugin and photos stay on your own site.',
   },
   {
     question: 'Can I see it working before I install anything?',

@@ -40,7 +40,7 @@ export const comparisonRows: ComparisonRow[] = [
   { feature: 'Image annotations with a “What to notice” tour', free: false, proGallery: true, proPhotoApp: true },
   { feature: 'Booking button in the case window', free: false, proGallery: true, proPhotoApp: true },
   { feature: 'Setup wizard and ready-to-publish checks', free: false, proGallery: true, proPhotoApp: true },
-  { feature: 'Free setup (install, design match, up to 10 cases)', free: false, proGallery: true, proPhotoApp: true },
+  { feature: 'Free setup (design match, categories, up to 10 cases)', free: false, proGallery: true, proPhotoApp: true },
   { feature: 'Guided Photo app for clinic phones (live match guide, offline queue, privacy lock)', free: false, proGallery: false, proPhotoApp: true },
   { feature: 'Gallery photographer role and device pairing in wp-admin', free: false, proGallery: false, proPhotoApp: true },
   { feature: 'Email support and plugin updates while active', free: false, proGallery: true, proPhotoApp: true },
@@ -48,7 +48,7 @@ export const comparisonRows: ComparisonRow[] = [
 
 // Rows where the value is a number or word rather than a tick.
 export const comparisonOverrides: Record<string, { free: string; proGallery: string; proPhotoApp: string }> = {
-  'Free setup (install, design match, up to 10 cases)': { free: '—', proGallery: 'Included', proPhotoApp: 'Yearly plan' },
+  'Free setup (design match, categories, up to 10 cases)': { free: '—', proGallery: 'Included', proPhotoApp: 'Yearly plan' },
   'Number of cases': { free: 'Up to 12', proGallery: 'Unlimited', proPhotoApp: 'Unlimited' },
   'Number of categories': { free: 'Up to 4', proGallery: 'Unlimited', proPhotoApp: 'Unlimited' },
   'Category styles': { free: '4', proGallery: '12', proPhotoApp: '12' },

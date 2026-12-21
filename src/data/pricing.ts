@@ -48,7 +48,7 @@ export const plans: Plan[] = [
     blurb: 'Unlimited cases, every gallery layout and photo protection — with free setup included.',
     features: [
       'Everything in Free, plus:',
-      'Free setup included (install, design match, up to 10 cases)',
+      'Free setup included (design match, categories, up to 10 cases)',
       'Unlimited cases, categories and photo pairs',
       'Live map, Someone like you and Scroll story',
       'Eleven more layouts, six ways to compare photos and six design templates',
@@ -83,7 +83,7 @@ export const plans: Plan[] = [
     badge: 'Recommended',
     features: [
       `Everything in ${p.proGallery.name}, plus:`,
-      'Free setup with the yearly plan (install, design match, up to 10 cases)',
+      'Free setup with the yearly plan (design match, categories, up to 10 cases)',
       'Guided Photo app on iPhone, iPad and Android phones',
       'Live before-photo overlay and alignment score so after shots match',
       'Six built-in photo sets: Face, Smile, Nose, Body, Hair and Skin',
