@@ -66,6 +66,6 @@ Annotations pair naturally with the rest of the Pro toolkit — [multiple image 
 
 > ### Ready to guide every visitor's eye?
 >
-> Image annotations are included in **MBA Gallery Pro** — a one-time $99 lifetime license with a 30-day money-back guarantee.
+> Image annotations are included in **MBA Gallery Pro** — starting at $149/year with free setup included and a 30-day money-back guarantee.
 >
 > [See pricing](/pricing/) · [View the live demos](/demo/)

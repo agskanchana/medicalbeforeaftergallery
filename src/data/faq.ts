@@ -1,26 +1,39 @@
-// FAQ for free 1.5.0 and Pro 1.6.0, written from the readmes and the plugin code.
+// FAQ written from the readmes and the plugin code.
 // Answers are plain text or inline HTML; rendered into an accordion and FAQPage JSON-LD.
+import { site } from './site';
 
 export interface FaqItem {
   question: string;
   answer: string;
 }
 
+const p = site.pricing;
+
 export const faqItems: FaqItem[] = [
   {
     question: 'What’s the difference between the free plugin and Pro?',
     answer:
-      'The free plugin gives you a working gallery: the comparison slider with Slider, Before and After views, side-by-side, hover-reveal or refined cards, doctor cards, four category styles, a category manager, image cropping and a brand colour — for up to 12 cases and 4 categories. Pro removes those limits and adds the live map, Someone like you and the scroll story, more photo pairs per case, eleven more layouts, eight more category styles with icons, the Cinema, Drawer, Comparison desk and Case story windows, progress timelines, the single-case embed, carousel and body map, treatment hub, concern-first and doctor pages, compare two cases, filters and search, design templates, watermarks, the sensitive-content notice, a setup wizard and ready-to-publish checks. The <a href="/features/#comparison">comparison table</a> lists everything.',
+      `The free plugin gives you a working gallery: the comparison slider with Slider, Before and After views, side-by-side, hover-reveal or refined cards, doctor cards, four category styles, a category manager, image cropping and a brand colour — for up to 12 cases and 4 categories. ${p.proGallery.name} removes those limits and adds the live map, Someone like you and the scroll story, more photo pairs per case, eleven more layouts, eight more category styles with icons, the Cinema, Drawer, Comparison desk and Case story windows, progress timelines, the single-case embed, carousel and body map, treatment hub, concern-first and doctor pages, compare two cases, filters and search, design templates, watermarks, the sensitive-content notice, a setup wizard, ready-to-publish checks and <a href="/setup/">free setup</a>. ${p.proPhotoApp.name} adds the guided <a href="/photo-app/">Photo app</a> for clinic phones. The <a href="/features/#comparison">comparison table</a> lists everything.`,
   },
   {
     question: 'Do I need the free plugin to use Pro?',
     answer:
-      'Yes. Pro is an add-on to the free “Medical Before After Gallery” plugin, which must be installed and active. Pro 1.6.0 works with free 1.3.2 and newer; doctor cards, filtering by doctor, the per-gallery shortcode options and the Design screens need free 1.5.0 or newer, so update both together.',
+      'Yes. Pro is an add-on to the free “Medical Before After Gallery” plugin, which must be installed and active. Update both plugins together so all features stay in sync.',
   },
   {
     question: 'How much does Pro cost?',
     answer:
-      'Pro is a one-time payment of $99 for a lifetime license, which includes updates. There’s no subscription, and it’s backed by a 30-day money-back guarantee.',
+      `The free plugin is $0 on WordPress.org. <strong>${p.proGallery.name}</strong> is $${p.proGallery.annual}/year. <strong>${p.proPhotoApp.name}</strong> (recommended) is $${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year. Yearly plans include <a href="/setup/">free setup</a>, and every Pro plan has a ${p.guaranteeDays}-day money-back guarantee. People who bought the $${p.legacyLifetimePrice} lifetime licence keep everything, including the Photo app and updates.`,
+  },
+  {
+    question: 'How do I cancel, and what happens when a plan ends?',
+    answer:
+      'You can cancel auto-renewal at any time from your Freemius customer portal (linked in your purchase email) or from the Account screen inside WordPress, and your plan stays active until the end of the paid period. If a plan ends and Pro stays installed, <strong>nothing is deleted and patient photo protection stays on</strong>: watermarked copies keep serving (bare originals are not exposed while watermarking is on), the sensitive-content cover and consent notice stay active, and “Protect the originals” stays on using your saved settings. Pro layouts, embeds, admin tools, updates and the Photo app stop, and the free plugin’s 12-case / 4-category limits apply again until you renew (your extra cases stay saved in WordPress). Photos waiting to upload on a paired phone stay in the phone’s queue rather than being erased.',
+  },
+  {
+    question: 'Is free setup really included with Pro?',
+    answer:
+      'Yes, with both yearly plans (not with the monthly one). <a href="/setup/">Free setup</a> means we install Pro, match the gallery design to your website, set up your categories, add up to 10 cases as drafts and hold one 30-minute call. You never send us passwords, licence keys or patient photos — you turn on temporary, narrow access (“Allow setup help”) inside the plugin and photos stay on your own site.',
   },
   {
     question: 'Can I see it working before I install anything?',
@@ -65,7 +78,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Are there server requirements?',
     answer:
-      'WordPress 5.0 or newer and PHP 7.4 or newer. Cropping and watermarks need the GD or Imagick image library, which most hosts include; the plugin tells you which one it found. “Protect the originals” blocks the original files on Apache and LiteSpeed; on nginx or IIS the media API, attachment pages and image tags are still covered, but the files stay reachable by their exact address.',
+      'WordPress 5.0 or newer and PHP 7.4 or newer. Cropping and watermarks need the GD or Imagick image library, which most hosts include; the plugin tells you which one it found. “Protect the originals” blocks the original files on Apache and LiteSpeed; on nginx or IIS the media API, attachment pages and image tags are still covered, but the files stay reachable by their exact address. The Photo app requires HTTPS on your WordPress site.',
   },
   {
     question: 'Which practices is it for?',
@@ -75,6 +88,6 @@ export const faqItems: FaqItem[] = [
   {
     question: 'What happens to my cases if I deactivate Pro or delete the plugin?',
     answer:
-      'Your cases and categories stay. Without Pro the gallery goes back to the free plugin’s features and its limits of 12 cases and 4 categories. Deleting the free plugin keeps your cases too, unless you first tick “Also delete all cases, categories and their images” under Data &amp; Uninstall.',
+      'Your cases, categories and settings stay. If you deactivate Pro, the gallery goes back to the free plugin’s features and limits (12 cases and 4 categories) — note that deactivating Pro also turns off Pro’s watermark serving and sensitive-content notice, whereas leaving Pro active after a plan ends keeps those visitor-facing photo protections running. Deleting the free plugin keeps your cases too, unless you first tick “Also delete all cases, categories and doctors” under Data &amp; Uninstall.',
   },
 ];

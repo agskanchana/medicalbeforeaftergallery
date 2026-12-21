@@ -1,0 +1,370 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+
+const included = [
+  {
+    icon: 'fa-solid fa-plug',
+    title: 'Plugin installation',
+    body: 'We install and configure Pro alongside the free plugin on your WordPress site and check image library and protection settings.',
+  },
+  {
+    icon: 'fa-solid fa-swatchbook',
+    title: 'Design matched to your website',
+    body: 'Layout, card style, category navigation, case window and brand colours matched cleanly to your clinic’s theme.',
+  },
+  {
+    icon: 'fa-solid fa-folder-tree',
+    title: 'Categories set up',
+    body: 'Your treatments and body areas organised into clear categories with icons or category tiles.',
+  },
+  {
+    icon: 'fa-solid fa-images',
+    title: 'Up to 10 cases arranged',
+    body: 'Up to 10 before and after cases arranged as drafts on your own site, ready for your clinic to confirm patient consent and publish.',
+  },
+  {
+    icon: 'fa-solid fa-video',
+    title: 'One 30-minute call',
+    body: 'A handover walkthrough with you or your staff so adding new cases, watermarks or pairing clinic phones feels simple.',
+  },
+];
+
+const steps = [
+  {
+    num: '1',
+    title: 'Send your setup request',
+    body: 'Fill in the short form below with your contact details, clinic website, areas treated, preferred call time and any style wishes.',
+  },
+  {
+    num: '2',
+    title: 'Add your photos on your own site',
+    body: 'In WordPress, open Pro’s Free setup screen and add your before/after pairs directly on your clinic’s own site. They stay as private drafts that only staff can see — nothing passes through our website or email.',
+  },
+  {
+    num: '3',
+    title: 'Turn on “Allow setup help”',
+    body: 'Inside the plugin, switch on “Allow setup help” for 3, 7 or 14 days and share the one-time sign-in link. It creates a narrow helper account that can only touch gallery cases, categories, doctors, design settings and placing the gallery on your chosen page.',
+  },
+  {
+    num: '4',
+    title: '30-minute handover and go live',
+    body: 'We match the gallery to your website, organise your categories and up to 10 draft cases, and walk through everything on a 30-minute call. Your clinic confirms patient consent and publishes; temporary access ends automatically.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Free setup with Pro — Medical Before After Gallery',
+  description:
+    'Every yearly MBA Gallery Pro plan includes free setup: plugin installation, design matched to your website, categories, up to 10 draft cases and one 30-minute call — without sharing passwords or patient photos.',
+  url: `${site.url}/setup/`,
+  publisher: { '@id': `${site.url}/#organization` },
+};
+---
+
+<BaseLayout
+  title="Free setup with Pro"
+  description="Every yearly MBA Gallery Pro plan includes free setup: install, design matched to your website, categories, up to 10 cases and one 30-minute call. No passwords, licence keys or patient photos sent to us."
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow"><i class="fa-solid fa-handshake-angle" aria-hidden="true"></i> Included with yearly Pro plans</span>
+      <h1>Free setup <span class="grad">with Pro</span></h1>
+      <p class="lead">
+        Buy {site.pricing.proGallery.name} or {site.pricing.proPhotoApp.name} for a year and we help you launch a
+        clean gallery that fits your clinic’s website — without ever asking for an administrator password or patient
+        photos by email.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#request-setup">Request free setup</a>
+        <a class="btn btn-secondary btn-lg" href="/pricing/">See Pro plans</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT IS INCLUDED ============ -->
+  <section class="section" id="included">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What’s included</span>
+        <h2>Everything you need to go live cleanly</h2>
+        <p>Included once with either yearly plan at no extra charge. The monthly plan does not include it.</p>
+      </div>
+
+      <ul class="included-grid">
+        {
+          included.map((item) => (
+            <li class="inc-card card">
+              <div class="inc-icon" aria-hidden="true"><i class={item.icon}></i></div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ FOUR STEPS ============ -->
+  <section class="section section-soft" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Four steps — safe from start to finish</h2>
+        <p>You keep control of your site, your users and every patient photo the whole time.</p>
+      </div>
+
+      <ol class="steps-grid">
+        {
+          steps.map((s) => (
+            <li class="step-card card">
+              <span class="step-badge" aria-hidden="true">{s.num}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ REQUEST FORM ============ -->
+  <section class="section" id="request-setup">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Request setup</span>
+        <h2>Tell us about your clinic</h2>
+        <p>Already bought a yearly plan? Send your details below and we’ll reply to confirm a time.</p>
+      </div>
+
+      <div class="setup-grid">
+        <aside class="safety-aside">
+          <div class="safety-card card">
+            <div class="safety-head">
+              <span class="safety-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+              <h3>No passwords, licence keys or photos here</h3>
+            </div>
+            <p>
+              This form has no file upload and never asks for your WordPress login, licence key or patient images.
+            </p>
+            <ul class="safety-list">
+              <li>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                <span>
+                  <strong>Access from inside the plugin:</strong> You grant access using <strong>“Allow setup help”</strong>
+                  in Pro — a narrow temporary account limited to gallery cases, categories, doctors, design settings
+                  and placing the gallery on your chosen page.
+                </span>
+              </li>
+              <li>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                <span>
+                  <strong>Ends by itself:</strong> Temporary access expires automatically after 3, 7 or 14 days, and
+                  you can end it at any moment with one click or review every change it made.
+                </span>
+              </li>
+              <li>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                <span>
+                  <strong>Photos stay on your own site:</strong> Before and after photos are added directly on your
+                  clinic’s own WordPress site as drafts. Nothing is sent through our website, email or chat, and no
+                  case is published without your clinic confirming patient consent.
+                </span>
+              </li>
+            </ul>
+            <p class="safety-legal">
+              Read how we handle setup details in our <a href="/privacy/">Privacy Policy</a> and{' '}
+              <a href="/terms/">Terms of Service</a>.
+            </p>
+          </div>
+        </aside>
+
+        <div class="form-card card">
+          <ContactForm mode="setup" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background: var(--gradient-soft);
+    padding-block: clamp(2.75rem, 7vw, 4.5rem);
+    text-align: center;
+  }
+  .page-hero .lead {
+    max-width: 60ch;
+    margin: 1rem auto 0;
+  }
+  .grad {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.75rem;
+  }
+
+  .included-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+  .inc-card {
+    padding: 1.6rem;
+  }
+  .inc-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--primary-50);
+    color: var(--primary-dark);
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+  .inc-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.45rem;
+  }
+  .inc-card p {
+    color: var(--text-light);
+    font-size: 0.94rem;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+  .step-card {
+    padding: 1.75rem;
+  }
+  .step-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary-dark);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 0.9rem;
+  }
+  .step-card h3 {
+    font-size: 1.12rem;
+    margin-bottom: 0.5rem;
+  }
+  .step-card p {
+    color: var(--text-light);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .setup-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(1.75rem, 4.5vw, 3rem);
+    align-items: start;
+  }
+  .safety-card {
+    padding: 1.75rem;
+    background: var(--accent-50);
+    border-color: rgba(16, 185, 129, 0.25);
+  }
+  .safety-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .safety-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+  .safety-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #fff;
+    color: var(--accent-text);
+    font-size: 1.05rem;
+  }
+  .safety-head h3 {
+    font-size: 1.08rem;
+  }
+  .safety-card > p {
+    font-size: 0.93rem;
+    color: var(--text);
+  }
+  .safety-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 1.15rem;
+    font-size: 0.91rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .safety-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+  .safety-list i {
+    color: var(--accent-text);
+    margin-top: 0.3em;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .safety-legal {
+    margin-top: 1.2rem;
+    font-size: 0.86rem;
+    color: var(--text-light);
+  }
+  .safety-legal a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .form-card {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+  }
+  .form-card:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (max-width: 920px) {
+    .included-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .setup-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .included-grid,
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-cta .btn {
+      width: 100%;
+    }
+  }
+</style>

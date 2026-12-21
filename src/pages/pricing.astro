@@ -6,38 +6,61 @@ import Faq from '../components/Faq.astro';
 import { faqItems } from '../data/faq';
 import { site } from '../data/site';
 
+const p = site.pricing;
+
 // Pricing-relevant FAQs
 const pricingFaqs = faqItems.filter((f) =>
-  /cost|trial|free|renew|difference/i.test(f.question)
+  /cost|cancel|free setup|difference|deactivate/i.test(f.question)
 );
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: 'Medical Before After Gallery Pro',
-  description: 'Pro add-on for the Medical Before After Gallery WordPress plugin. Lifetime license, one-time payment.',
+  description: `Pro plans for the Medical Before After Gallery WordPress plugin: ${p.proGallery.name} ($${p.proGallery.annual}/year) and ${p.proPhotoApp.name} ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year). Free setup comes with yearly plans.`,
   brand: { '@type': 'Brand', name: site.name },
-  offers: {
-    '@type': 'Offer',
-    price: String(site.proPrice),
-    priceCurrency: site.currency,
-    availability: 'https://schema.org/InStock',
-    url: site.url + '/pricing/',
-  },
+  offers: [
+    {
+      '@type': 'Offer',
+      name: `${p.proGallery.name} (annual)`,
+      price: String(p.proGallery.annual),
+      priceCurrency: p.currency,
+      availability: 'https://schema.org/InStock',
+      url: site.url + '/pricing/',
+    },
+    {
+      '@type': 'Offer',
+      name: `${p.proPhotoApp.name} (annual)`,
+      price: String(p.proPhotoApp.annual),
+      priceCurrency: p.currency,
+      availability: 'https://schema.org/InStock',
+      url: site.url + '/pricing/',
+    },
+    {
+      '@type': 'Offer',
+      name: `${p.proPhotoApp.name} (monthly)`,
+      price: String(p.proPhotoApp.monthly),
+      priceCurrency: p.currency,
+      availability: 'https://schema.org/InStock',
+      url: site.url + '/pricing/',
+    },
+  ],
 };
 ---
 
 <BaseLayout
   title="Pricing"
-  description={`Medical Before After Gallery (MBA Gallery) is free on WordPress.org; Pro is a one-time $${site.proPrice} lifetime license with updates and a ${site.guaranteeDays}-day money-back guarantee.`}
+  description={`Medical Before After Gallery (MBA Gallery) pricing: Free on WordPress.org, ${p.proGallery.name} $${p.proGallery.annual}/year, and ${p.proPhotoApp.name} $${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year. Free setup with yearly plans and a ${p.guaranteeDays}-day money-back guarantee.`}
   jsonLd={jsonLd}
 >
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow">Pricing</span>
-      <h1>One-time pricing, <span class="grad">lifetime</span> value</h1>
+      <h1>Simple plans for <span class="grad">growing clinics</span></h1>
       <p class="lead">
-        Start free on WordPress.org. Pro is one payment for a lifetime license, updates included — no subscription.
+        Start free on WordPress.org. Choose {p.proGallery.name} for your website, or add the guided{' '}
+        <a href="/photo-app/">Photo app</a> for clinic phones. Yearly plans include{' '}
+        <a href="/setup/">free setup</a>, and every Pro plan has a {p.guaranteeDays}-day money-back guarantee.
       </p>
     </div>
   </section>
@@ -49,17 +72,64 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="section section-soft">
+  <section class="section section-soft" id="cancellation">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Free vs Pro</span>
+        <span class="eyebrow">Plain terms</span>
+        <h2>Cancelling, and what happens if a plan ends</h2>
+        <p>No surprises and no patient photos left unprotected if a card fails or you cancel.</p>
+      </div>
+
+      <div class="terms-grid">
+        <article class="terms-card card">
+          <h3><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i> How to cancel</h3>
+          <p>
+            Cancel auto-renewal anytime from your Freemius customer portal (the link is in your receipt email) or
+            from <strong>Medical Before After Gallery → Account</strong> inside WordPress. Your plan keeps working
+            until the end of the period you already paid for.
+          </p>
+        </article>
+
+        <article class="terms-card card">
+          <h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> What stays on</h3>
+          <ul>
+            <li>All your cases, photos, categories, doctors and saved settings stay in WordPress.</li>
+            <li>
+              <strong>Patient photo safety stays active</strong> (while Pro stays installed): watermarked copies keep
+              serving, bare originals are not exposed while watermarking is on, the sensitive-content cover and
+              consent notice stay on, and “Protect the originals” stays active.
+            </li>
+            <li>The free gallery keeps working (comparison slider, categories and doctor cards).</li>
+            <li>Photos waiting in a paired phone’s upload queue stay on the phone and are never deleted silently.</li>
+          </ul>
+        </article>
+
+        <article class="terms-card card">
+          <h3><i class="fa-solid fa-pause" aria-hidden="true"></i> What stops until you renew</h3>
+          <ul>
+            <li>
+              The free plugin’s 12-case and 4-category limits apply again on the public gallery and when adding new
+              cases (extra cases stay saved in WordPress until you renew).
+            </li>
+            <li>Pro layouts, case windows, embeds, Pro admin tools, plugin updates and the Photo app pause.</li>
+            <li>Renewing restores every Pro feature immediately with all your settings intact.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Compare plans</span>
         <h2>What’s included</h2>
       </div>
       <ComparisonTable />
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-soft">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Pricing FAQ</span>
@@ -77,13 +147,53 @@ const jsonLd = {
     text-align: center;
   }
   .page-hero .lead {
-    max-width: 56ch;
+    max-width: 60ch;
     margin: 1rem auto 0;
+  }
+  .page-hero .lead a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .grad {
     background: var(--gradient-primary);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .terms-card {
+    padding: 1.75rem;
+  }
+  .terms-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.1rem;
+    margin-bottom: 0.85rem;
+  }
+  .terms-card h3 i {
+    color: var(--primary-dark);
+  }
+  .terms-card p,
+  .terms-card li {
+    color: var(--text-light);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+  .terms-card ul {
+    list-style: disc;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  @media (max-width: 900px) {
+    .terms-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

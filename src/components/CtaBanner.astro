@@ -1,5 +1,4 @@
 ---
-import FreemiusCheckout from './FreemiusCheckout.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -8,7 +7,7 @@ interface Props {
 }
 const {
   title = 'Ready to showcase your results?',
-  text = 'Start free in minutes, or unlock everything with a one-time Pro license.',
+  text = `Start free on WordPress.org, or choose a Pro plan from $${site.pricing.proGallery.annual}/year with free setup included.`,
 } = Astro.props;
 ---
 
@@ -18,7 +17,7 @@ const {
       <h2>{title}</h2>
       <p>{text}</p>
       <div class="cta-actions">
-        <FreemiusCheckout label={`Get Pro — $${site.proPrice} lifetime`} class="btn btn-primary btn-lg" />
+        <a class="btn btn-primary btn-lg" href="/pricing/">See Pro plans</a>
         <a class="btn btn-secondary btn-lg" href={site.wpOrgUrl} target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-wordpress" aria-hidden="true"></i> Download free
         </a>
@@ -43,7 +42,7 @@ const {
     margin-top: 0.75rem;
     font-size: 1.1rem;
     color: var(--text-light);
-    max-width: 48ch;
+    max-width: 50ch;
     margin-inline: auto;
   }
   .cta-actions {

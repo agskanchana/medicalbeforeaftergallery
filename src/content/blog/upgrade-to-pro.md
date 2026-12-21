@@ -64,4 +64,4 @@ Read more: [Watermarking](/docs/watermarking/) · [Consent and protection](/docs
 
 Install Pro next to the free plugin and activate your license; your existing cases and categories stay as they are. If you deactivate Pro, they remain, but the free plugin's limits of 12 cases and 4 categories apply again.
 
-Pro is a one-time payment with a lifetime license, and there is a 30-day money-back guarantee. See [pricing](/pricing/), or [try the live demos](/demo/) first.
+Pro plans start at $149/year (or add the guided [Photo app](/photo-app/) with Pro + Photo app), with [free setup](/setup/) on yearly plans and a 30-day money-back guarantee. See [pricing](/pricing/), or [try the live demos](/demo/) first.

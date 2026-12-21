@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
-const updated = 'June 2026';
+const p = site.pricing;
+const updated = 'December 2026';
 ---
 
-<BaseLayout title="Terms of Service" description="The terms that govern use of this website and the MBA Gallery plugin.">
+<BaseLayout title="Terms of Service" description="The terms that govern use of this website, the MBA Gallery plugin, Pro subscriptions and the free setup service.">
   <section class="legal">
     <div class="container narrow">
       <span class="eyebrow">Legal</span>
@@ -13,21 +14,57 @@ const updated = 'June 2026';
 
       <div class="prose">
         <p>
-          These Terms govern your use of <a href={site.url}>{site.domain}</a> and the Medical Before After Gallery
-          plugin (the “Plugin”). By using the Site or Plugin, you agree to these Terms.
+          These Terms govern your use of <a href={site.url}>{site.domain}</a>, the Medical Before After Gallery
+          plugin (the “Plugin”) and our free setup service. By using the Site, Plugin or setup service, you agree to
+          these Terms.
         </p>
 
-        <h2>License</h2>
+        <h2>Plans &amp; licence</h2>
         <p>
-          The free Plugin is distributed under the GPL v2 or later. The Pro add-on is sold as a lifetime license
-          for a one-time fee and entitles you to updates. Your license permits use on the number of sites included
-          with your purchase. The Pro add-on may not be redistributed.
+          The free Plugin is distributed under the GPL v2 or later. Paid plans — <strong>{p.proGallery.name}</strong>
+          (${p.proGallery.annual}/year) and <strong>{p.proPhotoApp.name}</strong> (${p.proPhotoApp.monthly}/month or
+          ${p.proPhotoApp.annual}/year) — are licensed on a recurring subscription basis and entitle you to updates
+          and support while your plan is active, on the number of sites included with your purchase. The Pro add-on
+          may not be redistributed.
+        </p>
+        <p>
+          Customers who previously purchased the ${p.legacyLifetimePrice} lifetime licence keep everything included
+          with their original purchase, including updates and the Photo app.
         </p>
 
-        <h2>Payments &amp; refunds</h2>
+        <h2>Payments, renewals, cancellation &amp; refunds</h2>
         <p>
-          Pro purchases are processed by our checkout provider, Freemius. We offer a {site.guaranteeDays}-day
-          money-back guarantee — contact us within {site.guaranteeDays} days of purchase for a full refund.
+          Pro purchases and renewals are processed by our checkout provider, Freemius. Subscriptions renew
+          automatically at the end of each billing period unless cancelled. You may cancel auto-renewal at any time
+          from your Freemius customer portal or from <strong>Medical Before After Gallery → Account</strong> inside
+          WordPress; your plan stays active until the end of the period you already paid for.
+        </p>
+        <p>
+          We offer a {p.guaranteeDays}-day money-back guarantee on new Pro purchases — <a href="/contact/">contact us</a>
+          within {p.guaranteeDays} days of purchase for a full refund.
+        </p>
+        <p>
+          If a subscription ends while Pro stays installed alongside the free plugin, your cases, categories and
+          settings stay on your site, and visitor-facing photo safety features (watermarked copies, sensitive-content
+          notice/cover and original-file protection) continue running with your saved settings. Pro layouts, embeds,
+          admin tools, updates and the Photo app stop, and the free plugin’s 12-case / 4-category limits apply again
+          until you renew.
+        </p>
+
+        <h2>Free setup service</h2>
+        <p>
+          Each yearly Pro plan includes our <a href="/setup/">free setup service</a> once (the monthly plan does not): installing Pro,
+          matching the gallery design to your website, setting up categories, arranging up to 10 draft cases on your
+          site and one 30-minute handover call.
+        </p>
+        <p>
+          Access to your WordPress site is granted only by your administrator through the plugin’s temporary
+          <strong>“Allow setup help”</strong> feature, which restricts access to gallery settings and cases and
+          expires automatically. Do not share administrator passwords, licence keys or patient photos through our
+          website forms, email or chat. You remain responsible for keeping a backup of your site, obtaining valid
+          patient website consent before publishing any case, and confirming whether your clinic needs a separate
+          healthcare or data-processing agreement (such as a HIPAA BAA or GDPR DPA) before granting temporary setup
+          access to a site containing patient photos.
         </p>
 
         <h2>Acceptable use</h2>
@@ -39,9 +76,9 @@ const updated = 'June 2026';
 
         <h2>Disclaimer</h2>
         <p>
-          The Site and Plugin are provided “as is” without warranties of any kind. We do not warrant that the
-          Plugin will be error-free or uninterrupted. To the maximum extent permitted by law, we are not liable
-          for any indirect or consequential damages arising from use of the Site or Plugin.
+          The Site, Plugin and setup service are provided “as is” without warranties of any kind. We do not warrant
+          that the Plugin will be error-free or uninterrupted. To the maximum extent permitted by law, we are not
+          liable for any indirect or consequential damages arising from use of the Site, Plugin or setup service.
         </p>
 
         <h2>Changes</h2>

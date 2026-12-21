@@ -5,7 +5,6 @@ import Testimonials from '../components/Testimonials.astro';
 import Pricing from '../components/Pricing.astro';
 import Faq from '../components/Faq.astro';
 import CtaBanner from '../components/CtaBanner.astro';
-import FreemiusCheckout from '../components/FreemiusCheckout.astro';
 import FeatureShowcase from '../components/FeatureShowcase.astro';
 import FeatureCards from '../components/FeatureCards.astro';
 import VideoTour from '../components/VideoTour.astro';
@@ -36,10 +35,12 @@ const groupIcons: Record<string, string> = {
   protect: 'fa-solid fa-shield-halved',
 };
 
+const p = site.pricing;
+
 // Software + rating, matching the rating shown in the testimonials section.
 const homeTitle = 'Medical Before After Gallery (MBA Gallery) — before and after galleries for clinics';
 const homeDescription =
-  'Medical Before After Gallery (MBA Gallery) is a WordPress plugin for before and after photo galleries in clinics: free on WordPress.org, with a Pro add-on for a live map, layouts, case windows, progress timelines, single-case embeds and watermarks.';
+  'Medical Before After Gallery (MBA Gallery) is a WordPress plugin for before and after photo galleries in clinics: free on WordPress.org, with Pro plans adding the guided Photo app, free setup, a live map, layouts, case windows, progress timelines, single-case embeds and watermarks.';
 
 const softwareJsonLd = {
   '@context': 'https://schema.org',
@@ -56,13 +57,29 @@ const softwareJsonLd = {
   downloadUrl: site.wpOrgUrl,
   image: new URL('/images/features/window-cinema.webp', site.url).href,
   offers: [
-    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD', url: site.wpOrgUrl },
+    { '@type': 'Offer', name: p.free.name, price: String(p.free.price), priceCurrency: p.currency, url: site.wpOrgUrl },
     {
       '@type': 'Offer',
-      name: 'Pro (lifetime license)',
-      price: String(site.proPrice),
-      priceCurrency: site.currency,
-      description: 'One-time payment, lifetime license with updates',
+      name: `${p.proGallery.name} (annual)`,
+      price: String(p.proGallery.annual),
+      priceCurrency: p.currency,
+      description: 'Annual plan with unlimited cases, all Pro gallery features and free setup',
+      url: site.url + '/pricing/',
+    },
+    {
+      '@type': 'Offer',
+      name: `${p.proPhotoApp.name} (annual)`,
+      price: String(p.proPhotoApp.annual),
+      priceCurrency: p.currency,
+      description: 'Annual plan with all Pro gallery features, guided Photo app and free setup',
+      url: site.url + '/pricing/',
+    },
+    {
+      '@type': 'Offer',
+      name: `${p.proPhotoApp.name} (monthly)`,
+      price: String(p.proPhotoApp.monthly),
+      priceCurrency: p.currency,
+      description: 'Monthly plan with all Pro gallery features and the guided Photo app',
       url: site.url + '/pricing/',
     },
   ],
@@ -102,11 +119,12 @@ const videoJsonLd = video.uploadDate
         <h1>Show your patients real <span class="grad">before &amp; after</span> results</h1>
         <p class="lead">
           <strong>Medical Before After Gallery (MBA Gallery)</strong> is a before and after gallery for medical and aesthetic
-          practices. The free plugin gives you a comparison slider, categories and doctor cards. Pro adds a live map, Someone like you,
+          practices. The free plugin gives you a comparison slider, categories and doctor cards. Pro adds the guided{' '}
+          <a href="/photo-app/">Photo app</a> for clinic phones, <a href="/setup/">free setup</a>, a live map, Someone like you,
           eleven layouts, full-screen case windows, scroll stories, watermarks and more.
         </p>
         <div class="hero-cta">
-          <FreemiusCheckout label={`Get Pro — $${site.proPrice} one-time`} class="btn btn-primary btn-lg" />
+          <a class="btn btn-primary btn-lg" href="/pricing/">See Pro plans</a>
           <a class="btn btn-secondary btn-lg" href={site.wpOrgUrl} target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-wordpress" aria-hidden="true"></i> Download free
           </a>
@@ -162,6 +180,66 @@ const videoJsonLd = video.uploadDate
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  <!-- ============ PHOTO APP (FIRST ON PRO PART) ============ -->
+  <section class="section section-soft" id="photo-app" aria-labelledby="photo-app-title">
+    <div class="container photo-app-grid">
+      <div class="photo-app-copy">
+        <span class="eyebrow"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> {p.proPhotoApp.name}</span>
+        <h2 id="photo-app-title">Take matching before &amp; after photos on a clinic phone</h2>
+        <p class="lead">
+          Before you build a gallery, the photos have to line up. <strong>MBA Capture</strong> overlays the before
+          photo’s guide on your staff’s phone so follow-up shots match in angle and distance — then uploads straight
+          to your WordPress site as drafts.
+        </p>
+        <ul class="photo-app-points">
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Live eye, face and body alignment guides with auto-cropping to the exact before frame</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Never saved to the phone’s camera roll; EXIF and GPS stripped on upload</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Works on iPhone, iPad and Android without an App Store install, with an offline queue</li>
+        </ul>
+        <div class="photo-app-cta">
+          <a href="/photo-app/" class="btn btn-primary btn-lg">Explore the Photo app <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="/setup/" class="btn btn-secondary btn-lg">Free setup with yearly plans</a>
+        </div>
+      </div>
+
+      <div class="photo-app-shots" aria-label="Before, live alignment match and review screens in the Photo app">
+        <figure class="pa-phone">
+          <img
+            src="/images/photo-app/before.webp"
+            alt="MBA Capture before photo screen with face outline and readiness checks"
+            width="780"
+            height="1688"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>1. Guided before</figcaption>
+        </figure>
+        <figure class="pa-phone pa-phone-mid">
+          <img
+            src="/images/photo-app/match.webp"
+            alt="MBA Capture after photo screen showing green aligned guide and Match 99"
+            width="780"
+            height="1688"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>2. Live match</figcaption>
+        </figure>
+        <figure class="pa-phone">
+          <img
+            src="/images/photo-app/review.webp"
+            alt="MBA Capture review screen showing slider comparison cropped to exact before frame"
+            width="780"
+            height="1688"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>3. Review &amp; draft</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -312,8 +390,8 @@ const videoJsonLd = video.uploadDate
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Pricing</span>
-        <h2>Free, or one payment for Pro</h2>
-        <p>No subscription. Pay once for Pro and keep it, with updates.</p>
+        <h2>Simple plans, with free setup on yearly plans</h2>
+        <p>Start free on WordPress.org, or choose {p.proGallery.name} or {p.proPhotoApp.name}. Yearly plans include <a href="/setup/">free setup</a>, and every Pro plan has a {p.guaranteeDays}-day money-back guarantee.</p>
       </div>
       <Pricing />
     </div>
@@ -336,9 +414,9 @@ const videoJsonLd = video.uploadDate
   <CtaBanner />
 
   <p class="container credits">
-    Screenshots and the video show the demo site’s sample content: the doctors are fictional, some photos were created with an
+    Gallery screenshots and the video show the demo site’s sample content: the doctors are fictional, some photos were created with an
     image model, and three cases use photos from Wikimedia Commons (Alexander Rivkin, CC BY-SA 3.0; Yvul, CC BY-SA 4.0), as each
-    of those cases says on the demo site.
+    of those cases says on the demo site. Photo app screenshots are captured from the Capture test server using a synthetic test face.
   </p>
 </BaseLayout>
 
@@ -532,6 +610,67 @@ const videoJsonLd = video.uploadDate
     color: var(--primary-dark);
   }
 
+  /* Photo app section */
+  .photo-app-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+  .photo-app-copy .lead {
+    margin-top: 1rem;
+    line-height: 1.7;
+  }
+  .photo-app-points {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 1.35rem;
+    font-size: 0.96rem;
+  }
+  .photo-app-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+  .photo-app-points i {
+    color: var(--accent-text);
+    margin-top: 0.3em;
+    font-size: 0.82rem;
+  }
+  .photo-app-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .photo-app-shots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    align-items: start;
+  }
+  .pa-phone {
+    text-align: center;
+  }
+  .pa-phone img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    border: 4px solid #0f1b33;
+    box-shadow: var(--shadow-lg);
+    background: #0f1b33;
+  }
+  .pa-phone-mid {
+    transform: translateY(-10px);
+  }
+  .pa-phone figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-light);
+  }
+
   /* Setup panel */
   .setup {
     display: grid;
@@ -670,6 +809,12 @@ const videoJsonLd = video.uploadDate
     }
     .setup {
       grid-template-columns: 1fr;
+    }
+    .photo-app-grid {
+      grid-template-columns: 1fr;
+    }
+    .pa-phone-mid {
+      transform: none;
     }
     .demo-groups {
       grid-template-columns: repeat(2, minmax(0, 1fr));

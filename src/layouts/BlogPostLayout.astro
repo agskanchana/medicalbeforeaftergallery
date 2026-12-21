@@ -1,7 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
-import FreemiusCheckout from '../components/FreemiusCheckout.astro';
 import { formatDate, isoDate, slugifyTag } from '../utils/format';
 import { site } from '../data/site';
 
@@ -75,10 +74,10 @@ const jsonLd = {
       <div class="post-cta card">
         <div>
           <h3>Try it on your own site</h3>
-          <p>Install the free plugin from WordPress.org, or unlock everything with a ${site.proPrice} lifetime Pro license.</p>
+          <p>Install the free plugin from WordPress.org, or choose a Pro plan from ${site.pricing.proGallery.annual}/year with free setup included.</p>
         </div>
         <div class="post-cta-actions">
-          <FreemiusCheckout label="Get Pro" class="btn btn-primary" />
+          <a class="btn btn-primary" href="/pricing/">See Pro plans</a>
           <a class="btn btn-secondary" href={site.wpOrgUrl} target="_blank" rel="noopener noreferrer">Download free</a>
         </div>
       </div>

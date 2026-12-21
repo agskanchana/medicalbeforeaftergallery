@@ -1,48 +1,64 @@
 ---
-import { site } from '../data/site';
+import {
+  site,
+  assertFreemiusCheckoutConfigured,
+  type FreemiusPlanKey,
+} from '../data/site';
+
+assertFreemiusCheckoutConfigured();
 
 interface Props {
+  plan: FreemiusPlanKey;
   label?: string;
   class?: string;
 }
 
-const { label = 'Get Pro', class: className = 'btn btn-primary' } = Astro.props;
+const { plan, label = 'Get Pro', class: className = 'btn btn-primary' } = Astro.props;
 const fs = site.freemius;
+const planCfg = fs.plans[plan];
+const configured = Boolean(fs.productId && fs.publicKey && planCfg.planId && planCfg.pricingId);
 ---
 
 <button
   type="button"
   class={className}
   data-fs-checkout
+  data-plan-key={plan}
   data-product-id={fs.productId}
-  data-plan-id={fs.planId}
+  data-plan-id={planCfg.planId}
+  data-pricing-id={planCfg.pricingId}
+  data-billing-cycle={planCfg.billingCycle}
   data-public-key={fs.publicKey}
   data-product-name={fs.productName}
   data-image={fs.image}
+  data-configured={configured ? 'true' : 'false'}
 >
   {label}
 </button>
 
 <script>
   // Wire up every Pro buy button on the page. The Freemius SDK is injected once,
-  // lazily, only on pages that actually have a buy button.
+  // lazily, only on pages that actually have a configured buy button.
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-fs-checkout]');
   if (buttons.length) {
-    const cfg = buttons[0].dataset;
-    let handler: any = null;
+    const handlers = new Map<string, any>();
 
-    const getHandler = () => {
+    const getHandler = (cfg: DOMStringMap) => {
       const FS = (window as any).FS;
-      if (!FS || !FS.Checkout) return null;
-      if (!handler) {
-        handler = new FS.Checkout({
-          product_id: cfg.productId,
-          plan_id: cfg.planId,
-          public_key: cfg.publicKey,
-          image: cfg.image,
-        });
+      if (!FS || !FS.Checkout || !cfg.productId || !cfg.planId || !cfg.publicKey) return null;
+      const key = `${cfg.productId}:${cfg.planId}`;
+      if (!handlers.has(key)) {
+        handlers.set(
+          key,
+          new FS.Checkout({
+            product_id: cfg.productId,
+            plan_id: cfg.planId,
+            public_key: cfg.publicKey,
+            image: cfg.image,
+          })
+        );
       }
-      return handler;
+      return handlers.get(key);
     };
 
     const ensureSdk = () => {
@@ -54,19 +70,36 @@ const fs = site.freemius;
       document.head.appendChild(s);
     };
 
-    const hostedUrl = `https://checkout.freemius.com/product/${cfg.productId}/plan/${cfg.planId}/`;
-
-    buttons.forEach((btn) =>
+    let hasConfigured = false;
+    buttons.forEach((btn) => {
+      const cfg = btn.dataset;
+      if (cfg.configured === 'true') hasConfigured = true;
       btn.addEventListener('click', () => {
-        const h = getHandler();
-        if (h) h.open({ name: cfg.productName, licenses: 1 });
-        // SDK not ready — open the hosted checkout (direct user gesture, won't be blocked)
-        else window.open(hostedUrl, '_blank', 'noopener');
-      })
-    );
+        if (cfg.configured !== 'true' || !cfg.planId || !cfg.pricingId) {
+          btn.setAttribute('aria-disabled', 'true');
+          return;
+        }
+        const h = getHandler(cfg);
+        if (h) {
+          h.open({
+            name: cfg.productName,
+            licenses: 1,
+            pricing_id: cfg.pricingId,
+            billing_cycle: cfg.billingCycle,
+          });
+        } else {
+          const url = new URL(
+            `https://checkout.freemius.com/product/${cfg.productId}/plan/${cfg.planId}/`
+          );
+          if (cfg.billingCycle) url.searchParams.set('billing_cycle', cfg.billingCycle);
+          window.open(url.toString(), '_blank', 'noopener');
+        }
+      });
+    });
 
-    // Preload the SDK so the in-page modal is ready by the time users click.
-    if ((window as any).requestIdleCallback) (window as any).requestIdleCallback(ensureSdk);
-    else window.addEventListener('load', ensureSdk);
+    if (hasConfigured) {
+      if ((window as any).requestIdleCallback) (window as any).requestIdleCallback(ensureSdk);
+      else window.addEventListener('load', ensureSdk);
+    }
   }
 </script>

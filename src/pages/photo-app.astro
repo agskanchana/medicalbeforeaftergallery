@@ -1,0 +1,648 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from '../components/Faq.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { site } from '../data/site';
+
+const p = site.pricing;
+
+const photoSets = [
+  { name: 'Face', views: 'Front, 45° left, 45° right, Profile left, Profile right', icon: 'fa-solid fa-face-smile' },
+  { name: 'Smile', views: 'Front and Retracted — aligned on the eyes and nose so smile changes stay true to scale', icon: 'fa-solid fa-tooth' },
+  { name: 'Nose', views: 'Front, Profile left and Base — lined up on points outside the nose tip and bridge', icon: 'fa-solid fa-user' },
+  { name: 'Body', views: 'Front, Side and Back — chin-down torso framing', icon: 'fa-solid fa-person' },
+  { name: 'Hair', views: 'Top, Crown and Hairline', icon: 'fa-solid fa-scissors' },
+  { name: 'Skin', views: 'Close-up target guide', icon: 'fa-solid fa-hand-sparkles' },
+];
+
+const privacyPoints = [
+  {
+    icon: 'fa-solid fa-images',
+    title: 'Never saved to the camera roll',
+    body: 'Photos stay inside the app’s private storage only while waiting to upload, and clear from the phone automatically once your WordPress site confirms receipt.',
+  },
+  {
+    icon: 'fa-solid fa-server',
+    title: 'Straight to your own site',
+    body: 'No third-party photo cloud. Face and pose matching runs on the phone itself using files served by your own WordPress site, and photos upload directly to your site over HTTPS.',
+  },
+  {
+    icon: 'fa-solid fa-eraser',
+    title: 'EXIF and GPS data stripped',
+    body: 'On upload, the plugin removes EXIF, XMP, IPTC, comments, camera notes and embedded thumbnails from every JPEG while preserving image colour profiles.',
+  },
+  {
+    icon: 'fa-solid fa-lock',
+    title: 'Automatic privacy lock',
+    body: 'Switch to another app or put the phone down and the screen hides itself and stops the camera automatically (default 2 minutes; configurable from 1 to 30 minutes).',
+  },
+  {
+    icon: 'fa-solid fa-id-card-clip',
+    title: 'Case references, never patient names',
+    body: 'Staff enter an internal reference (such as C-2042) rather than a name. Everything uploads as a draft, and publishing requires confirming patient website consent.',
+  },
+  {
+    icon: 'fa-solid fa-user-shield',
+    title: 'Photographer role and one-click revoke',
+    body: 'Pair clinic phones with a 10-minute QR code or 8-character code. Assign the narrow Gallery photographer role and disconnect any lost or shared phone anytime in wp-admin.',
+  },
+];
+
+const appFaqs = [
+  {
+    question: 'Do we need to install an app from the App Store or Google Play?',
+    answer:
+      'No. MBA Capture is served directly from your own WordPress site at <code>/mba-capture/</code>. Open it on a clinic phone or tablet and add it to the Home Screen so it launches full-screen like a native app.',
+  },
+  {
+    question: 'Do patient photos pass through your servers or save to staff phones?',
+    answer:
+      'No. Alignment runs locally on the phone using bundled models cached by the app, and photos upload directly to your own WordPress site over HTTPS. They are never saved to the phone’s camera roll, and each queued photo is deleted from the app’s private storage once your site confirms the upload.',
+  },
+  {
+    question: 'What happens if clinic Wi-Fi drops mid-session?',
+    answer:
+      'Photos already taken stay in the app’s offline upload queue and send automatically when the connection returns. You can keep photographing open cases offline; creating a brand-new case or publishing needs a connection.',
+  },
+  {
+    question: 'Can we match an after photo to an older before photo we already took?',
+    answer:
+      'Yes. You can import an existing before photo into a case (or open a case created on your website), pick its area and view, and the app builds the live alignment guide from that photo.',
+  },
+  {
+    question: 'Can staff take photos without getting full WordPress admin access?',
+    answer:
+      'Yes. Pro includes a dedicated <strong>Gallery photographer</strong> role that only allows using the Capture app and their own profile — they cannot change site settings, themes, plugins or other posts. Administrators can see every paired device and revoke access in one click.',
+  },
+  {
+    question: 'Which plan includes the Photo app?',
+    answer:
+      `The Photo app is included in <strong>${p.proPhotoApp.name}</strong> ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year), along with everything in ${p.proGallery.name}. The yearly plan also includes <a href="/setup/">free setup</a>. People who bought the $${p.legacyLifetimePrice} lifetime licence keep everything, including the Photo app.`,
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'MBA Capture — Guided Photo App for Before & After Photos',
+    description:
+      'A guided before and after camera app built into MBA Gallery Pro. Match angles live on iPhone, iPad and Android, upload directly to WordPress as drafts, and keep photos off the camera roll.',
+    url: `${site.url}/photo-app/`,
+    publisher: { '@id': `${site.url}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: appFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer.replace(/<[^>]+>/g, ''),
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Photo app — Guided before & after photography"
+  description={`Take matching before and after photos on clinic phones with MBA Capture, built into ${p.proPhotoApp.name}. Live alignment guides, automatic framing, no camera-roll saves, straight to your WordPress site as drafts.`}
+  jsonLd={jsonLd}
+>
+  <!-- ============ HERO ============ -->
+  <section class="page-hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Included in {p.proPhotoApp.name}</span>
+        <h1>Matching before &amp; after photos, <span class="grad">straight from a clinic phone</span></h1>
+        <p class="lead">
+          Good before and after galleries start at the camera. <strong>MBA Capture</strong> guides your staff to the
+          same angle, distance and framing months later — then uploads straight to your WordPress site as drafts,
+          never to the phone’s camera roll.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="/pricing/">See {p.proPhotoApp.name} plans</a>
+          <a class="btn btn-secondary btn-lg" href="#how-it-works">See the 3 steps</a>
+        </div>
+        <ul class="hero-pills">
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> iPhone, iPad &amp; Android</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> No App Store install</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Photos stay on your own server</li>
+        </ul>
+      </div>
+
+      <div class="hero-phones" aria-label="Screenshots of the Capture app guiding an after photo into alignment">
+        <figure class="phone-frame phone-back">
+          <img
+            src="/images/photo-app/guide.webp"
+            alt="MBA Capture showing live orange alignment cues and Step closer prompt before the face lines up"
+            width="780"
+            height="1688"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
+        <figure class="phone-frame phone-front">
+          <img
+            src="/images/photo-app/match.webp"
+            alt="MBA Capture showing green aligned eyes, Good — hold steady, and Match 99 ready to capture"
+            width="780"
+            height="1688"
+            loading="eager"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT IT DOES ============ -->
+  <section class="section" id="what-it-does">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What it does</span>
+        <h2>Built for busy rooms, not photo studios</h2>
+        <p>
+          Six clinical photo sets with live framing, automatic cropping to the exact before frame, and honest
+          lighting checks that never retouch a patient’s photo.
+        </p>
+      </div>
+
+      <ul class="sets-grid">
+        {
+          photoSets.map((s) => (
+            <li class="set-card card">
+              <span class="set-icon" aria-hidden="true"><i class={s.icon}></i></span>
+              <h3>{s.name}</h3>
+              <p>{s.views}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ THREE STEPS ============ -->
+  <section class="section section-soft" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps from camera to draft case</h2>
+        <p>Every screen below is taken from the app with a synthetic test face.</p>
+      </div>
+
+      <ol class="steps-list">
+        <li class="step-row card">
+          <div class="step-text">
+            <span class="step-num">Step 1</span>
+            <h3>Take the before photo with live checks</h3>
+            <p>
+              Enter a case reference (never a patient name) and pick the photo set. The camera shows a clean outline
+              for each view and checks that the subject is centred, eyes are level, lighting is readable and the
+              shot is sharp — plus an optional tilt level and 2× lens switch where the phone provides one.
+            </p>
+            <ul class="step-bullets">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Rear camera by default (front camera off unless enabled in wp-admin)</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Or import an existing before photo you took earlier</li>
+            </ul>
+          </div>
+          <div class="step-media">
+            <figure class="phone-frame">
+              <img
+                src="/images/photo-app/before.webp"
+                alt="Before photo screen showing Face front outline and green readiness checks for centred face, level eyes, light and sharpness"
+                width="780"
+                height="1688"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </li>
+
+        <li class="step-row card">
+          <div class="step-text">
+            <span class="step-num">Step 2</span>
+            <h3>Match the angle weeks or months later</h3>
+            <p>
+              Find the case by reference and tap <strong>Take after</strong>. The app overlays the before photo’s
+              guide and gives plain directions — <em>Step closer</em>, <em>Move left</em>, <em>Chin up</em> — with a
+              live match score. Turn on auto-capture if you want it to fire automatically once steady, or tap the
+              shutter yourself when the border turns green.
+            </p>
+            <ul class="step-bullets">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Face and pose matching runs locally on the phone — no cloud AI calls</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Manual ghost overlay available for close-ups, scalp and nose-base views</li>
+            </ul>
+          </div>
+          <div class="step-media step-media-pair">
+            <figure class="phone-frame">
+              <img
+                src="/images/photo-app/guide.webp"
+                alt="After camera guiding the photographer to step closer with an orange match indicator"
+                width="780"
+                height="1688"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <figure class="phone-frame">
+              <img
+                src="/images/photo-app/match.webp"
+                alt="After camera with green border and Match 99 ready to take the aligned photo"
+                width="780"
+                height="1688"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </li>
+
+        <li class="step-row card">
+          <div class="step-text">
+            <span class="step-num">Step 3</span>
+            <h3>Review on the spot and upload as a draft</h3>
+            <p>
+              The after photo is aligned and cropped to the exact before frame right on the phone. Check it with the
+              <strong>Slider</strong>, <strong>Blink</strong> or <strong>Side by side</strong> view, read the
+              lighting note (photos are never edited or retouched), mark it as the <strong>Final after photo</strong>
+              or a dated <strong>Timeline stage</strong>, and tap <strong>Use photo</strong>.
+            </p>
+            <ul class="step-bullets">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Uploads directly to your WordPress site as a draft for review</li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Clears from the phone automatically once WordPress confirms receipt</li>
+            </ul>
+          </div>
+          <div class="step-media">
+            <figure class="phone-frame">
+              <img
+                src="/images/photo-app/review.webp"
+                alt="Review screen showing before and after slider cropped to the exact before frame, lighting note, and Final after photo or Timeline stage choice"
+                width="780"
+                height="1688"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PRIVACY ============ -->
+  <section class="section" id="privacy">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Privacy by design</span>
+        <h2>Built for clinical photos, not personal phones</h2>
+        <p>
+          Nothing is sent to our servers, nothing goes into a staff member’s photo library, and administrators keep
+          full control from WordPress.
+        </p>
+      </div>
+
+      <div class="privacy-grid">
+        {
+          privacyPoints.map((item) => (
+            <article class="privacy-card card">
+              <div class="p-icon" aria-hidden="true"><i class={item.icon}></i></div>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHONES & REQUIREMENTS ============ -->
+  <section class="section section-soft" id="phones">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Devices &amp; setup</span>
+        <h2>Works on the phones your clinic already has</h2>
+        <p>No app store approvals, no per-seat app fees, and resilient to patchy treatment-room Wi-Fi.</p>
+      </div>
+
+      <div class="phones-grid">
+        <article class="phone-info card">
+          <h3><i class="fa-brands fa-apple" aria-hidden="true"></i> iPhone &amp; iPad</h3>
+          <p>
+            Open your site’s <code>/mba-capture/</code> link in Safari and tap <strong>Share → Add to Home Screen</strong>.
+            The app walks staff through adding it to the Home Screen first so iOS keeps its connection and private
+            storage separate from Safari.
+          </p>
+        </article>
+
+        <article class="phone-info card">
+          <h3><i class="fa-brands fa-android" aria-hidden="true"></i> Android phones &amp; tablets</h3>
+          <p>
+            Open in Chrome, scan the pairing QR code (or type the 8-character code shown in WordPress), and install
+            to the Home Screen for full-screen capture with high-resolution camera stills.
+          </p>
+        </article>
+
+        <article class="phone-info card">
+          <h3><i class="fa-solid fa-wifi" aria-hidden="true"></i> Offline queue &amp; site requirements</h3>
+          <p>
+            Once installed, the app shell and matching models stay cached on the device. If Wi-Fi drops, photos queue
+            safely and upload when you reconnect. Requires WordPress 5.0+, PHP 7.4+ and HTTPS on your site.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="questions">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Questions</span>
+        <h2>Photo app FAQ</h2>
+      </div>
+      <Faq items={appFaqs} />
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Ready for consistent before & after photos?"
+    text={`Get ${p.proPhotoApp.name} ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year, with free setup). Every plan has a ${p.guaranteeDays}-day money-back guarantee.`}
+  />
+
+  <p class="container credits">
+    App screenshots are captured from the Capture test server using a synthetic test face — no real patient photos
+    are used.
+  </p>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background: var(--gradient-soft);
+    padding-block: clamp(2.75rem, 6vw, 4.75rem);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .grad {
+    color: var(--primary-dark);
+  }
+  .hero-copy .lead {
+    margin-top: 1.15rem;
+    max-width: 50ch;
+    line-height: 1.7;
+  }
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.25rem;
+    margin-top: 1.35rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+  }
+  .hero-pills li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .hero-pills i {
+    color: var(--accent-text);
+  }
+
+  .hero-phones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: center;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+  .phone-frame {
+    background: #0b1220;
+    padding: 8px;
+    border-radius: 26px;
+    border: 1px solid rgba(15, 27, 51, 0.14);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .phone-frame img {
+    width: 100%;
+    height: auto;
+    border-radius: 19px;
+    display: block;
+  }
+  .phone-back {
+    transform: translateY(12px);
+  }
+  .phone-front {
+    transform: translateY(-12px);
+  }
+
+  /* Photo sets */
+  .sets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .set-card {
+    padding: 1.5rem;
+  }
+  .set-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--primary-50);
+    color: var(--primary-dark);
+    font-size: 1.1rem;
+    margin-bottom: 0.9rem;
+  }
+  .set-card h3 {
+    font-size: 1.08rem;
+    margin-bottom: 0.4rem;
+  }
+  .set-card p {
+    color: var(--text-light);
+    font-size: 0.92rem;
+  }
+
+  /* Three steps */
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .step-row {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+  .step-num {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-darker);
+    background: var(--primary-50);
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 0.85rem;
+  }
+  .step-text h3 {
+    font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+    margin-bottom: 0.75rem;
+  }
+  .step-text p {
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+  .step-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+    font-size: 0.94rem;
+  }
+  .step-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+  .step-bullets i {
+    color: var(--accent-text);
+    margin-top: 0.3em;
+    font-size: 0.82rem;
+  }
+  .step-media {
+    max-width: 260px;
+    margin-inline: auto;
+  }
+  .step-media-pair {
+    max-width: 440px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  /* Privacy */
+  .privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+  .privacy-card {
+    padding: 1.6rem;
+  }
+  .p-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--accent-50);
+    color: var(--accent-text);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  .privacy-card h3 {
+    font-size: 1.08rem;
+    margin-bottom: 0.45rem;
+  }
+  .privacy-card p {
+    color: var(--text-light);
+    font-size: 0.93rem;
+  }
+
+  /* Phones */
+  .phones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+  .phone-info {
+    padding: 1.7rem;
+  }
+  .phone-info h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.1rem;
+    margin-bottom: 0.65rem;
+  }
+  .phone-info h3 i {
+    color: var(--primary-dark);
+  }
+  .phone-info p {
+    color: var(--text-light);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+  .phone-info code {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    font-size: 0.86em;
+    background: var(--bg-softer);
+    color: var(--primary-darker);
+    padding: 0.12em 0.38em;
+    border-radius: 6px;
+  }
+
+  .credits {
+    color: var(--text-light);
+    font-size: 0.8rem;
+    text-align: center;
+    max-width: 760px;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid,
+    .step-row {
+      grid-template-columns: 1fr;
+    }
+    .hero-copy {
+      text-align: center;
+    }
+    .hero-copy .lead {
+      margin-inline: auto;
+    }
+    .hero-cta,
+    .hero-pills {
+      justify-content: center;
+    }
+    .phone-back,
+    .phone-front {
+      transform: none;
+    }
+    .sets-grid,
+    .privacy-grid,
+    .phones-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .sets-grid,
+    .privacy-grid,
+    .phones-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-cta .btn {
+      width: 100%;
+    }
+  }
+</style>
