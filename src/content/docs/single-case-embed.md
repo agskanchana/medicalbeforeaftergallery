@@ -1,9 +1,10 @@
 ---
 title: A single case on a page
 description: "Put one case on a treatment page or blog post, with its progress photos: block, Elementor widget or [mba_case]."
-group: Embeds
+group: On other pages
 groupOrder: 5
 order: 1
+plan: pro
 ---
 
 With Pro you can put one case inside any page: its photos to compare, its progress photos, the details and your booking button. It fits the column it sits in, from a sidebar to the full width.

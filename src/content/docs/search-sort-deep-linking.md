@@ -1,9 +1,10 @@
 ---
 title: Search, sort & shareable links
 description: A search box, a sort menu, and links that open a case or a filtered view directly.
-group: Finding Cases
+group: Finding cases
 groupOrder: 4
 order: 4
+plan: pro
 ---
 
 These are Pro features.

@@ -1,9 +1,10 @@
 ---
 title: Licensing & updates
 description: How the Pro plan, renewals, cancellations, refunds and updates work, and what stays on if your plan ends.
-group: Account
-groupOrder: 9
+group: Account & backup
+groupOrder: 8
 order: 1
+plan: pro
 ---
 
 The Pro add-on is licensed through **Freemius**, our checkout and licensing provider. The free plugin needs no license.
@@ -19,9 +20,15 @@ The 12-case / 4-category limits are removed and the Pro screens appear.
 ## Price and renewals
 
 - **Free** ($0): on WordPress.org, up to 12 cases and 4 categories.
-- **Pro + Photo app** ($49 a month, or $490 a year with 2 months free): unlimited cases and categories, several galleries with their own design, every layout and case window, blocks and widgets, photo protection, consent records, export and backup, the guided [Photo app](/photo-app/) for clinic phones, updates and support.
+- **Pro + Photo app** ($49 a month, or $490 a year with 2 months free): unlimited cases and categories, several galleries with their own design, every layout and case window, blocks and widgets, photo protection, consent records, export and backup, the guided [Photo app](/photo-app/) for clinic phones, updates and support. The price is for one website.
 
 Subscriptions renew automatically unless cancelled. **Existing $99 lifetime licence holders** keep everything they paid for, including the Photo app and updates.
+
+### More than one website
+
+Each website needs its own licence. For several websites, [write to us](/contact/) before you buy.
+
+You can move your licence to another website, for example when your address changes: deactivate the licence on the old website under **MBA Gallery → Help & account**, then enter the key on the new one.
 
 ## Money-back guarantee
 
@@ -57,4 +64,5 @@ From the account screen you can see your plan status, cancel or resume auto-rene
 
 - Browse the rest of these [docs](/docs/).
 - Check the [FAQ](/faq/).
-- [Contact us](/contact/) — we usually reply within one business day.
+- [Contact us](/contact/) for help with Pro.
+- Miss something? [Request a feature](/request-a-feature/).

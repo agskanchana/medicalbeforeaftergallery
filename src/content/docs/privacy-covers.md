@@ -1,9 +1,10 @@
 ---
 title: Privacy covers
 description: Cover eyes, faces, tattoos or name badges on a case photo. Visitors see a copy; the original is not changed.
-group: Media & Protection
-groupOrder: 6
-order: 3
+group: Privacy & protection
+groupOrder: 7
+order: 2
+plan: pro
 ---
 
 With Pro you can cover part of a photo before visitors see it: the eyes, the whole face, a tattoo, jewellery or a name badge.

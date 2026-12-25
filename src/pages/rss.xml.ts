@@ -10,7 +10,7 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: `${site.name} Blog`,
-    description: 'Tips and insights on medical before & after galleries, patient conversion and compliance.',
+    description: 'Practical guides for clinics: taking before and after photos, showing them, and protecting patients’ privacy.',
     site: context.site ?? site.url,
     items: posts.map((post) => ({
       title: post.data.title,

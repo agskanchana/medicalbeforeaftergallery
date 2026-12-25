@@ -1,9 +1,10 @@
 ---
 title: Category bar & icons
 description: The four free styles of the category bar, the five Pro styles, and category icons.
-group: Display & Layout
-groupOrder: 2
-order: 4
+group: Galleries
+groupOrder: 3
+order: 3
+plan: both
 ---
 
 The category bar is how most visitors start. In the free plugin you choose its style under **Dashboard → Design → Category Navigation**. With Pro each gallery has its own: **MBA Gallery → Galleries → Edit → Finding cases**, setting **Style of the category bar**.

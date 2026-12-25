@@ -1,9 +1,10 @@
 ---
 title: Shortcode reference
 description: "Every shortcode and attribute: the gallery, a single case, the category carousel and the body map."
-group: Reference
-groupOrder: 8
-order: 1
+group: On other pages
+groupOrder: 5
+order: 3
+plan: both
 ---
 
 You rarely need this page. In the WordPress editor and in Elementor, use the [blocks and widgets](/docs/embedding-the-gallery/); for other builders, copy the shortcode from **MBA Gallery → Galleries**.

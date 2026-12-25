@@ -8,12 +8,20 @@ interface Props {
   title: string;
   description?: string;
   group?: string;
+  /** Which plugin this page is about. */
+  plan?: 'free' | 'pro' | 'both';
   headings?: MarkdownHeading[];
   prev?: DocEntry | null;
   next?: DocEntry | null;
 }
 
-const { title, description, group, headings = [], prev, next } = Astro.props;
+const { title, description, group, plan, headings = [], prev, next } = Astro.props;
+const planLabels = {
+  free: { badge: 'Free', text: 'In the free plugin, and with Pro' },
+  pro: { badge: 'Pro', text: 'Needs MBA Gallery Pro' },
+  both: { badge: 'Free & Pro', text: 'Works with the free plugin; the parts that need Pro are marked' },
+};
+const planLabel = plan && planLabels[plan];
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
@@ -38,6 +46,13 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
           {group && (<><span aria-hidden="true">/</span> <span>{group}</span></>)}
         </nav>
         <h1>{title}</h1>
+        {
+          planLabel && (
+            <p class="docs-plan">
+              <span class:list={['badge', plan === 'pro' ? 'badge-pro' : 'badge-free']}>{planLabel.badge}</span> {planLabel.text}
+            </p>
+          )
+        }
         {description && <p class="docs-lead">{description}</p>}
 
         <div class="prose docs-prose">
@@ -119,6 +134,15 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
   }
   .docs-content h1 {
     font-size: clamp(1.8rem, 4vw, 2.4rem);
+  }
+  .docs-plan {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
   }
   .docs-lead {
     font-size: 1.1rem;

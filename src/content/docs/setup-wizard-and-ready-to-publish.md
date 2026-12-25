@@ -1,9 +1,10 @@
 ---
 title: Setup wizard & ready-to-publish checks
 description: Set up a new gallery in five steps, then let Pro point out cases that need attention.
-group: Getting Started
+group: Start here
 groupOrder: 1
 order: 2
+plan: pro
 ---
 
 ## Setup wizard (Pro)
@@ -20,7 +21,7 @@ You can run it once more under **MBA Gallery → Help & account**. Your cases st
 
 ## Overview
 
-**MBA Gallery → Overview** shows what needs your attention: the cases with problems, the first [after photos to take](/docs/photo-app/#after-photos-to-take), and [consents](/docs/patient-consent/) that are missing or end soon. On a new site it also shows the first steps: categories, cases, and putting the gallery on a page.
+**MBA Gallery → Overview** shows what needs your attention: the cases with problems, the first [after photos to take](/docs/photo-app-after-photo/#after-photos-to-take), and [consents](/docs/patient-consent/) that are missing or end soon. On a new site it also shows the first steps: categories, cases, and putting the gallery on a page.
 
 ## Ready-to-publish checks
 

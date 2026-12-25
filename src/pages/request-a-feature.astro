@@ -1,0 +1,78 @@
+---
+// Both plugins link to this address. ?from=free or ?from=pro only chooses the answer "I use the free plugin / Pro".
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout
+  title="Request a feature"
+  description="Tell us what MBA Gallery should do for your clinic. A short form for the free plugin, Pro and the Photo app."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Your ideas</span>
+      <h1>Request a <span class="grad">feature</span></h1>
+      <p class="lead">
+        What should the plugin or the Photo app do for your clinic? We read every wish, but we do not promise to build it.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <div class="form-card card">
+        <ContactForm kind="feature" />
+        <p class="form-foot">What happens to your message is in our <a href="/privacy/">privacy policy</a>.</p>
+      </div>
+      <h2>Before you write</h2>
+      <ul class="before">
+        <li>It may be there already: look in the <a href="/features/">list of features</a> or in the <a href="/docs/">documentation</a>.</li>
+        <li>Something does not work? Then please use the <a href="/contact/">contact page</a>, so that we can help you.</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background: var(--gradient-soft);
+    padding-block: clamp(2.75rem, 7vw, 4.5rem);
+    text-align: center;
+  }
+  .page-hero .lead {
+    max-width: 52ch;
+    margin: 1rem auto 0;
+  }
+  .grad {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .narrow {
+    max-width: 700px;
+  }
+  .form-card {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+  }
+  .form-foot {
+    margin-top: 1rem;
+    color: var(--text-light);
+    font-size: 0.88rem;
+  }
+  .narrow h2 {
+    font-size: 1.3rem;
+    margin-top: 2.5rem;
+  }
+  .before {
+    list-style: disc;
+    padding-left: 1.4rem;
+    margin-top: 0.75rem;
+  }
+  .before li + li {
+    margin-top: 0.4rem;
+  }
+  .before a {
+    text-decoration: underline;
+  }
+</style>

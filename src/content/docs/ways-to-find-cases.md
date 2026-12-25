@@ -1,9 +1,10 @@
 ---
 title: Ways to find cases
 description: Let visitors start with the cases, a body map, people like them, a treatment or a doctor.
-group: Finding Cases
+group: Finding cases
 groupOrder: 4
 order: 1
+plan: pro
 ---
 
 Usually a gallery starts with your categories and the cases. With Pro it can also start in another way. Choose it for each gallery under **MBA Gallery → Galleries → Edit → Finding cases**, setting **Visitors start with**.

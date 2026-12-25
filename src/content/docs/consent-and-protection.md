@@ -1,9 +1,10 @@
 ---
 title: Notice for sensitive photos
 description: "A notice before visitors see sensitive photos: its style, its wording and how long the answer is remembered."
-group: Media & Protection
-groupOrder: 6
+group: Privacy & protection
+groupOrder: 7
 order: 5
+plan: pro
 ---
 
 With Pro, visitors can choose when to see sensitive photos. Turn it on under **MBA Gallery → Patient privacy → Cover sensitive photos**. The settings are further down on the same screen; choose **Save changes** when you are done.

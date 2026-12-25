@@ -1,9 +1,10 @@
 ---
 title: Image annotations
 description: Numbered markers on a case’s photos, and the “What to notice” tour in the case window.
-group: Case Window
-groupOrder: 3
+group: Cases & photos
+groupOrder: 2
 order: 3
+plan: pro
 ---
 
 Annotations (Pro) put numbered markers on a case’s photos to point out what changed — “lifted brow”, “smoother jawline” and so on.

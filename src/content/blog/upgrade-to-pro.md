@@ -1,18 +1,24 @@
 ---
 title: "What MBA Gallery Pro Adds to the Free Plugin"
-description: "The free Medical Before After Gallery plugin covers a small gallery. Here is what the Pro add-on adds: no limits, several galleries with their own design, a body map, case windows, progress timelines, privacy covers, consent records and backup."
+description: "The free Medical Before After Gallery plugin covers a small gallery. Here is what the Pro add-on adds: no limits, several galleries with their own design, the guided Photo app, a body map, case windows, progress timelines, privacy covers, consent records and backup."
 date: 2026-01-06
 updated: 2026-12-25
 author: "MBA Gallery Team"
 category: "Product"
 image: "/images/features/window-cinema.webp"
 imageAlt: "A demo case open in the Full screen case window"
-tags: ["MBA Gallery Pro","Upgrade","WordPress Plugin","Medical Marketing","Before-After Gallery"]
+tags: ["MBA Gallery Pro", "WordPress"]
 ---
 
 The free [Medical Before After Gallery](https://wordpress.org/plugins/medical-before-after-gallery/) plugin is a complete gallery for up to 12 cases in 4 categories: a comparison slider with Slider, Before and After views, hover-reveal or side-by-side cards, four category styles, doctor cards and image cropping.
 
 MBA Gallery Pro is an add-on to it. Here is what it adds, and where you can try each part.
+
+## The Photo app
+
+The hardest photo is the after photo, months later. The **Photo app** for clinic phones lays the lines of the before photo over the camera picture and says “Step closer” or “Move left” until both fit. It runs on iPhone, iPad and Android from your own website, and it works with before photos you already have. It is always included in Pro.
+
+Read more: [Meet MBA Capture](/blog/meet-mba-capture-photo-app/) · [Photo app](/photo-app/)
 
 ## No limits
 
@@ -28,7 +34,7 @@ Read more: [Your galleries](/docs/your-galleries/)
 
 - **Seven layouts**: Clean grid, Cards, Masonry, Rows by treatment, One per row, Flip wall and Open row.
 - **Six ways to compare photos**: slider, switch, side by side, stacked, after then before, before then after.
-- **Styles and dark mode.**
+- **Styles** (Clinical, Luxury, Spa, Midnight) and dark mode.
 
 Read more: [Layouts](/docs/layouts/)
 
@@ -74,8 +80,12 @@ Read more: [Watermarking](/docs/watermarking/) · [Privacy covers](/docs/privacy
 
 Download your cases with their photos, consent records and galleries as ZIP files, and import them on this or another website. [How it works](/docs/export-and-backup/)
 
+## When the free plugin is enough
+
+If you have up to 12 cases, one gallery and photos that already match, stay with the free plugin. You can change later, and your cases come along.
+
 ## Upgrading
 
-Install Pro next to the free plugin and activate your license; your existing cases and categories stay as they are. If you deactivate Pro, they remain, but the free plugin's limits of 12 cases and 4 categories apply again.
+Install Pro next to the free plugin and activate your licence; your existing cases and categories stay as they are. If you deactivate Pro, they remain, but the free plugin's limits of 12 cases and 4 categories apply again.
 
-MBA Gallery Pro is $49 a month, or $490 a year (2 months free). The guided [Photo app](/photo-app/) for clinic phones is included, and there is a 30-day money-back guarantee. See [pricing](/pricing/), or [try the live demos](/demo/) first.
+There is one plan: $49 a month, or $490 a year (2 months free), for one website. The [Photo app](/photo-app/) is included, and there is a 30-day money-back guarantee. See [pricing](/pricing/), or [try the live demos](/demo/) first.

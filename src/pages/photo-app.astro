@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
 import CtaBanner from '../components/CtaBanner.astro';
+import { plainAnswer } from '../data/faq';
 import { site, proPriceText } from '../data/site';
 
 const p = site.pricing;
@@ -62,12 +63,12 @@ const appFaqs = [
   {
     question: 'What happens if clinic Wi-Fi drops mid-session?',
     answer:
-      'Photos already taken stay in the app’s offline upload queue and send automatically when the connection returns. You can keep photographing open cases offline; creating a brand-new case or publishing needs a connection.',
+      'Photos you have taken wait in the app and are sent when the connection is back. You need a connection to make a new case, to start an after photo for a before photo that is on your website, and to publish. <a href="/docs/photo-app-offline/">What works without internet</a>.',
   },
   {
     question: 'Can we match an after photo to an older before photo we already took?',
     answer:
-      'Yes. You can import an existing before photo into a case (or open a case created on your website), pick its area and view, and the app builds the live alignment guide from that photo.',
+      'Yes. You can import an existing before photo into a case (or open a case created on your website), pick its area and view, and the app builds the live alignment guide from that photo. <a href="/docs/photo-app-existing-photo/">How it works</a>.',
   },
   {
     question: 'How do we know which after photos are still missing?',
@@ -109,7 +110,7 @@ const jsonLd = [
       name: item.question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: item.answer.replace(/<[^>]+>/g, ''),
+        text: plainAnswer(item.answer),
       },
     })),
   },
@@ -199,7 +200,7 @@ const jsonLd = [
       <div class="section-head">
         <span class="eyebrow">How it works</span>
         <h2>Three steps from camera to draft case</h2>
-        <p>Every screen below is taken from the app with a synthetic test face.</p>
+        <p>Every screen below is taken from the app with a synthetic test face. The full story is in <a href="/blog/meet-mba-capture-photo-app/">Meet MBA Capture</a>.</p>
       </div>
 
       <ol class="steps-list">
@@ -310,7 +311,7 @@ const jsonLd = [
         <h2>Built for clinical photos, not personal phones</h2>
         <p>
           Nothing is sent to our servers, nothing goes into a staff member’s photo library, and administrators keep
-          full control from WordPress. <a href="/docs/photo-app/">How to connect a phone</a>.
+          full control from WordPress. <a href="/docs/photo-app/">How to connect a phone</a>, and <a href="/docs/photo-app-lost-phone/">what to do when one is lost</a>.
         </p>
       </div>
 
@@ -358,8 +359,8 @@ const jsonLd = [
         <article class="phone-info card">
           <h3><i class="fa-solid fa-wifi" aria-hidden="true"></i> Offline queue &amp; site requirements</h3>
           <p>
-            Once installed, the app shell and matching models stay cached on the device. If Wi-Fi drops, photos queue
-            safely and upload when you reconnect. Requires WordPress 5.0+, PHP 7.4+ and HTTPS on your site.
+            Once installed, the app shell and matching models stay cached on the device. If Wi-Fi drops, photos you
+            have taken wait and upload when you reconnect. <a href="/docs/photo-app-offline/">What needs a connection</a>. Requires WordPress 5.0+, PHP 7.4+ and HTTPS on your site.
           </p>
         </article>
       </div>

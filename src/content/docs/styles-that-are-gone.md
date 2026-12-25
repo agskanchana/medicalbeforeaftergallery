@@ -1,9 +1,10 @@
 ---
 title: What happened to styles that are gone
 description: Pro 1.7.0 has fewer styles. This table shows what each old style and old name is called or replaced by today.
-group: Display & Layout
-groupOrder: 2
+group: Galleries
+groupOrder: 3
 order: 6
+plan: pro
 ---
 
 Pro 1.7.0 has fewer styles than 1.6.0, and each of them can be changed further. If your gallery used one that is gone, you do not have to do anything:

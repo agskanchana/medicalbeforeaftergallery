@@ -1,9 +1,10 @@
 ---
 title: Doctors
 description: Add your doctors, choose who treated each case, and show doctor cards, a doctor filter or a gallery that starts with your doctors.
-group: Getting Started
-groupOrder: 1
-order: 5
+group: Cases & photos
+groupOrder: 2
+order: 1
+plan: both
 ---
 
 ## Add your doctors (Free)

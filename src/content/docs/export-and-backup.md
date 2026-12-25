@@ -1,9 +1,10 @@
 ---
 title: Export & backup
 description: Download your cases with their photos and records as ZIP files, and import them on this or another website.
-group: Media & Protection
-groupOrder: 6
-order: 7
+group: Account & backup
+groupOrder: 8
+order: 2
+plan: pro
 ---
 
 With Pro, administrators can download the whole gallery or a single case, and bring it back later. Open **MBA Gallery → Help & account** and choose **Export & backup**.

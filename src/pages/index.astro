@@ -11,7 +11,7 @@ import VideoTour from '../components/VideoTour.astro';
 import video from '../data/video.json';
 import Highlights from '../components/Highlights.astro';
 import { showcase, setupSteps } from '../data/showcase';
-import { faqItems } from '../data/faq';
+import { homeFaqItems } from '../data/faq';
 import { site } from '../data/site';
 import { demoSections, liveDemos } from '../utils/demos';
 
@@ -189,7 +189,7 @@ const videoJsonLd = video.uploadDate
         <ul class="photo-app-points">
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> Live eye, face and body alignment guides with auto-cropping to the exact before frame</li>
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> Never saved to the phone’s camera roll; EXIF and GPS stripped on upload</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Works on iPhone, iPad and Android without an App Store install, with an offline queue</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Works on iPhone, iPad and Android without an App Store install, and keeps photos safe when the Wi-Fi drops</li>
         </ul>
         <div class="photo-app-cta">
           <a href="/photo-app/" class="btn btn-primary btn-lg">Explore the Photo app <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -396,7 +396,7 @@ const videoJsonLd = video.uploadDate
         <span class="eyebrow">FAQ</span>
         <h2>Frequently asked questions</h2>
       </div>
-      <Faq items={faqItems.slice(0, 6)} />
+      <Faq items={homeFaqItems} />
       <div class="text-center" style="margin-top:1.75rem;">
         <a href="/faq/" class="btn btn-ghost">All questions <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>

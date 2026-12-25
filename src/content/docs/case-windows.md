@@ -1,9 +1,10 @@
 ---
 title: Case windows & progress timeline
 description: The Standard window, the three other Pro windows, swiping like a story on phones, and the progress timeline with dated photos.
-group: Case Window
+group: Galleries
 groupOrder: 3
-order: 1
+order: 4
+plan: both
 ---
 
 The case window opens when a visitor chooses a case. Every window has the comparison (Slider, Before, After) and can show the case details and the doctor.

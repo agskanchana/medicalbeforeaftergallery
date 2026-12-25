@@ -1,9 +1,10 @@
 ---
 title: Find by area & Help me choose
 description: A body map and a short set of questions, for visitors who don’t know the name of a treatment.
-group: Finding Cases
+group: Finding cases
 groupOrder: 4
 order: 2
+plan: pro
 ---
 
 Two buttons (Pro) help visitors who do not know the name of a treatment. **Find by area** opens the body map in a window. **Help me choose** asks up to three short questions. Both lead to the right cases.

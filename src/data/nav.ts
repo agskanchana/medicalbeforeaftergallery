@@ -45,6 +45,7 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
       { label: 'Blog', href: '/blog/' },
       { label: 'FAQ', href: '/faq/' },
       { label: 'Contact', href: '/contact/' },
+      { label: 'Request a feature', href: '/request-a-feature/' },
     ],
   },
   {

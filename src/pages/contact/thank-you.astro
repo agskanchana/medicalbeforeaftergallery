@@ -1,0 +1,28 @@
+---
+// Visitors without JavaScript come here after sending a form (the form's `redirect` field).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Thank you" description="Your message has been sent to the MBA Gallery team." noindex>
+  <section class="section">
+    <div class="container thanks">
+      <h1>Thank you</h1>
+      <p>Your message has been sent. If you asked us something and left your email address, we will answer by email.</p>
+      <h2>Where to next?</h2>
+      <p><a href="/">Back to the home page</a> · <a href="/docs/">Documentation</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks {
+    max-width: 640px;
+  }
+  .thanks p {
+    margin-top: 1rem;
+  }
+  .thanks h2 {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+  }
+</style>

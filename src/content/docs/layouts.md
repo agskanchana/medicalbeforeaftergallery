@@ -1,9 +1,10 @@
 ---
 title: Gallery layouts & how photos compare
 description: The free cards, Pro’s seven layouts, six ways to compare before and after, and what each card shows.
-group: Display & Layout
-groupOrder: 2
-order: 3
+group: Galleries
+groupOrder: 3
+order: 2
+plan: both
 ---
 
 ## Layouts
@@ -24,7 +25,7 @@ The free plugin shows cases in an even grid. With Pro each gallery has its own l
 
 ## How photos compare
 
-Not every pair suits a slider. Photos taken from different distances or angles look better with a switch or side by side. In Pro the setting is **How photos compare → On each photo**; in the free plugin it is **Dashboard → Design → Card Style**.
+Not every pair suits a slider. Photos taken from different distances or angles look better side by side ([why](/blog/photos-that-line-up-in-a-slider/)). In Pro the setting is **How photos compare → On each photo**; in the free plugin it is **Dashboard → Design → Card Style**.
 
 | On each photo | `card_style` | Plan |
 | --- | --- | --- |

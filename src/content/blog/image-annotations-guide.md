@@ -1,71 +1,56 @@
 ---
-title: "Image Annotations: Turn Before & After Photos into Guided Case Studies"
-description: "Numbered hotspots let you point out exactly what changed in a before & after photo. Here's why annotations boost patient trust — and how to add them in a few clicks."
+title: "Notes on Photos: Show Visitors What Changed"
+description: "Numbered markers on a before and after photo tell visitors where to look. How to add them with MBA Gallery Pro, and how to write notes that help."
 date: 2026-06-13
+updated: 2026-12-25
 author: "MBA Gallery Team"
 category: "Product"
 image: "/images/features/image-annotations.webp"
 imageAlt: "A demo case with numbered markers on the photo"
-tags: ["Image Annotations", "Pro Features", "Patient Education", "Before-After Gallery", "Tutorials"]
+tags: ["MBA Gallery Pro", "Before and After Photos", "Case Notes"]
 ---
 
-A great before & after photo shows that something changed. A great **annotated** before & after photo shows *exactly what* changed — and that difference is what turns a curious visitor into a booked consultation.
+You see at once what changed in a photo. You have looked at thousands. Your visitors have not. They see two photos of a nose and wonder whether there is a difference.
 
-Image annotations (a Pro feature in MBA Gallery) let you drop numbered markers directly onto your case images, each with its own title and note. Hover or tap a marker and the detail appears. In this post we'll cover why annotations are so effective and how to add them to your gallery.
+A small numbered marker helps: “1: the bridge is straighter”. With MBA Gallery Pro you can put such markers on every case photo. Visitors point at a marker, or tap it on a phone, and read your note.
 
-## Why annotations convert
+## What you can mark
 
-Patients aren't clinicians. When they look at a result, they often can't tell *what* to look at — so the impact of your work gets lost. Annotations solve that by guiding the eye.
+- Every photo pair of a case has its own markers, up to 30 on each side.
+- Each marker has a short **title** and, if you like, a longer **note**.
+- The markers stay in the right place on every screen size.
+- They work in every [case window](/docs/case-windows/).
 
-> ### The "show, don't tell" effect
->
-> A marker that says **"Restored gum symmetry"** or **"Reduced nasal hump"** does three things at once: it educates the patient, it demonstrates your clinical attention to detail, and it frames the result in the exact language a prospective patient is searching for.
+## How to add a marker
 
-Three concrete benefits:
+1. Open the case and go to the box **Image Annotations**.
+2. Choose the photo pair and the side, before or after.
+3. **Click the photo** where the marker should be.
+4. Write a **title** and, if needed, a **note**.
+5. Drag the marker to move it. Click it to change or delete it.
 
-- **Comprehension** — visitors immediately understand the value of subtle results they'd otherwise miss.
-- **Credibility** — pointing out specifics signals expertise and confidence in your work.
-- **Education** — annotations quietly upsell by revealing improvements a patient didn't know were possible.
+Save the case, and the markers are on your website.
 
-## What you can annotate
+## A small tour
 
-Annotations work on every image in a case, and they're stored **per image pair** — so a multi-stage case can carry its own markers at each step.
+Turn on **What to notice** under **MBA Gallery → Galleries → Edit → When a case opens**. Visitors can then go through the markers one after the other. They start the tour themselves; nobody is interrupted.
 
-- Up to **30 markers per image side** (before and after).
-- Each marker has a **title** and an optional longer **note**.
-- Positions are stored as percentages, so markers stay perfectly placed at any screen size.
-- They show in every case window.
+## How to write good notes
 
-## How to add annotations
+- **Say what can be seen.** “The gap between the front teeth is closed” is better than “perfect smile”.
+- **Use everyday words.** “Straighter bridge”, not “dorsal hump reduction”. If you need the clinical word, put it in the note.
+- **Keep the title short.** Three to six words.
+- **Three to five markers are enough.** With twenty, nobody knows where to begin.
+- **Mark the before photo too.** Then visitors understand what the patient came for.
+- **Be honest.** A scar that is still visible may have a marker as well. It builds more trust than leaving it out.
+- **Nothing about the person.** No name, no date of birth, nothing that lets a neighbour recognise the patient.
 
-Adding markers takes seconds and happens right in the case editor:
+## Good photos come first
 
-1. Open a case and find the **Image Annotations** panel.
-2. Choose the image pair and side (before or after) you want to mark up.
-3. **Click on the image** to drop a numbered marker.
-4. Type a **title** and, if useful, a longer **note**.
-5. Drag a marker to fine-tune its position; click it again to edit or remove.
+A marker cannot save a pair that does not match. If the light or the turn of the head is different, visitors see that first. Our guide shows [how to take before and after photos that match](/blog/perfect-before-and-after-photos/).
 
-That's it — there's no code and no fiddly coordinate entry. On the front end, visitors reveal each marker's detail on hover (desktop) or tap (mobile), with tooltips that reposition automatically to stay on-screen.
+## Where to find it
 
-For the full walkthrough, see the [Image annotations documentation](/docs/image-annotations/).
+Notes on photos are part of MBA Gallery Pro: $49 a month, or $490 a year (2 months free), with a 30-day money-back guarantee.
 
-## Best practices
-
-A few tips to get the most out of annotations:
-
-- **Annotate the *after* image** to highlight results, and the *before* image to set context.
-- **Keep titles short** ("Improved jawline definition") and put the detail in the note.
-- **Be specific and honest** — name the actual change rather than overselling it.
-- **Don't over-mark.** Three to five well-chosen markers tell a clearer story than twenty.
-- **Mirror patient language.** Use the terms people search for, not internal clinical shorthand.
-
-## Annotations are part of the bigger picture
-
-Annotations pair naturally with the rest of the Pro toolkit — [multiple image pairs](/docs/creating-a-case/) for multi-stage cases, the [Treatment Overview panel](/docs/layouts/) for at-a-glance details, and [smart filters](/docs/case-filters/) so patients can find cases like their own. Together they turn a simple photo grid into a library of guided, credible case studies.
-
-> ### Ready to guide every visitor's eye?
->
-> Image annotations are included in **MBA Gallery Pro** — $49 a month, or $490 a year (2 months free), with a 30-day money-back guarantee.
->
-> [See pricing](/pricing/) · [View the live demos](/demo/)
+[Try it in the demo](https://demo.medicalbeforeaftergallery.com/pro-demos/image-annotations/) · [How it works, step by step](/docs/image-annotations/) · [Pricing](/pricing/)

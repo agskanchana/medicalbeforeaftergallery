@@ -1,9 +1,10 @@
 ---
 title: Slider, words & booking button
 description: The Slider, Before and After views, the words on the photos, what a case starts with, zoom and the booking button.
-group: Case Window
+group: Galleries
 groupOrder: 3
-order: 2
+order: 5
+plan: both
 ---
 
 ## Views (Free)
@@ -18,7 +19,7 @@ Under **MBA Gallery → Galleries → Shared settings → Before and after photo
 
 **Galleries → Edit → When a case opens**, setting **Starts with**: the slider, the before photo, the after photo, or both side by side.
 
-A slider only looks right when both photos show the same view from the same distance. With **Photos that do not line up open side by side** (Shared settings) Pro does this for you. Visitors can still switch.
+A slider only looks right when both photos show the same view from the same distance ([how to take such photos](/blog/photos-that-line-up-in-a-slider/)). With **Photos that do not line up open side by side** (Shared settings) Pro does this for you. Visitors can still switch.
 
 ## Zoom (Pro)
 

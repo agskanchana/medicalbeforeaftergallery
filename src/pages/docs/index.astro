@@ -7,21 +7,20 @@ import { site } from '../../data/site';
 const tree = await getDocsTree();
 
 const groupIcons: Record<string, string> = {
-  'Getting Started': 'fa-solid fa-rocket',
-  'Display & Layout': 'fa-solid fa-table-cells-large',
-  'Case Window': 'fa-solid fa-window-maximize',
-  'Finding Cases': 'fa-solid fa-filter',
-  Embeds: 'fa-solid fa-code',
-  'Media & Protection': 'fa-solid fa-shield-halved',
-  'Photo App': 'fa-solid fa-mobile-screen-button',
-  Reference: 'fa-solid fa-book',
-  Account: 'fa-solid fa-key',
+  'Start here': 'fa-solid fa-rocket',
+  'Cases & photos': 'fa-solid fa-images',
+  Galleries: 'fa-solid fa-table-cells-large',
+  'Finding cases': 'fa-solid fa-filter',
+  'On other pages': 'fa-solid fa-code',
+  'Photo app': 'fa-solid fa-mobile-screen-button',
+  'Privacy & protection': 'fa-solid fa-shield-halved',
+  'Account & backup': 'fa-solid fa-key',
 };
 ---
 
 <BaseLayout
   title="Documentation"
-  description="Setup guides and a full feature reference for the Medical Before After Gallery plugin and Pro add-on."
+  description="Step-by-step guides for MBA Gallery: install it, add cases, build galleries, connect the Photo app, protect patient photos and manage your licence."
 >
   <div class="docs">
     <div class="container docs-grid">
@@ -38,7 +37,8 @@ const groupIcons: Record<string, string> = {
         <h1>How to set up &amp; use MBA Gallery</h1>
         <p class="docs-lead">
           Guides and a reference for the free plugin ({site.freeVersion}) and the Pro add-on ({site.proVersion}).
-          New here? Start with <a href="/docs/installation/">Installation &amp; setup</a>.
+          New here? Go through <strong>Start here</strong> from top to bottom, beginning with
+          <a href="/docs/installation/">Installation &amp; setup</a>. Pages marked Pro need the Pro add-on.
         </p>
 
         <div class="group-cards">
@@ -53,7 +53,10 @@ const groupIcons: Record<string, string> = {
                   {group.items.map((item) => (
                     <li>
                       <a href={`/docs/${item.id}/`}>
-                        <span>{item.data.title}</span>
+                        <span>
+                          {item.data.title}
+                          {item.data.plan === 'pro' && <span class="badge badge-pro">Pro</span>}
+                        </span>
                         <i class="fa-solid fa-arrow-right" aria-hidden="true" />
                       </a>
                     </li>
@@ -67,7 +70,10 @@ const groupIcons: Record<string, string> = {
         <div class="docs-help card">
           <div>
             <h3>Can’t find what you need?</h3>
-            <p>Check the FAQ or reach out — we’re happy to help.</p>
+            <p>
+              Look in the FAQ or write to us. Missing something in the plugin?
+              <a href="/request-a-feature/">Request a feature</a>.
+            </p>
           </div>
           <div class="help-actions">
             <a href="/faq/" class="btn btn-secondary">Read the FAQ</a>

@@ -1,12 +1,13 @@
 ---
 title: Where the settings are
 description: The menu “MBA Gallery” with the free plugin and with Pro, and what each screen is for.
-group: Display & Layout
-groupOrder: 2
-order: 2
+group: Start here
+groupOrder: 1
+order: 5
+plan: both
 ---
 
-Everything is in the WordPress menu **MBA Gallery**.
+Everything is in the WordPress menu **MBA Gallery**. Below: every screen of the free plugin, every screen with Pro, and where to change what.
 
 ## Free plugin
 
@@ -33,7 +34,7 @@ On the Dashboard:
 | **Galleries** | [Your galleries](/docs/your-galleries/) and the tab **Shared settings** |
 | **Patient privacy** | [Watermarks, the notice for sensitive photos and the protection of original files](/docs/photo-protection/) |
 | **Photo app** | [Connect phones](/docs/photo-app/) and choose the app’s settings |
-| **After photos to take** | [Cases that still need their after photo](/docs/photo-app/#after-photos-to-take) |
+| **After photos to take** | [Cases that still need their after photo](/docs/photo-app-after-photo/#after-photos-to-take) |
 | **Help & account** | Shortcodes for other pages, photo size, what happens to photos of deleted cases, [export & backup](/docs/export-and-backup/), your licence, and the setup wizard once more |
 
 ## Where to change what

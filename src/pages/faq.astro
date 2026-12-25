@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
 import CtaBanner from '../components/CtaBanner.astro';
-import { faqItems } from '../data/faq';
+import { faqGroups, faqItems, plainAnswer } from '../data/faq';
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -12,7 +12,7 @@ const faqJsonLd = {
     name: item.question,
     acceptedAnswer: {
       '@type': 'Answer',
-      text: item.answer.replace(/<[^>]+>/g, ''),
+      text: plainAnswer(item.answer),
     },
   })),
 };
@@ -20,24 +20,35 @@ const faqJsonLd = {
 
 <BaseLayout
   title="FAQ"
-  description="Answers to common questions about the Medical Before After Gallery plugin — free vs Pro, licensing, watermarking, consent, server requirements and more."
+  description="Answers about MBA Gallery: free or Pro, price, the Photo app and phones, where patient photos are stored, page builders, and what happens when you stop paying."
   jsonLd={faqJsonLd}
 >
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow">FAQ</span>
       <h1>Frequently asked <span class="grad">questions</span></h1>
-      <p class="lead">Everything you need to know about the plugin, licensing and setup. Can’t find an answer? <a href="/contact/">Get in touch</a>.</p>
+      <p class="lead">Free or Pro, the Photo app, where the photos are, and what happens when you stop paying. No answer here? <a href="/contact/">Write to us</a>.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <Faq items={faqItems} />
+      {
+        faqGroups.map((group) => (
+          <div class="faq-group">
+            <h2>{group.heading}</h2>
+            <Faq items={group.items} />
+          </div>
+        ))
+      }
+      <p class="faq-more">
+        No answer here? <a href="/contact/">Write to us</a>. Missing something in the plugin?
+        <a href="/request-a-feature/">Request a feature</a>.
+      </p>
     </div>
   </section>
 
-  <CtaBanner title="Still have questions?" text="Reach out and we’ll help you get set up — usually within one business day." />
+  <CtaBanner />
 </BaseLayout>
 
 <style>
@@ -51,6 +62,21 @@ const faqJsonLd = {
     margin: 1rem auto 0;
   }
   .page-hero .lead a {
+    text-decoration: underline;
+  }
+  .faq-group + .faq-group {
+    margin-top: 2.5rem;
+  }
+  .faq-group h2 {
+    max-width: 760px;
+    margin: 0 auto 1rem;
+    font-size: 1.35rem;
+  }
+  .faq-more {
+    max-width: 760px;
+    margin: 2.5rem auto 0;
+  }
+  .faq-more a {
     text-decoration: underline;
   }
   .grad {

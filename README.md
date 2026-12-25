@@ -38,8 +38,8 @@ src/
                    demos (+ demo-check.json, demo-retired.json), specialties, video.json   (edit copy here)
   content/
     blog/          Markdown blog posts  (add a .md file = a new post)
-    docs/          Markdown docs        (frontmatter: group, groupOrder, order)
-  pages/           index, features, pricing, faq, demo, contact, privacy, terms, 404,
+    docs/          Markdown docs        (frontmatter: group, groupOrder, order, plan)
+  pages/           index, features, pricing, faq, demo, contact (+ thank-you), request-a-feature, privacy, terms, 404,
                    for/[slug] (specialty pages), llms.txt.ts,
                    blog/ (index, [slug], tags), docs/ (index, [...slug]), rss.xml.ts
   utils/demos.ts   joins the demo list with the last check: only working demos are linked
@@ -53,9 +53,10 @@ scripts/           capture-demo-shots.mjs, check-site.mjs, video/ (see below), g
 - **Marketing copy / features / pricing / FAQ:** edit the files in `src/data/`.
 - **Blog:** add a Markdown file to `src/content/blog/` with frontmatter
   (`title, description, date, tags, author, category, image`). It appears automatically with an
-  index card, tag pages and RSS entry. Set `draft: true` to hide it in production.
+  index card, tag pages and RSS entry. `updated` shows an “Updated” date. No numbers without a source, no invented people.
+  A post that goes needs a redirect in `public/blog/<slug>/index.html` and `public/blog/<slug>.html`, and so do its tag pages. Set `draft: true` to hide it in production.
 - **Docs:** add a Markdown file to `src/content/docs/` with `title, description, group,
-  groupOrder, order`. The sidebar, breadcrumbs and prev/next update automatically.
+  groupOrder, order` and `plan` (`free`, `pro` or `both`: the Free/Pro line at the top of the page). The sidebar, breadcrumbs and prev/next update automatically.
 
 ## Demos, screenshots and the video
 
@@ -99,7 +100,8 @@ is rebuilt:
 Edit `src/data/site.ts`:
 
 1. **`web3formsKey`** — replace with a real access key from [web3forms.com](https://web3forms.com)
-   (free). Until then the contact form shows a "not configured" message instead of sending.
+   (free). The contact form and the feature request form both use it (`src/components/ContactForm.astro`). Both also
+   work without JavaScript: the browser then posts the form and comes back to `/contact/thank-you/`.
 2. **Versions and WordPress.org figures** — `freeVersion`, `proVersion` and `wpOrg` (rating, number of
    reviews, active installations). Copy them from WordPress.org by hand; never round up.
 3. **Testimonials** — `testimonials.ts` holds the WordPress.org reviews, quoted word for word with a

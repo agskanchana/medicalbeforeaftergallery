@@ -1,9 +1,10 @@
 ---
 title: Photo protection
 description: Watermarks that never touch your originals, blocking the original files, and a notice for sensitive photos.
-group: Media & Protection
-groupOrder: 6
-order: 1
+group: Privacy & protection
+groupOrder: 7
+order: 3
+plan: pro
 ---
 
 Pro protects case photos in several ways. The screen **MBA Gallery → Patient privacy** has a switch for each of the first three; its settings are further down on the same screen. Choose **Save changes** when you are done.

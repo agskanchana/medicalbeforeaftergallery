@@ -1,9 +1,10 @@
 ---
 title: Category carousel
 description: "A sliding row of one category’s cases for a treatment page: block, Elementor widget or shortcode."
-group: Embeds
+group: On other pages
 groupOrder: 5
 order: 2
+plan: pro
 ---
 
 A category carousel (Pro) shows the cases of one category as a sliding row, for example the smile cases on your veneers page. Each slide names the doctor, and a slide opens the full case window.

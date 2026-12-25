@@ -1,9 +1,10 @@
 ---
 title: Put the gallery on a page
 description: Add the gallery with a block, an Elementor widget or the shortcode [medbeafgallery].
-group: Getting Started
+group: Start here
 groupOrder: 1
 order: 4
+plan: both
 ---
 
 ## In the WordPress editor (Free)
@@ -18,9 +19,9 @@ You need WordPress 6.3 or newer and version 1.6.0 of the free plugin.
 
 Drag the widget **Before & After Gallery** onto the page. It has the same options. You need Elementor 3.5 or newer.
 
-## Everywhere else (Free)
+## Everywhere else: Divi, WPBakery, the classic editor (Free)
 
-Use the shortcode in the classic editor, Divi, WPBakery and other builders:
+Other page builders show the gallery with a shortcode. Put it into their text or shortcode module:
 
 ```text
 [medbeafgallery]

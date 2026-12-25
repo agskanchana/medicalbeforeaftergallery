@@ -1,9 +1,10 @@
 ---
 title: Installation & setup
 description: Install the free Medical Before After Gallery plugin, then add and activate the Pro add-on.
-group: Getting Started
+group: Start here
 groupOrder: 1
 order: 1
+plan: both
 ---
 
 The plugin comes in two parts: the **free plugin** (required, on WordPress.org) and the optional **Pro add-on**.
@@ -56,6 +57,9 @@ Your cases, categories and doctors stay in WordPress, unless you tick **Also del
 
 ## What’s next
 
-- [Create your first case](/docs/creating-a-case/)
-- [Add your doctors](/docs/doctors/)
-- [Put the gallery on a page](/docs/embedding-the-gallery/)
+1. [Create your first case](/docs/creating-a-case/)
+2. [Put the gallery on a page](/docs/embedding-the-gallery/)
+3. [Add your doctors](/docs/doctors/)
+4. With Pro: [choose how the gallery looks](/docs/your-galleries/) and [connect a clinic phone](/docs/photo-app/)
+
+Not sure about your photos? Read [How to take perfect before and after photos](/blog/perfect-before-and-after-photos/) first. It is useful with any camera.

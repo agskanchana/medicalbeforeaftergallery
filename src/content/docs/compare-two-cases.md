@@ -1,9 +1,10 @@
 ---
 title: Compare two cases
 description: Let visitors put two cases side by side, with their photos and recorded details.
-group: Finding Cases
+group: Finding cases
 groupOrder: 4
 order: 5
+plan: pro
 ---
 
 With **Let visitors compare two cases** (Pro) on, each card gets a **Compare** checkbox. Visitors tick two cases, and a tray at the bottom of the gallery opens them side by side.

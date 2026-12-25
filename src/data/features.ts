@@ -482,7 +482,7 @@ export const featureGroups: FeatureGroup[] = [
         description: 'A list of every case that has a before photo but no after photo yet, the longest wait first. The app shows the same cases.',
         icon: 'fa-solid fa-clipboard-list',
         tier: 'pro',
-        href: '/docs/photo-app/#after-photos-to-take',
+        href: '/docs/photo-app-after-photo/#after-photos-to-take',
       },
       {
         title: 'Straight to your own website',

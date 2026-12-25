@@ -1,9 +1,10 @@
 ---
 title: Watermarking
 description: "Text or logo watermarks on copies of your photos: size, position, live preview and the tools for all photos."
-group: Media & Protection
-groupOrder: 6
+group: Privacy & protection
+groupOrder: 7
 order: 4
+plan: pro
 ---
 
 Watermarks (Pro) put your clinic’s name or logo on gallery photos. Turn them on under **MBA Gallery → Patient privacy → Watermark photos**. The settings are further down on the same screen.

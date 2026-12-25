@@ -1,9 +1,10 @@
 ---
 title: Your galleries
 description: Add a gallery from a ready-made look, change it with a live preview, put it on a page, and set your colours and booking link once for all.
-group: Display & Layout
-groupOrder: 2
+group: Galleries
+groupOrder: 3
 order: 1
+plan: pro
 ---
 
 With Pro you can have as many galleries as you like. Each one has its own name and its own design: for example a gallery with a large body map for the home page, and a quiet grid for the smile page. All of them show the same cases, categories and doctors, so you enter a case only once.

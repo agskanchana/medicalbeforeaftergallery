@@ -1,53 +1,105 @@
 ---
 import { site } from '../data/site';
 
+interface Props {
+  /** contact: the form on /contact/. feature: the form on /request-a-feature/. */
+  kind?: 'contact' | 'feature';
+}
+const { kind = 'contact' } = Astro.props;
 const { web3formsKey } = site;
-const formId = 'contact-form';
-const subject = 'New message from medicalbeforeaftergallery.com';
-const submitLabel = 'Send message';
-const successMessage = '✓ Thanks! Your message has been sent — we’ll reply soon.';
+const feature = kind === 'feature';
+const id = feature ? 'rf' : 'cf';
+const subject = feature ? 'Feature request from the website' : 'Message from the website';
+const submitLabel = feature ? 'Send my idea' : 'Send message';
+const successMessage = feature
+  ? 'Thank you. Your idea has been sent, and we will read it.'
+  : 'Thank you. Your message has been sent. We will answer by email.';
+const forum = 'https://wordpress.org/support/plugin/medical-before-after-gallery/';
 ---
 
-<form id={formId} class="contact-form" data-web3form data-success-msg={successMessage} novalidate>
+{/* Without JavaScript the browser posts the form itself: the browser checks the fields, and `redirect` brings
+    the visitor back to our own page. With JavaScript the message is sent without leaving the page. */}
+<form
+  id={feature ? 'feature-form' : 'contact-form'}
+  class="contact-form"
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  data-web3form
+  data-success-msg={successMessage}
+>
   <input type="hidden" name="access_key" value={web3formsKey} />
   <input type="hidden" name="subject" value={subject} />
   <input type="hidden" name="from_name" value="MBA Gallery website" />
-  <!-- Web3Forms honeypot: bots fill this, humans never see it -->
+  <input type="hidden" name="redirect" value={new URL('/contact/thank-you/', site.url).href} />
+  <!-- Spam trap: people never see this box, a message with it ticked is thrown away -->
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-  <div class="row">
-    <div class="field">
-      <label for="cf-name">Name</label>
-      <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe" />
-    </div>
-    <div class="field">
-      <label for="cf-email">Email</label>
-      <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="you@clinic.com" />
-    </div>
-  </div>
+  {
+    feature ? (
+      <Fragment>
+        <div class="field">
+          <label for="rf-wish">What would you like the plugin to do?</label>
+          <textarea id="rf-wish" name="wish" rows="5" required maxlength="3000" aria-describedby="rf-note" />
+        </div>
+        <div class="field">
+          <label for="rf-reason">What would you use it for?</label>
+          <textarea id="rf-reason" name="what_for" rows="3" maxlength="2000" />
+        </div>
+        <fieldset class="field choices">
+          <legend>Which plugin do you use?</legend>
+          <label class="choice"><input type="radio" name="plugin" value="Free plugin" data-from="free" /> I use the free plugin</label>
+          <label class="choice"><input type="radio" name="plugin" value="Pro" data-from="pro" /> I use Pro</label>
+          <label class="choice"><input type="radio" name="plugin" value="Not using it yet" /> I do not use it yet</label>
+        </fieldset>
+        <div class="field">
+          <label for="rf-email">Email (optional)</label>
+          <input id="rf-email" name="email" type="email" autocomplete="email" aria-describedby="rf-email-hint" />
+          <p class="hint" id="rf-email-hint">Only if we may answer you.</p>
+        </div>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <div class="row">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-topic">What is it about?</label>
+          <select id="cf-topic" name="topic" required>
+            <option value="">Please choose</option>
+            <option>Question before buying</option>
+            <option>Help with Pro</option>
+            <option>Payment, invoice or refund</option>
+            <option>Wish for a new feature</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="6" required maxlength="5000" aria-describedby="cf-note" />
+        </div>
+      </Fragment>
+    )
+  }
 
-  <div class="field">
-    <label for="cf-topic">Topic</label>
-    <select id="cf-topic" name="topic">
-      <option>General question</option>
-      <option>Pre-sales / Pro purchase</option>
-      <option>Technical support</option>
-      <option>Billing / license</option>
-      <option>Feature request</option>
-    </select>
-  </div>
-
-  <div class="field">
-    <label for="cf-message">Message</label>
-    <textarea id="cf-message" name="message" rows="6" required placeholder="How can we help?" />
-  </div>
+  <p class="hint" id={`${id}-note`}>Please send no patient photos, no patient names and no passwords.</p>
 
   <button type="submit" class="btn btn-primary btn-lg" data-cf-submit>
     <span class="cf-label">{submitLabel}</span>
     <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
   </button>
 
-  <p class="cf-status" data-cf-status role="status" aria-live="polite"></p>
+  <p class="cf-status" data-cf-status role="status" aria-live="polite" tabindex="-1"></p>
+  <p class="cf-fallback" data-cf-fallback hidden>
+    Still not working? Write in the <a href={forum} target="_blank" rel="noopener noreferrer">support forum on WordPress.org</a>.
+    Everyone can read it, so leave out private details.
+  </p>
 </form>
 
 <style>
@@ -66,12 +118,13 @@ const successMessage = '✓ Thanks! Your message has been sent — we’ll reply
     flex-direction: column;
     gap: 0.4rem;
   }
-  label {
+  label,
+  legend {
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--ink);
   }
-  input:not([type='checkbox']),
+  input:not([type='checkbox'], [type='radio']),
   select,
   textarea {
     font-family: inherit;
@@ -84,7 +137,7 @@ const successMessage = '✓ Thanks! Your message has been sent — we’ll reply
     width: 100%;
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
   }
-  input:not([type='checkbox']):focus,
+  input:not([type='checkbox'], [type='radio']):focus,
   select:focus,
   textarea:focus {
     outline: none;
@@ -93,6 +146,32 @@ const successMessage = '✓ Thanks! Your message has been sent — we’ll reply
   }
   textarea {
     resize: vertical;
+  }
+  .choices {
+    border: 0;
+    padding: 0;
+  }
+  .choices legend {
+    padding: 0;
+    margin-bottom: 0.4rem;
+  }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 32px;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--text);
+  }
+  .choice input {
+    width: 18px;
+    height: 18px;
+  }
+  .hint,
+  .cf-fallback {
+    font-size: 0.88rem;
+    color: var(--text-light);
   }
   .hp {
     position: absolute !important;
@@ -118,7 +197,7 @@ const successMessage = '✓ Thanks! Your message has been sent — we’ll reply
     color: var(--accent-text);
   }
   .cf-status.error {
-    color: #dc2626;
+    color: #b91c1c;
   }
   @media (max-width: 540px) {
     .row {
@@ -133,53 +212,59 @@ const successMessage = '✓ Thanks! Your message has been sent — we’ll reply
 <script>
   document.querySelectorAll<HTMLFormElement>('[data-web3form]').forEach((form) => {
     const status = form.querySelector<HTMLElement>('[data-cf-status]');
+    const fallback = form.querySelector<HTMLElement>('[data-cf-fallback]');
     const submit = form.querySelector<HTMLButtonElement>('[data-cf-submit]');
     const label = form.querySelector<HTMLElement>('.cf-label');
-    if (!status || !submit || !label) return;
+    if (!status || !fallback || !submit || !label) return;
 
-    const keyInput = form.querySelector<HTMLInputElement>('input[name="access_key"]');
-    const placeholderKey = !keyInput?.value || keyInput.value.startsWith('YOUR-');
-    const okMsg = form.dataset.successMsg || '✓ Thanks! Your message has been sent.';
+    // The plugins link here with ?from=free or ?from=pro. It chooses the answer, nothing else.
+    const from = new URLSearchParams(location.search).get('from');
+    if (from === 'free' || from === 'pro') {
+      const radio = form.querySelector<HTMLInputElement>(`input[data-from="${from}"]`);
+      if (radio) radio.checked = true;
+    }
 
+    const show = (kind: 'success' | 'error', text: string) => {
+      status.classList.add(kind);
+      status.textContent = text;
+      fallback.hidden = kind !== 'error';
+      status.focus({ preventScroll: true });
+      status.scrollIntoView({ block: 'nearest' });
+    };
+
+    // The browser has checked the fields before this event.
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submit.disabled) return;
       status.className = 'cf-status';
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      if (placeholderKey) {
-        status.classList.add('error');
-        status.textContent = 'Form not configured yet. Please email us directly in the meantime.';
-        return;
-      }
+      status.textContent = '';
+      fallback.hidden = true;
 
       submit.disabled = true;
       const original = label.textContent;
       label.textContent = 'Sending…';
-      status.textContent = '';
+
+      const data = Object.fromEntries(new FormData(form));
+      delete data.redirect; // only for sending without JavaScript
+      if (!data.email) delete data.email;
 
       try {
-        const data = Object.fromEntries(new FormData(form));
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(data),
         });
-        const json = await res.json();
-        if (json.success) {
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.success) {
           form.reset();
-          status.classList.add('success');
-          status.textContent = okMsg;
+          show('success', form.dataset.successMsg || 'Thank you. Your message has been sent.');
+        } else if (res.status === 429) {
+          show('error', 'Your message was not sent: too many messages at once. Your text is still here. Please try again in a few minutes.');
         } else {
-          status.classList.add('error');
-          status.textContent = json.message || 'Something went wrong. Please try again.';
+          show('error', 'Your message was not sent. Your text is still here. Please try again in a few minutes.');
         }
       } catch {
-        status.classList.add('error');
-        status.textContent = 'Network error — please try again or contact us directly.';
+        show('error', 'Your message was not sent: no connection. Your text is still here. Please check your internet and try again.');
       } finally {
         submit.disabled = false;
         label.textContent = original;

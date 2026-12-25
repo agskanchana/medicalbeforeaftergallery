@@ -19,7 +19,7 @@ const jsonLd = {
   image: image ? [image] : undefined,
   datePublished: isoDate(date),
   dateModified: isoDate(updated ?? date),
-  author: { '@type': 'Person', name: author },
+  author: { '@type': author.endsWith('Team') ? 'Organization' : 'Person', name: author },
   publisher: {
     '@type': 'Organization',
     name: site.legalName,
@@ -40,6 +40,7 @@ const jsonLd = {
         <h1>{title}</h1>
         <div class="post-meta">
           <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> {formatDate(date)}</span>
+          {updated && <span>Updated {formatDate(updated)}</span>}
           <span><i class="fa-regular fa-user" aria-hidden="true"></i> {author}</span>
           <span><i class="fa-regular fa-clock" aria-hidden="true"></i> {readMinutes}</span>
         </div>
@@ -128,6 +129,25 @@ const jsonLd = {
     margin-bottom: 2.25rem;
     aspect-ratio: 1200 / 630;
     object-fit: cover;
+  }
+  /* Phone screenshots inside a post stand next to each other */
+  .post-body :global(.phones) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-block: 1.75rem;
+  }
+  .post-body :global(.phones img) {
+    width: 220px;
+    margin: 0;
+    border: 1px solid var(--border);
+  }
+  .post-body :global(figure figcaption) {
+    flex-basis: 100%;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.9rem;
   }
   .post-tags {
     display: flex;

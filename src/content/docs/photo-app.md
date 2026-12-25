@@ -1,48 +1,73 @@
 ---
-title: "Photo app: connect a phone"
-description: Connect a clinic phone or tablet to MBA Capture, choose its settings, and see which after photos are still missing.
-group: Photo App
-groupOrder: 7
+title: "Connect a phone"
+description: "Connect a clinic phone or tablet to MBA Capture, add it to the Home Screen and choose the settings."
+group: Photo app
+groupOrder: 6
 order: 1
+plan: pro
 ---
 
-The Photo app (MBA Capture) is part of **MBA Gallery Pro**. It helps your staff take after photos that match the before photos, and sends them to your own website as drafts. What it does is on the [Photo app page](/photo-app/).
+The Photo app is called **MBA Capture**. It is part of [MBA Gallery Pro](/pricing/). It helps your staff take after photos that match the before photos, and sends them to your own website as drafts. The [Photo app page](/photo-app/) shows what it looks like.
 
 ## What you need
 
 - The free plugin 1.5.1 or newer, and Pro
-- HTTPS on your website; without it phones do not open the camera
-- An iPhone, iPad, Android phone or tablet
+- An address that starts with **https://**. Without it, phones do not let a website use the camera
+- An iPhone, iPad, Android phone or Android tablet. There is nothing to download from an app store
 
 ## Connect a phone or tablet
 
-1. In WordPress, open **MBA Gallery → Photo app** and choose **Connect a device**.
-2. Choose the staff member who will use it. A QR code and an 8-character code appear.
-3. On the phone, scan the QR code, or open `/mba-capture/` on your website and type the code.
-4. Add the app to the Home Screen when it asks you to.
+You need an administrator account in WordPress, and the phone next to you.
 
-If your website does not allow Application Passwords, staff sign in on the phone with their WordPress account instead.
+1. In WordPress, open **MBA Gallery → Photo app**.
+2. Under **Connect a device**, choose the staff member who will use the phone, then **New code**. A QR code and an 8-character code appear. They work once, for ten minutes.
 
-Staff who only take photos can have the role **Gallery photographer**. They send photos for review; people who may publish cases can also publish from the app, after they confirm the patient’s consent.
+### On an iPhone or iPad
+
+Add the app to the Home Screen first. The Home Screen app and Safari each keep their own connection.
+
+1. Scan the QR code with the camera. Safari opens the app.
+2. Tap Safari’s **Share** button, then **Add to Home Screen**, then **Add**.
+3. Open **MBA Capture** from the Home Screen and type the 8-character code.
+
+### On an Android phone or tablet
+
+1. Scan the QR code with the camera. Chrome opens the app.
+2. Give the device a name, for example “Front desk phone”, and choose **Connect**.
+3. Add the app to the Home Screen, so that it opens without the browser bars.
+
+## No code on the screen?
+
+One-time codes use a part of WordPress called Application Passwords. Some security plugins turn it off. The screen then says why there is no code and what to do. Meanwhile, staff can choose **Sign in with WordPress** in the app and use their own WordPress account.
+
+A phone that signs in this way is not in the list of connected devices.
+
+## Who may use it
+
+| Role in WordPress | In the app |
+| --- | --- |
+| **Administrator, Editor** | Take photos, and publish a case after confirming the patient’s consent |
+| **Gallery photographer** | Take photos and send them for review. Sees only their own cases, cases given to them, and retakes of their own photos |
+
+Give staff who only take photos the role **Gallery photographer** under **Users** in WordPress. They cannot change your website.
 
 ## Settings
 
-Under **Photo app** you choose the photo shape, which photo sets staff see, whether the app takes the photo by itself when it lines up and how closely it has to match, when the app locks, and whether the front camera may be used.
+The settings are on the same screen, **MBA Gallery → Photo app**. Choose **Save settings** when you are done.
 
-## Connected devices
+| Setting | At first |
+| --- | --- |
+| **Photo sets** staff can choose from | All six: Face, Smile, Nose, Body, Hair, Skin |
+| **Take the photo by itself when lined up** | Off |
+| **How closely it must line up** | 85, on a scale from 60 (loosely) to 98 (almost exactly) |
+| **Lock the app when idle** | After 2 minutes; you can choose 1 to 30 |
+| **Allow the front camera** | Off. A selfie at arm’s length changes how a face looks |
+| **Publishing from the app** | On, for people who may publish cases |
 
-The list shows each device with its waiting photos, its last contact and its app version. **Remove** disconnects a phone that is lost or no longer used. Let waiting photos send first: after removing, they stay on the phone until it is connected again for the same staff account.
+The photo shape comes from the size you set for new photos under **Help & account**.
 
-## After photos to take
+## Next
 
-**MBA Gallery → After photos to take** lists every case that has a before photo but no after photo yet, with the longest wait first. In the app the same cases are under **Waiting for photos**: tap a case and take its after photo.
-
-It is a list to look at. The plugin does not send reminders.
-
-## From the case editor
-
-**Take with the phone app** in a case shows a QR code that opens this case on a connected phone.
-
-## Privacy
-
-Photos go straight to your website and never into the phone’s photo gallery. When a photo arrives, location and camera data are removed from the file. In the review step, **Suggest eye cover** places a cover over the eyes; see [Privacy covers](/docs/privacy-covers/).
+- [Take a before photo](/docs/photo-app-before-photo/)
+- [Take the matching after photo](/docs/photo-app-after-photo/)
+- [Lost phone, or a phone you no longer use](/docs/photo-app-lost-phone/)

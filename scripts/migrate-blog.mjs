@@ -1,5 +1,5 @@
 // One-time migration: convert the legacy hand-coded blog HTML into Markdown
-// content collection entries. Run with: node scripts/migrate-blog.mjs
+// content collection entries. Done long ago: the posts were edited by hand since, so running it again would undo that.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { parse } from 'node-html-parser';
 import TurndownService from 'turndown';
@@ -9,24 +9,8 @@ const DEST = 'E:/work/medicalbeforeaftergallery.com/new-site/src/content/blog';
 
 // Per-post metadata not reliably present in the article body (from the blog index).
 const meta = {
-  '5-reasons-cosmetic-dentistry-gallery': {
-    date: '2024-12-15', author: 'Dr. Sarah Mitchell', category: 'Dental Marketing',
-    image: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-  },
-  'smile-makeover-conversion-guide': {
-    date: '2024-12-12', author: 'Dr. Michael Chen', category: 'Patient Conversion',
-    image: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-  },
-  'static-photos-costing-patients': {
-    date: '2024-12-10', author: 'Jennifer Martinez', category: 'Practice Growth',
-    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-  },
-  'veneers-whitening-orthodontics-portfolio': {
-    date: '2024-12-08', author: 'Dr. Lisa Thompson', category: 'Best Practices',
-    image: 'https://images.unsplash.com/photo-1629909615184-74f495363b67?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-  },
   'dental-hipaa-compliance': {
-    date: '2024-12-05', author: 'Legal Team', category: 'HIPAA Compliance',
+    date: '2024-12-05', author: 'MBA Gallery Team', category: 'HIPAA Compliance',
     image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
   },
   'upgrade-to-pro': {

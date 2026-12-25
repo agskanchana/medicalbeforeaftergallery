@@ -26,6 +26,8 @@ const docs = defineCollection({
     group: z.string().default('General'),
     order: z.number().default(999),
     groupOrder: z.number().default(999),
+    // Shown on the page: which plugin you need for it.
+    plan: z.enum(['free', 'pro', 'both']),
     draft: z.boolean().default(false),
   }),
 });
