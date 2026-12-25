@@ -4,6 +4,7 @@
 //   NODE_PATH=<folder with playwright-core> node scripts/capture-demo-shots.mjs --demo=<export folder>
 //     [--only=part,of,path]  only pages whose path contains one of these
 //     [--from=/path/]         start at this page, keeping the results before it (after a stop)
+//     [--part=1/8]           only a share of the pages (every eighth), to run in short parts
 //     [--no-shots]           check only, write no images
 //     [--port=8095]
 //
@@ -14,7 +15,9 @@
 // For each page in src/data/demos.ts it checks that the gallery or embed renders, that a case
 // window opens and closes (or, for an embed, that its own control responds), that there are no
 // console errors and no failed requests, that images load and the page does not scroll sideways.
-// Results go to src/data/demo-check.json; the /demo/ page lists only pages that passed.
+// Results go to src/data/demo-check.json; the /demo/ page lists only pages that passed. A run in
+// parts (--only, --from, --part) reads that file again before each write and changes only the
+// pages it has visited; pages that are no longer in demos.ts are dropped.
 //
 // Images (WebP, encoded by Chrome's canvas — no image library needed):
 //   public/images/demos/<slug>.webp      800×450, one per page (the /demo/ cards)
@@ -39,6 +42,7 @@ const arg = (name, fallback = '') => {
 };
 const DEMO = path.resolve(String(arg('demo', process.env.DEMO_EXPORT || 'E:/Temp/mba-feature-pass/demo-site/out')));
 const ONLY = String(arg('only', '')).split(',').filter(Boolean);
+const [PART, PARTS] = String(arg('part', '1/1')).split('/').map(Number);
 const SHOTS = !arg('no-shots', false);
 const PORT = Number(arg('port', 8095));
 const HOST = `demo.medicalbeforeaftergallery.com:${PORT}`;
@@ -53,7 +57,8 @@ const CHECK_FILE = path.join(ROOT, 'src/data/demo-check.json');
 // What state each page is photographed in (default: the gallery in view).
 const ACTION = {
   '/free/plain-case-window/': 'open',
-  '/pro-demos/doctors/': 'open',
+  '/pro-demos/doctors/': 'details',
+  '/pro-demos/subcategory-pills/': 'subcategories',
   '/pro-demos/window-cinema/': 'cinema-stage',
   '/pro-demos/window-comparison-desk/': 'open',
   '/pro-demos/window-case-story/': 'open',
@@ -68,9 +73,14 @@ const ACTION = {
   '/pro-demos/compare-two-cases/': 'compare',
   '/pro-demos/find-by-area/': 'area',
   '/pro-demos/body-map-embed/': 'openmap',
+  '/pro-demos/large-body-map/': 'openmap',
   '/pro-demos/live-map/': 'livemap',
+  '/pro-demos/look-body-map-with-cases/': 'livemap',
+  '/pro-demos/look-someone-like-you/': 'match',
+  '/pro-demos/look-treatment-list/': 'index',
   '/pro-demos/someone-like-you/': 'match',
   '/pro-demos/open-row/': 'row',
+  '/pro-demos/look-open-row/': 'row',
   '/pro-demos/treatment-index/': 'index',
   '/pro-demos/scroll-story/': 'story',
   '/pro-demos/help-me-choose/': 'guide',
@@ -179,8 +189,17 @@ async function windowPhotosLoad(page) {
   });
 }
 
+/** A picture of the screen, without the focus ring that opening a window leaves on its close button. */
+async function shoot(page) {
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
+  await page.waitForTimeout(250);
+  return page.screenshot({ type: 'png' });
+}
+
 /** Scrolls the page's main gallery or embed to the top of the viewport. */
 async function scrollToMain(page) {
+  // The demo site's own frame (header, previous and next demo) is not part of the picture; its room stays.
+  await page.addStyleTag({ content: '.mba-demo-bar, .mba-demo-strip, .mba-demo-pager, .mba-demo-cta, .mba-demo-foot { visibility: hidden !important; } .mba-demo-code, .mba-demo-code ~ h2, .mba-demo-code ~ h3 { visibility: hidden !important; }' });
   await page.evaluate(() => {
     const el = document.querySelector('.mba-pro-discovery-inline, .medbeafgallery-container, .mba-pro-sstory, .mba-pro-scase, .mba-pro-carousel-wrap, .mba-pro-carousel, .splide, .mba-pro-discovery-standalone, .mba-pro-discovery-map, .mba-pro-discovery-region');
     if (!el) return;
@@ -234,7 +253,8 @@ async function encode(png, width, height, { mode = 'cover', quality = 0.82, type
 // ── Main ────────────────────────────────────────────────────────────────────────────────────
 const pages = demos
   .filter((d) => !ONLY.length || ONLY.some((o) => d.path.includes(o)))
-  .filter((d, i, all) => { const from = String(arg('from', '')); return !from || i >= all.findIndex((x) => x.path === from); });
+  .filter((d, i, all) => { const from = String(arg('from', '')); return !from || i >= all.findIndex((x) => x.path === from); })
+  .filter((d, i) => i % PARTS === PART - 1);
 if (!fs.existsSync(path.join(DEMO, 'index.html'))) {
   console.error(`No demo export at ${DEMO} (pass --demo=<folder>)`);
   process.exit(2);
@@ -259,21 +279,29 @@ async function freshBrowser() {
 }
 await freshBrowser();
 
-const previous = fs.existsSync(CHECK_FILE) ? JSON.parse(fs.readFileSync(CHECK_FILE, 'utf8')) : { pages: {} };
 const FROM = String(arg('from', ''));
-const results = ONLY.length || FROM ? { ...previous.pages } : {};
+const PARTIAL = ONLY.length > 0 || Boolean(FROM) || PARTS > 1;
+const results = {}; // This run's own.
 let totalChecks = 0;
 
+/** The results of all pages so far, in the order of demos.ts: the file's (in a run in parts), then this run's own. */
+function allResults() {
+  const before = PARTIAL && fs.existsSync(CHECK_FILE) ? JSON.parse(fs.readFileSync(CHECK_FILE, 'utf8')).pages : {};
+  return Object.fromEntries(demos.map((d) => [d.path, results[d.path] || before[d.path]]).filter(([, r]) => r));
+}
 function save() {
-  const list = Object.values(results);
-  fs.writeFileSync(CHECK_FILE, JSON.stringify({
+  const pages = allResults();
+  const list = Object.values(pages);
+  // Written beside and renamed: a stopped run never leaves half a file.
+  fs.writeFileSync(CHECK_FILE + '.new', JSON.stringify({
     checked: new Date().toISOString().slice(0, 10),
     export: path.basename(path.dirname(DEMO)) + '/' + path.basename(DEMO),
     note: 'Written by scripts/capture-demo-shots.mjs. A page with ok:false is left off /demo/.',
     passed: list.filter((r) => r.ok).length,
     total: list.length,
-    pages: results,
+    pages,
   }, null, 2) + '\n');
+  fs.renameSync(CHECK_FILE + '.new', CHECK_FILE);
 }
 
 let done = 0;
@@ -283,7 +311,7 @@ for (const demo of pages) {
   const slug = demoSlug(demo.path);
   const action = ACTION[demo.path] || 'view';
   const notice = action === 'notice';
-  const kind = /scroll-story/.test(demo.path) ? 'story' : /single-case/.test(demo.path) ? 'single' : /category-carousel/.test(demo.path) ? 'carousel' : /body-map-embed/.test(demo.path) ? 'map' : 'gallery';
+  const kind = /scroll-story/.test(demo.path) ? 'story' : /single-case|photos-only|privacy-covers/.test(demo.path) ? 'single' : /category-carousel/.test(demo.path) ? 'carousel' : /body-map-embed/.test(demo.path) ? 'map' : 'gallery';
   const problems = [];
   const notes = [];
   const ok = (what, pass, detail = '') => { totalChecks++; if (!pass) problems.push(detail ? `${what} (${detail})` : what); return pass; };
@@ -324,7 +352,7 @@ for (const demo of pages) {
       ok('the notice covers the photos', state.overlay || state.blurred > 0, JSON.stringify(state));
       await page.waitForTimeout(600);
       const btn = page.locator('#medbeafgallery-consent-accept:visible, .mba-pro-veil button:visible').first();
-      png = await page.screenshot({ type: 'png' });
+      png = await shoot(page);
       await page.locator('#medbeafgallery-consent-accept, .mba-pro-sensitive-bar button').first().click();
       await page.waitForTimeout(600);
       ok('the notice goes away', await page.evaluate(() => {
@@ -334,7 +362,14 @@ for (const demo of pages) {
     }
 
     // It renders.
+    const largeMap = /large-body-map/.test(demo.path);
     if (kind === 'gallery') {
+      if (largeMap) {
+        // The large map stands alone until an area is chosen and its cases are asked for.
+        await page.locator('.mba-pro-map-large .mba-pro-discovery-region-choice[data-area="nose"]:visible').first().click();
+        await page.locator('.mba-pro-map-large .mba-pro-discovery-cta:visible').first().click();
+        await page.waitForTimeout(1200);
+      }
       await page.waitForFunction(`(${visibleCards.toString()})() > 0`, null, { timeout: 10000 }).catch(() => {});
       ok('cards render', (await page.evaluate(visibleCards)) > 0);
     } else if (kind === 'carousel') {
@@ -350,11 +385,11 @@ for (const demo of pages) {
     const scroll = await page.evaluate(() => ({ w: document.documentElement.scrollWidth, v: document.documentElement.clientWidth }));
     warn('no sideways scroll at 1536 px', scroll.w <= scroll.v, `page is ${scroll.w - scroll.v}px wider than the window`);
     const images = await brokenImages(page);
-    ok('images load', !images.broken.length && (images.count > 0 || kind === 'map' || /treatment-index/.test(demo.path)), `${images.count} images; broken ${images.broken.join(', ')}`);
+    ok('images load', !images.broken.length && (images.count > 0 || kind === 'map' || /treatment-(index|list)/.test(demo.path)), `${images.count} images; broken ${images.broken.join(', ')}`);
 
     // It works: a case window opens and closes, or the embed's control responds.
     if (kind === 'gallery') {
-      if (/treatment-(hub|index)/.test(demo.path)) {
+      if (/treatment-(hub|index|list)/.test(demo.path)) {
         await (/hub/.test(demo.path) ? page.locator('.mba-pro-organise-treatment').first().locator('button, a').first() : page.locator('.mba-pro-index-row').first()).click().catch(() => {});
         await page.waitForSelector('.medbeafgallery-gallery-item', { state: 'visible', timeout: 6000 }).catch(() => {});
         ok('a treatment shows its cases', (await page.locator('.medbeafgallery-gallery-item:visible').count()) > 0);
@@ -365,11 +400,11 @@ for (const demo of pages) {
         ok('the window photos load', photos.n > 0 && !photos.broken, JSON.stringify(photos));
         if (!png && action === 'open' && SHOTS) {
           await page.waitForTimeout(700);
-          png = await page.screenshot({ type: 'png' });
+          png = await shoot(page);
         }
         ok('the case window closes', await closeCase(page));
       }
-      if (/treatment-(hub|index)/.test(demo.path)) {
+      if (largeMap || /treatment-(hub|index|list)/.test(demo.path)) {
         // Back to the page's first view for the screenshot.
         await page.goto(BASE + demo.path, { waitUntil: 'load' });
         await settle(page);
@@ -427,7 +462,7 @@ for (const demo of pages) {
         const item = page.locator('.mba-pro-stages-item', { hasText: '3 months' }).first();
         await item.click().catch(() => {});
         await page.waitForTimeout(1200);
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
         await closeCase(page);
       } else if (action === 'cinema-stage') {
         // The hair transplant case in Cinema, at one of its dated stages.
@@ -439,16 +474,37 @@ for (const demo of pages) {
         await stops.nth(2).click().catch(() => {});
         await page.mouse.move(1500, 850);
         await page.waitForTimeout(1200);
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
         await closeCase(page);
       } else if (action === 'zoom') {
-        await openCase(page);
-        await page.waitForTimeout(600);
+        // The rose tattoo: its fine lines are in the middle of the photo.
+        await page.evaluate(() => window.openModal(galleryData.find((x) => /Rose Tattoo/.test(x.title)).id));
+        ok('the case to zoom in on opens', await page.waitForFunction(openWindow, null, { timeout: 5000 }).then(() => true).catch(() => false));
+        await page.waitForTimeout(900);
+        await page.locator('[role="dialog"] button:visible, .mba-pro-mmodal button:visible').filter({ hasText: /^\W*Before\W*$/i }).first().click();
+        await page.waitForTimeout(500);
         const zoom = page.locator('[aria-label="Zoom in"]:visible, .mba-pro-mmodal-zoom-in:visible').first();
         for (let i = 0; i < 3; i++) await zoom.click().catch(() => {});
         await page.waitForTimeout(800);
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
         await closeCase(page);
+      } else if (action === 'details') {
+        // Full screen keeps the doctor's card in the details.
+        await openCase(page);
+        await page.waitForTimeout(600);
+        await page.locator('.mba-pro-viewer [aria-controls="mba-pro-viewer-details"]:visible').first().click();
+        await page.waitForTimeout(900);
+        ok('the details show the doctor', await page.locator('#mba-pro-viewer-details', { hasText: 'Dr.' }).isVisible());
+        png = await shoot(page);
+        await page.keyboard.press('Escape');
+        await closeCase(page);
+      } else if (action === 'subcategories') {
+        await page.locator('.medbeafgallery-carousel-item:visible, .mba-pro-catnav button:visible', { hasText: 'Botox' }).first().click();
+        await page.waitForTimeout(1000);
+        await scrollToMain(page);
+        ok('the subcategories show', await page.evaluate(() => [...document.querySelectorAll('button, a')].some((e) => /^\s*Lip fillers/.test(e.textContent) && e.checkVisibility())));
+        await page.mouse.move(2, 2);
+        png = await shoot(page);
       } else if (action === 'annotated') {
         const opened = await page.evaluate(() => {
           const list = typeof galleryData !== 'undefined' ? galleryData : [];
@@ -458,7 +514,7 @@ for (const demo of pages) {
         });
         ok('the annotated case opens', opened);
         await page.waitForTimeout(1500);
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
         await closeCase(page);
       } else if (action === 'compare') {
         await scrollToMain(page);
@@ -472,14 +528,14 @@ for (const demo of pages) {
         const opened = await page.waitForFunction(openWindow, null, { timeout: 5000 }).then(() => true).catch(() => false);
         ok('the comparison opens', opened);
         await page.waitForTimeout(900);
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
         ok('the comparison closes', await closeCase(page));
       } else if (action === 'openmap') {
         await scrollToMain(page);
         await page.locator('.mba-pro-discovery-region-choice[data-area="skin"]:visible').first().click();
         await page.mouse.move(2, 2);
         await page.waitForTimeout(900);
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
       } else if (action === 'livemap') {
         await page.goto(BASE + demo.path, { waitUntil: 'load' });
         await settle(page, 900);
@@ -488,7 +544,7 @@ for (const demo of pages) {
         await region.hover({ force: true, position: { x: 60, y: 60 } }).catch(() => {});
         await page.waitForTimeout(1400);
         ok('pointing at an area changes the results', /mbarea=/.test(page.url()), page.url());
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
       } else if (action === 'match') {
         await page.goto(BASE + demo.path, { waitUntil: 'load' });
         await settle(page, 900);
@@ -501,7 +557,7 @@ for (const demo of pages) {
         await page.evaluate(() => document.activeElement && document.activeElement.blur());
         await page.mouse.move(2, 2);
         await page.waitForTimeout(500);
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
       } else if (action === 'row') {
         await page.goto(BASE + demo.path, { waitUntil: 'load' });
         await settle(page, 900);
@@ -512,16 +568,16 @@ for (const demo of pages) {
         await page.evaluate(() => document.activeElement && document.activeElement.blur());
         await page.mouse.move(2, 2);
         await scrollToMain(page);
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
       } else if (action === 'index') {
         await scrollToMain(page);
         await page.locator('.mba-pro-index-row').nth(1).hover();
         await page.waitForTimeout(800);
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
       } else if (action === 'story') {
         await page.evaluate(() => { const r = document.querySelector('.mba-pro-sstory'); scrollTo(0, r.getBoundingClientRect().top + scrollY + (r.offsetHeight - innerHeight) * 0.7); });
         await page.waitForTimeout(900);
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
       } else if (action === 'area' || action === 'guide') {
         await scrollToMain(page);
         const btn = page.locator('.mba-pro-discovery-button:visible').first();
@@ -532,7 +588,7 @@ for (const demo of pages) {
           await page.locator('.mba-pro-discovery-overlay .mba-pro-discovery-region-choice[data-area="skin"]:visible').first().click();
           await page.waitForTimeout(900);
         }
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
         await closeCase(page);
       } else if (action === 'single-stage') {
         await scrollToMain(page);
@@ -546,14 +602,14 @@ for (const demo of pages) {
         await button.click();
         await page.waitForTimeout(1000);
         ok('a stage photo fills the photo area', await page.evaluate(() => [...document.querySelectorAll('.mba-pro-scase img')].some((i) => i.getBoundingClientRect().width > 250 && i.naturalWidth > 0)));
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
       } else if (action !== 'phone-open') {
         // Closing the window gave the focus back to the card that opened it: no focus ring or hover in the picture.
         await page.evaluate(() => document.activeElement && document.activeElement.blur());
         await page.mouse.move(2, 2);
         await scrollToMain(page);
         await page.waitForTimeout(350);
-        png = await page.screenshot({ type: 'png' });
+        png = await shoot(page);
       }
     }
 
@@ -578,7 +634,7 @@ for (const demo of pages) {
       const clicked = await openCase(p);
       ok('the phone Story window opens', !!clicked);
       await p.waitForTimeout(1200);
-      png = await p.screenshot({ type: 'png' });
+      png = await shoot(p);
       await closeCase(p);
     } catch (e) {
       ok('phone capture ran', false, String(e).slice(0, 200));
@@ -603,5 +659,6 @@ for (const demo of pages) {
 await browser.close();
 server.close();
 const passed = Object.values(results).filter((r) => r.ok).length;
-console.log(`\n${passed}/${Object.keys(results).length} pages work; ${totalChecks} checks this run`);
+const all = Object.values(allResults());
+console.log(`\n${passed}/${Object.keys(results).length} pages work; ${totalChecks} checks this run. In the file: ${all.filter((r) => r.ok).length}/${all.length}, ${demos.length} in demos.ts`);
 process.exit(passed === Object.keys(results).length ? 0 : 1);

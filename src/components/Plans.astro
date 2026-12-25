@@ -1,0 +1,219 @@
+---
+// Free and Pro side by side, on Home and on Pricing. Without JavaScript both prices and both buttons are there;
+// with it a switch chooses monthly or yearly, and monthly comes first.
+import { freePlan, proPlan } from '../data/pricing';
+import { site } from '../data/site';
+import FreemiusCheckout from './FreemiusCheckout.astro';
+
+interface Props {
+  /** The colour of the Pro card: blue on a light block, ink on a blue one. */
+  pro?: 'on-blue' | 'on-ink';
+}
+const { pro = 'on-blue' } = Astro.props;
+---
+
+<div class="plans-box" data-plans>
+  <div class:list={['row', { 'is-turned': pro === 'on-ink' }]}>
+    <div class="words"><slot /></div>
+    <div class:list={['bill', { 'is-light': pro === 'on-ink' }]} data-billing-switch hidden>
+      <span>Monthly</span>
+      <button type="button" class="switch" role="switch" aria-checked="false" aria-label="Pay yearly"></button>
+      <span>Yearly <i>{site.pricing.pro.annualNote}</i></span>
+    </div>
+  </div>
+  <div class="plans">
+    <div class="plan free" data-plan-card="free">
+      <h3>{freePlan.name}</h3>
+      <p class="sum">{freePlan.amount}</p>
+      <p class="alt">{freePlan.note}</p>
+      <ul class="ticks">{freePlan.features.map((f) => <li>{f}</li>)}</ul>
+      <a class="btn btn-line" href={site.wpOrgUrl} target="_blank" rel="noopener noreferrer">{freePlan.cta}</a>
+    </div>
+    <div class:list={['plan', 'pro', pro]} data-plan-card="pro">
+      <h3>{proPlan.name}</h3>
+      <div aria-live="polite">
+        {
+          proPlan.prices.map((price) => (
+            <div data-billing-panel={price.cycle}>
+              <p class="sum">
+                {price.amount} <small>{price.period}</small>
+              </p>
+              <p class="alt">{price.note}</p>
+            </div>
+          ))
+        }
+      </div>
+      <ul class="ticks">{proPlan.features.map((f) => <li>{f}</li>)}</ul>
+      <p class="buy">
+        {
+          proPlan.prices.map((price) => (
+            <span data-billing-panel={price.cycle}>
+              <FreemiusCheckout plan={price.planKey} class="btn btn-accent">
+                {proPlan.cta}<span class="cycle">, {price.cycle === 'monthly' ? 'monthly' : 'yearly'}</span>
+              </FreemiusCheckout>
+            </span>
+          ))
+        }
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 18px 60px;
+    margin-bottom: clamp(20px, 2.6vw, 36px);
+  }
+  /* On Pricing the switch comes first and the guarantee stands on the right. */
+  .row.is-turned {
+    align-items: center;
+    gap: 14px 30px;
+    margin-bottom: 20px;
+  }
+  .is-turned .bill {
+    order: -1;
+  }
+  .bill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .bill.is-light {
+    color: #fff;
+  }
+  .bill span {
+    white-space: nowrap;
+  }
+  .bill i {
+    margin-left: 2px;
+    padding: 4px 13px;
+    border-radius: 16px;
+    background: var(--accent);
+    color: var(--ink);
+    font-style: normal;
+    font-size: 0.94rem;
+  }
+  .bill .switch {
+    background: var(--primary-dark);
+  }
+  .bill.is-light .switch {
+    background: var(--ink);
+  }
+  .plans {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--gap);
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--r);
+    padding: clamp(28px, 3vw, 46px);
+  }
+  .plan.free {
+    background: #fff;
+    color: var(--text);
+    --focus: var(--primary-dark);
+  }
+  .plan.free :is(p, li) {
+    color: var(--text);
+  }
+  .plan.free :is(h3, .sum) {
+    color: var(--ink);
+  }
+  .plan.free .ticks > :global(li::before) {
+    border-color: var(--accent-text);
+  }
+  .plan h3 {
+    font-size: 1.4rem;
+  }
+  .plan .sum {
+    margin-top: 14px;
+    font-weight: 700;
+    font-size: clamp(3.1rem, 5.2vw, 4.8rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: #fff;
+  }
+  .sum small {
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .alt {
+    margin-top: 8px;
+    min-height: 1.6em;
+  }
+  .plan ul {
+    display: grid;
+    gap: 10px;
+    margin: 22px 0 30px;
+  }
+  .plan.pro ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 30px;
+  }
+  .plan > .btn,
+  .buy {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  .buy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .buy :global(.btn) {
+    gap: 0;
+  }
+  /* With the switch the button need not say it; a screen reader still hears which one it is. */
+  :global(.js) .cycle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  @media (max-width: 1100px) {
+    .plan.pro ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 800px) {
+    .plans {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bill {
+      gap: 8px;
+    }
+    .bill i {
+      padding: 3px 9px;
+      font-size: 0.875rem;
+    }
+  }
+</style>
+
+{/* Runs before the first paint, so nothing jumps. */}
+<script is:inline>
+  document.querySelectorAll('[data-plans]').forEach(function (box) {
+    var bill = box.querySelector('[data-billing-switch]');
+    var turn = bill.querySelector('button');
+    var show = function (yearly) {
+      turn.setAttribute('aria-checked', String(yearly));
+      box.querySelectorAll('[data-billing-panel]').forEach(function (el) {
+        el.hidden = (el.dataset.billingPanel === 'annual') !== yearly;
+      });
+    };
+    turn.addEventListener('click', function () {
+      show(turn.getAttribute('aria-checked') !== 'true');
+    });
+    bill.hidden = false;
+    show(false);
+  });
+</script>

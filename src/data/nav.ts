@@ -1,30 +1,31 @@
-// Single source for primary navigation. Used by Header and Footer.
+// Single source for the navigation. Used by Header and Footer.
 
 export interface NavLink {
   label: string;
   href: string;
   external?: boolean;
+  /** Stands in the bar only where there is room for it, and always in the menu on a phone. */
+  extra?: boolean;
 }
 
 export const mainNav: NavLink[] = [
-  { label: 'Photo app', href: '/photo-app/' },
   { label: 'Features', href: '/features/' },
+  { label: 'Photo app', href: '/photo-app/' },
+  { label: 'Demo', href: '/demo/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: 'Docs', href: '/docs/' },
-  { label: 'Blog', href: '/blog/' },
-  { label: 'FAQ', href: '/faq/' },
-  { label: 'Demo', href: '/demo/' },
+  { label: 'Contact', href: '/contact/', extra: true },
 ];
 
-export const footerNav: { heading: string; links: NavLink[] }[] = [
+export const footerNav: { heading: string; id?: string; links: NavLink[] }[] = [
   {
     heading: 'Product',
     links: [
-      { label: 'Photo app', href: '/photo-app/' },
       { label: 'Features', href: '/features/' },
+      { label: 'Photo app', href: '/photo-app/' },
       { label: 'Pricing', href: '/pricing/' },
       { label: 'Live demo', href: '/demo/' },
-      { label: 'Download free', href: 'https://wordpress.org/plugins/medical-before-after-gallery/', external: true },
+      { label: 'Free plugin', href: 'https://wordpress.org/plugins/medical-before-after-gallery/', external: true },
     ],
   },
   {
@@ -39,9 +40,10 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
     ],
   },
   {
-    heading: 'Resources',
+    heading: 'Help',
+    id: 'support', // the readme of the free plugin links to medicalbeforeaftergallery.com#support
     links: [
-      { label: 'Documentation', href: '/docs/' },
+      { label: 'Docs', href: '/docs/' },
       { label: 'Blog', href: '/blog/' },
       { label: 'FAQ', href: '/faq/' },
       { label: 'Contact', href: '/contact/' },
@@ -51,8 +53,8 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
   {
     heading: 'Legal',
     links: [
-      { label: 'Privacy Policy', href: '/privacy/' },
-      { label: 'Terms of Service', href: '/terms/' },
+      { label: 'Privacy', href: '/privacy/' },
+      { label: 'Terms', href: '/terms/' },
     ],
   },
 ];

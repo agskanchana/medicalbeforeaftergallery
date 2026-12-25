@@ -1,17 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Pricing from '../components/Pricing.astro';
+import Plans from '../components/Plans.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import Faq from '../components/Faq.astro';
-import { faqItems } from '../data/faq';
+import { pricingFaqItems } from '../data/faq';
 import { site, proPriceText } from '../data/site';
 
 const p = site.pricing;
-
-// Pricing-relevant FAQs
-const pricingFaqs = faqItems.filter((f) =>
-  /cost|cancel|difference|deactivate/i.test(f.question)
-);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -45,146 +40,107 @@ const jsonLd = {
   description={`Medical Before After Gallery (MBA Gallery) pricing: Free on WordPress.org, or Pro with the Photo app for ${proPriceText}. ${p.guaranteeDays}-day money-back guarantee.`}
   jsonLd={jsonLd}
 >
-  <section class="page-hero">
+  <section class="page-head prices block on-blue">
     <div class="container">
-      <span class="eyebrow">Pricing</span>
-      <h1>One Pro plan, <span class="grad">everything included</span></h1>
+      <h1>One plan, everything included</h1>
       <p class="lead">
-        Start free on WordPress.org. {p.pro.product} removes the limits and adds your own designs, photo protection and the guided{' '}
-        <a href="/photo-app/">Photo app</a> for clinic phones. It has a {p.guaranteeDays}-day money-back guarantee.
+        Start with the free plugin. Pro takes the limits away and adds the looks, the patient protection and the
+        <a href="/photo-app/">Photo app</a>.
       </p>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <h2 class="sr-only">Plans</h2>
-      <Pricing />
+    <div class="container plans-row">
+      <Plans pro="on-ink">
+        <h2 class="sr-only">Plans</h2>
+        <p>{p.guaranteeDays}-day money-back guarantee on Pro</p>
+      </Plans>
     </div>
   </section>
 
-  <section class="section section-soft" id="cancellation">
+  <section class="section" id="compare">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Plain terms</span>
-        <h2>Cancelling, and what happens if your plan ends</h2>
-        <p>No surprises and no patient photos left unprotected if a card fails or you cancel.</p>
-      </div>
-
-      <div class="terms-grid">
-        <article class="terms-card card">
-          <h3><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i> How to cancel</h3>
-          <p>
-            Cancel auto-renewal anytime from your Freemius customer portal (the link is in your receipt email) or
-            from <strong>MBA Gallery → Help &amp; account</strong> inside WordPress. Your plan keeps working
-            until the end of the period you already paid for.
-          </p>
-        </article>
-
-        <article class="terms-card card">
-          <h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> What stays on</h3>
-          <ul>
-            <li>All your cases, photos, categories, doctors and saved settings stay in WordPress.</li>
-            <li>
-              <strong>Patient photo safety stays active</strong> (while Pro stays installed): visitors keep
-              seeing the watermarked copies, privacy covers and the notice for sensitive photos stay on, “Block original
-              files” stays on, and cases with an ended or withdrawn consent stay off the website.
-            </li>
-            <li>The free gallery keeps working (comparison slider, categories and doctor cards).</li>
-            <li>Photos waiting in a paired phone’s upload queue stay on the phone and are never deleted silently.</li>
-          </ul>
-        </article>
-
-        <article class="terms-card card">
-          <h3><i class="fa-solid fa-pause" aria-hidden="true"></i> What stops until you renew</h3>
-          <ul>
-            <li>
-              The free plugin’s 12-case and 4-category limits apply again on the public gallery and when adding new
-              cases (extra cases stay saved in WordPress until you renew).
-            </li>
-            <li>Pro looks, case windows, blocks and widgets, Pro admin tools, plugin updates and the Photo app pause.</li>
-            <li>Renewing restores every Pro feature immediately with all your settings intact.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Free vs Pro</span>
-        <h2>What’s included</h2>
-      </div>
+      <h2>Free or Pro?</h2>
       <ComparisonTable />
     </div>
   </section>
 
-  <section class="section section-soft">
+  <section class="section section-next" id="cancellation">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Pricing FAQ</span>
-        <h2>Questions about pricing</h2>
+      <h2 class="big-head">If you stop paying</h2>
+      <div class="tiles">
+        <div class="tile span-7 on-blue">
+          <h3>What stays</h3>
+          <ul class="ticks">
+            <li>All cases, photos, categories, doctors and settings stay in WordPress.</li>
+            <li>
+              Your patients stay protected while Pro stays installed: watermarks, privacy covers, the notice for sensitive photos and
+              “Block original files” stay on.
+            </li>
+            <li>Cases with an ended or withdrawn consent stay off the website.</li>
+            <li>The free gallery keeps working: the comparison line, categories and doctor cards.</li>
+            <li>Photos still waiting on a clinic phone are not erased.</li>
+          </ul>
+        </div>
+        <div class="tile span-5 on-tint2">
+          <h3>What pauses</h3>
+          <ul class="dashes">
+            <li>The limits of the free plugin apply again: 12 cases and 4 categories. Your other cases stay saved in WordPress.</li>
+            <li>The Pro looks, case windows, blocks and tools, updates and the Photo app stop.</li>
+            <li>Renew, and everything is back with your settings.</li>
+          </ul>
+        </div>
+        <div class="tile span-12 on-tint cancel">
+          <h3>How to cancel</h3>
+          <p>
+            In WordPress under <b>MBA Gallery → Help &amp; account</b>, or with the link to your Freemius account in the receipt email. Your
+            plan works until the end of the time you paid for.
+            <a href="/docs/licensing-and-updates/#cancelling-a-subscription">Step by step</a>
+          </p>
+        </div>
       </div>
-      <Faq items={pricingFaqs} />
+    </div>
+  </section>
+
+  <section class="section section-next" id="questions">
+    <div class="container split">
+      <h2>Questions about the price</h2>
+      <Faq items={pricingFaqItems} open />
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .page-hero {
-    background: var(--gradient-soft);
-    padding-block: clamp(2.75rem, 7vw, 4.5rem);
-    text-align: center;
+  .prices {
+    padding-bottom: clamp(24px, 2.8vw, 44px);
   }
-  .page-hero .lead {
-    max-width: 60ch;
-    margin: 1rem auto 0;
+  .prices > .container {
+    grid-template-columns: minmax(0, 8.4fr) minmax(0, 4fr);
+    gap: 24px 4%;
   }
-  .page-hero .lead a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .prices .lead {
+    max-width: 32em;
   }
-  .grad {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .prices > .plans-row {
+    display: block;
+    margin-top: clamp(28px, 3.4vw, 46px);
   }
-  .terms-grid {
+  .tile ul {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 12px;
+    margin-top: 18px;
   }
-  .terms-card {
-    padding: 1.75rem;
-  }
-  .terms-card h3 {
-    display: flex;
+  .cancel {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 14px 7%;
     align-items: center;
-    gap: 0.6rem;
-    font-size: 1.1rem;
-    margin-bottom: 0.85rem;
   }
-  .terms-card h3 i {
-    color: var(--primary-dark);
+  .cancel h3 {
+    margin: 0;
   }
-  .terms-card p,
-  .terms-card li {
-    color: var(--text-light);
-    font-size: 0.94rem;
-    line-height: 1.65;
-  }
-  .terms-card ul {
-    list-style: disc;
-    padding-left: 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
-  @media (max-width: 900px) {
-    .terms-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 800px) {
+    .prices > .container,
+    .cancel {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

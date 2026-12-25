@@ -1,156 +1,73 @@
 ---
-// The six WordPress.org reviews, word for word, each linking to the review.
+// What users wrote on WordPress.org. The page shows a sentence of three reviews; every sentence is checked against
+// the whole review in src/data/testimonials.ts, word for word, and links to it.
 import { testimonials } from '../data/testimonials';
-import { site } from '../data/site';
 
-interface Props {
-  /** Show only the first n reviews (all by default). */
-  limit?: number;
-}
-const { limit } = Astro.props;
-const items = typeof limit === 'number' ? testimonials.slice(0, limit) : testimonials;
-const initials = (name: string) =>
-  name === 'Anonymous User' ? 'AU' : name.replace(/[^a-z]/gi, '').slice(0, 2).toUpperCase();
+const quotes = [
+  ['Anonymous User', 'Setup was super easy, the slider looks professional, and it works great on mobile too.', 'on-blue'],
+  ['yourguru16', 'Easy to use, reliable, and low impact on site.', 'on-tint2'],
+  ['sandyl1991', 'Love the modal feature and category navigation', 'on-green'],
+].map(([name, text, colour]) => {
+  const review = testimonials.find((t) => t.name === name);
+  if (!review?.quote.includes(text)) throw new Error(`Not in the review of ${name} (src/data/testimonials.ts): ${text}`);
+  return { name, text, colour, url: review.url };
+});
 ---
 
-<p class="rating-summary">
-  <span class="rating-stars" role="img" aria-label={`${site.wpOrg.rating} out of 5 stars`}>
-    {Array.from({ length: 5 }).map(() => <i class="fa-solid fa-star" aria-hidden="true" />)}
-  </span>
-  <a href={site.wpOrgReviewsUrl} target="_blank" rel="noopener noreferrer">
-    <strong>{site.wpOrg.rating}</strong> on WordPress.org · {site.wpOrg.ratingCount} reviews
-  </a>
-</p>
-
-<div class="testi-grid">
+<ul class="said">
   {
-    items.map((t) => (
-      <figure class="testi card">
-        <div class="stars" role="img" aria-label={`${t.stars} out of 5 stars`}>
-          {Array.from({ length: t.stars }).map(() => (
-            <i class="fa-solid fa-star" aria-hidden="true" />
-          ))}
-        </div>
-        <h3 class="testi-title">{t.title}</h3>
-        <blockquote cite={t.url}>
-          <p>{t.quote}</p>
-        </blockquote>
-        <figcaption>
-          <span class="avatar" aria-hidden="true">{initials(t.name)}</span>
-          <span class="who">
-            <span class="name">{t.name}</span>
-            <a class="source" href={t.url} target="_blank" rel="noopener noreferrer">
-              Review on WordPress.org<span class="sr-only"> by {t.name}</span>
-            </a>
-          </span>
-        </figcaption>
-      </figure>
+    quotes.map((q) => (
+      <li class={q.colour}>
+        <blockquote cite={q.url}>“{q.text}”</blockquote>
+        <p>
+          {q.name},{' '}
+          <a href={q.url} target="_blank" rel="noopener noreferrer">
+            review on WordPress.org<span class="sr-only"> by {q.name}</span>
+          </a>
+        </p>
+      </li>
     ))
   }
-</div>
+</ul>
 
 <style>
-  .rating-summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    margin: -1.5rem auto 2.25rem;
-    font-size: 1rem;
-    color: var(--text);
-  }
-  .rating-summary a {
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .rating-summary a:hover {
-    color: var(--primary-dark);
-  }
-  .rating-stars,
-  .stars {
-    display: inline-flex;
-    gap: 0.15rem;
-    color: var(--star);
-  }
-  .testi-grid {
+  .said {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-    align-items: start;
+    grid-template-columns: 7fr 5fr;
+    gap: var(--gap);
   }
-  .testi {
-    padding: 1.6rem;
+  li {
+    border-radius: var(--r);
+    padding: clamp(26px, 3vw, 46px);
+  }
+  li:first-child {
+    grid-row: span 2;
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
-  }
-  .stars {
-    font-size: 0.85rem;
-  }
-  .testi-title {
-    font-size: 1.02rem;
-    line-height: 1.4;
+    justify-content: space-between;
   }
   blockquote {
-    color: var(--text);
-    font-size: 0.98rem;
-    line-height: 1.65;
-  }
-  blockquote p::before {
-    content: '“';
-  }
-  blockquote p::after {
-    content: '”';
-  }
-  figcaption {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 0.3rem;
-  }
-  .avatar {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--primary-50);
-    color: var(--primary-dark);
-    font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 0.02em;
-  }
-  .who {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .name {
     font-weight: 600;
+    font-size: 1.36rem;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
     color: var(--ink);
-    font-size: 0.95rem;
-    overflow-wrap: anywhere;
   }
-  .source {
-    font-size: 0.85rem;
-    color: var(--text-light);
-    text-decoration: underline;
-    text-underline-offset: 2px;
+  li:first-child blockquote {
+    font-size: clamp(1.7rem, 2.9vw, 2.7rem);
+    line-height: 1.18;
+    letter-spacing: -0.04em;
+    color: #fff;
   }
-  .source:hover {
-    color: var(--primary-dark);
+  p {
+    margin-top: 20px;
   }
-  @media (max-width: 980px) {
-    .testi-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .on-green p {
+    color: var(--ink);
   }
-  @media (max-width: 640px) {
-    .testi-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 800px) {
+    .said {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

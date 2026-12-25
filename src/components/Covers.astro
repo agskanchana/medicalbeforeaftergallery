@@ -1,0 +1,145 @@
+---
+// "Safe for your patients": the three covers on one photo, each with its switch.
+const image = '/images/cases/melasma-before.webp';
+const covers = [
+  { id: 'eye', name: 'Eye bar', text: 'Or a blurred face. Also for a tattoo or a name badge.', on: true },
+  { id: 'mark', name: 'Watermark', text: 'Your words or your logo, on copies of the photos.', on: true },
+  { id: 'veil', name: 'Sensitive photo', text: 'Blurred until the visitor chooses to see it.', on: false },
+];
+---
+
+<section class="section" id="safe">
+  <div class="container safe" data-covers>
+    <div class:list={['cover', covers.filter((c) => c.on).map((c) => `on-${c.id}`)]} data-cover>
+      <div class="fit">
+        <img src={image} alt="Photo of a patient with brown patches on both cheeks" width="576" height="720" loading="lazy" />
+        <span class="eye" aria-hidden="true"></span>
+      </div>
+      <span class="mark" aria-hidden="true">Your clinic</span>
+      <span class="veil" aria-hidden="true"><img src={image} alt="" width="576" height="720" loading="lazy" /></span>
+    </div>
+    <div>
+      <h2>Safe for your patients</h2>
+      <ul class="switches">
+        {
+          covers.map((c) => (
+            <li>
+              <div>
+                <h3 id={`cover-${c.id}`}>{c.name}</h3>
+                <p>{c.text}</p>
+              </div>
+              <button type="button" class="switch" role="switch" aria-checked={c.on ? 'true' : 'false'} aria-labelledby={`cover-${c.id}`} data-turn={`on-${c.id}`} />
+            </li>
+          ))
+        }
+      </ul>
+      <p class="more">
+        <b>And no switch for this one:</b> without consent for the website on file, a new case cannot be published. All of this is included
+        in Pro.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .safe {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 44px 8%;
+    align-items: center;
+  }
+  .cover {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--r);
+  }
+  /* The photo is higher than its frame; the eye bar stays on its place in the photo. */
+  .fit {
+    position: absolute;
+    top: -10%;
+    width: 100%;
+    height: 125%;
+  }
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cover span {
+    visibility: hidden;
+  }
+  .eye {
+    position: absolute;
+    left: 15%;
+    top: 41.5%;
+    width: 70%;
+    height: 10%;
+    background: #0d0f12;
+  }
+  .mark {
+    position: absolute;
+    right: 6%;
+    bottom: 6%;
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  }
+  .veil {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .veil img {
+    filter: blur(26px);
+    transform: scale(1.15);
+  }
+  .on-eye .eye,
+  .on-mark .mark,
+  .on-veil .veil {
+    visibility: visible;
+  }
+  .switches {
+    margin-top: 28px;
+  }
+  .switches li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+  }
+  .switches p,
+  .more {
+    color: var(--text-light);
+  }
+  .more {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  :global(html:not(.js)) .switch {
+    display: none;
+  }
+  @media (max-width: 800px) {
+    .safe {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-covers]').forEach((box) => {
+    const cover = box.querySelector('[data-cover]')!;
+    box.querySelectorAll<HTMLButtonElement>('[data-turn]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const on = b.getAttribute('aria-checked') !== 'true';
+        b.setAttribute('aria-checked', String(on));
+        cover.classList.toggle(b.dataset.turn!, on);
+      }),
+    );
+  });
+</script>

@@ -16,7 +16,7 @@ export const faqGroups: { heading: string; items: FaqItem[] }[] = [
       {
         question: 'What’s the difference between the free plugin and Pro?',
         answer:
-          `The free plugin gives you a working gallery: the comparison slider with Slider, Before and After views, side-by-side, hover-reveal or refined cards, doctor cards, four category styles, a category manager, image cropping and a brand colour, for up to 12 cases and 4 categories. ${p.pro.product} removes those limits. You can make <a href="/docs/your-galleries/">several galleries</a>, each with its own design from thirteen ready-made looks, and see your own cases change while you edit. It also adds the large body map, Someone like you, seven layouts, five more category styles with icons, three more case windows, progress timelines, single cases and carousels on other pages, filters and search, watermarks, privacy covers, consent records, and export and backup. The guided <a href="/photo-app/">Photo app</a> for clinic phones is part of Pro. The <a href="/features/#comparison">comparison table</a> lists everything.`,
+          `The free plugin gives you a working gallery: the comparison slider with Slider, Before and After views, side-by-side, hover-reveal or refined cards, doctor cards, four category styles, a category manager, image cropping and a brand colour, for up to 12 cases and 4 categories. ${p.pro.product} removes those limits. You can make <a href="/docs/your-galleries/">several galleries</a>, each with its own design from thirteen ready-made looks, and see your own cases change while you edit. It also adds the large body map, Someone like you, seven layouts, five more category styles with icons, three more case windows, progress timelines, single cases and carousels on other pages, filters and search, watermarks, privacy covers, consent records, and export and backup. The guided <a href="/photo-app/">Photo app</a> for clinic phones is part of Pro. The <a href="/pricing/#compare">comparison table</a> lists everything.`,
       },
       {
         question: 'Do I need the free plugin to use Pro?',
@@ -199,19 +199,57 @@ export const faqGroups: { heading: string; items: FaqItem[] }[] = [
 
 export const faqItems: FaqItem[] = faqGroups.flatMap((g) => g.items);
 
-/** The six questions on the home page. */
+/** The short answers on the home page. */
 export const homeFaqItems: FaqItem[] = [
-  'What’s the difference between the free plugin and Pro?',
-  'How much does Pro cost?',
-  'Which phones does the Photo app run on?',
-  'Where are the photos stored?',
-  'Can I use before photos I already have?',
-  'Does it work with Elementor, Divi and WPBakery?',
-].map((question) => {
-  const item = faqItems.find((i) => i.question === question);
-  if (!item) throw new Error(`The home page asks for a question that is not in faq.ts: ${question}`);
-  return item;
-});
+  {
+    question: 'Does it work with my website?',
+    answer: 'Yes, if it runs on WordPress: with the WordPress editor, with Elementor, and with a shortcode in every other builder.',
+  },
+  {
+    question: 'Can I have more than one gallery?',
+    answer: 'Yes, with Pro. For example one for the home page and one for your smile page, each with its own look.',
+  },
+  {
+    question: 'Can I use photos I already have?',
+    answer: 'Yes. If the two photos do not match, the line-up tool in Pro helps.',
+  },
+  {
+    question: 'Where are the photos stored?',
+    answer: 'On your own website, in the Media Library of WordPress. We do not get them, and the plugin sends them to no other company.',
+  },
+  {
+    question: 'What if I stop paying?',
+    answer: 'Nothing is deleted. While Pro stays installed, watermarks and privacy covers stay on. The limits of the free plugin apply again.',
+  },
+];
+
+/** The questions on the Pricing page. */
+export const pricingFaqItems: FaqItem[] = [
+  {
+    question: 'Do I need the free plugin for Pro?',
+    answer: 'Yes. Pro is an add-on to the free plugin, and both must be installed. Your cases stay where they are when you add Pro.',
+  },
+  {
+    question: 'Is the price for one website?',
+    answer: 'Yes. On that website you can have as many galleries, cases, staff accounts and phones as you like. If you have several websites, <a href="/contact/">write to us</a> before you buy.',
+  },
+  {
+    question: 'Monthly or yearly: which should I take?',
+    answer: `Both have the same features, and both include the Photo app. A year costs as much as ten months, so ${p.pro.annualNote.replace('months free', 'months are free')}. You can cancel either at any time.`,
+  },
+  {
+    question: 'Does the Photo app cost extra?',
+    answer: 'No. <a href="/photo-app/">MBA Capture</a> is part of Pro, for the phones and tablets of your clinic.',
+  },
+  {
+    question: `I bought Pro for $${p.legacyLifetimePrice}. What changes for me?`,
+    answer: 'Nothing. You keep everything, including the Photo app and updates.',
+  },
+  {
+    question: 'What if it is not right for us?',
+    answer: `<a href="/contact/">Contact us</a> within ${p.guaranteeDays} days of the purchase for a full refund.`,
+  },
+];
 
 /** An answer without HTML, for structured data. */
 export const plainAnswer = (html: string): string =>

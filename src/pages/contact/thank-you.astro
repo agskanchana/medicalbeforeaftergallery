@@ -4,25 +4,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Thank you" description="Your message has been sent to the MBA Gallery team." noindex>
-  <section class="section">
-    <div class="container thanks">
+  <section class="message block on-blue">
+    <div class="container">
       <h1>Thank you</h1>
-      <p>Your message has been sent. If you asked us something and left your email address, we will answer by email.</p>
-      <h2>Where to next?</h2>
-      <p><a href="/">Back to the home page</a> · <a href="/docs/">Documentation</a></p>
+      <p class="lead">Your message has been sent. If you asked us something and left your email address, we will answer by email.</p>
+      <p class="actions">
+        <a class="btn btn-accent" href="/">Back to the home page</a>
+        <a class="btn btn-line" href="/docs/">Documentation</a>
+        <a class="btn btn-line" href="/demo/">Live demos</a>
+      </p>
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .thanks {
-    max-width: 640px;
-  }
-  .thanks p {
-    margin-top: 1rem;
-  }
-  .thanks h2 {
-    margin-top: 2rem;
-    font-size: 1.25rem;
-  }
-</style>

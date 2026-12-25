@@ -1,166 +1,294 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkingGallery from '../components/WorkingGallery.astro';
+import Stages from '../components/Stages.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
-import CtaBanner from '../components/CtaBanner.astro';
-import FeatureShowcase from '../components/FeatureShowcase.astro';
+import { cases, closest, photo } from '../data/demo-cases';
 import { featureGroups } from '../data/features';
 import { site } from '../data/site';
 import { liveDemos } from '../utils/demos';
+
+// "Someone like you" for a woman of 31–45, in the order of the plugin.
+const alike = closest(
+  cases.filter((c) => c.gender === 'Female' && c.age >= 31 && c.age <= 45),
+  { gender: 'Female', age: 38 },
+).slice(0, 4);
 ---
 
 <BaseLayout
   title="Features"
   description={`Features of Medical Before After Gallery (MBA Gallery) free ${site.freeVersion} and Pro ${site.proVersion}: several galleries with their own design, a large body map, comparison slider, layouts, case windows, blocks and Elementor widgets, privacy covers, consent, and export and backup.`}
 >
-  <section class="page-hero">
+  <section class="page-head block on-blue">
     <div class="container">
-      <span class="eyebrow">Features</span>
-      <h1>What the plugin does for your <span class="grad">before &amp; after</span> photos</h1>
+      <h1>Try every look</h1>
       <p class="lead">
-        Free {site.freeVersion} and Pro {site.proVersion}, feature by feature. Each feature is marked <strong>Free</strong> or
-        <strong>Pro</strong>; the screenshots are from the demo site, and {liveDemos.length} demo pages let you try them.
+        The gallery below works. Pick a look, open a case, move the line, change the colour. With Pro, yours does the same with your
+        photos.
       </p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section bench" id="looks">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">In action</span>
-        <h2>The main features, with screenshots</h2>
-        <p>
-          Each screenshot opens the matching demo page. <a href={site.demoUrl}>All demos →</a>
-        </p>
-      </div>
-      <FeatureShowcase />
+      <h2 class="sr-only">The thirteen looks</h2>
+      <WorkingGallery beside />
+      <p class="demos">
+        This is a small copy with sample photos. <a href="/demo/">See the plugin itself in {liveDemos.length} live demos</a>
+      </p>
     </div>
   </section>
 
-  {
-    featureGroups.map((group, i) => (
-      <section class:list={['section', { 'section-soft': i % 2 === 0 }]} id={group.id}>
-        <div class="container">
-          <div class="group-head">
-            <div class="group-icon"><i class={group.icon} aria-hidden="true" /></div>
-            <div>
-              <h2>{group.title}</h2>
-              <p>{group.description}</p>
-            </div>
-          </div>
-          <div class="feat-grid">
-            {group.features.map((f) => (
-              <article class="feat-card card reveal">
-                <div class="feat-icon"><i class={f.icon} aria-hidden="true" /></div>
-                <h3>
-                  {f.title}
-                  {f.tier === 'pro' ? (
-                    <span class="badge badge-pro">Pro</span>
-                  ) : (
-                    <span class="badge badge-free">Free</span>
-                  )}
-                </h3>
-                <p>{f.description}</p>
-              </article>
-            ))}
+  <section class="section section-next" id="for-you">
+    <div class="container">
+      <h2 class="big-head">What it does for you</h2>
+      <div class="tiles">
+        <div class="tile span-7 on-tint2 find">
+          <h3>Patients find their result</h3>
+          <ul class="points two">
+            <li><b>Body map</b>Point at the face, the smile or the body.</li>
+            <li><b>Someone like you</b>The closest gender and age first.</li>
+            <li><b>Filters and search</b>Recovery, doctor, or filters you make yourself.</li>
+            <li><b>Help me choose</b>Up to three short questions of your own.</li>
+          </ul>
+          <div class="alike">
+            <p>Someone like you: a woman, 31–45</p>
+            <ul>
+              {
+                alike.map((c) => (
+                  <li>
+                    <img src={photo(c.id, 'after')} width="576" height="720" loading="lazy" alt={`After: ${c.title}`} />
+                    {c.gender === 'Female' ? 'Woman' : 'Man'}, {c.age}
+                  </li>
+                ))
+              }
+            </ul>
           </div>
         </div>
-      </section>
-    ))
-  }
-
-  <section class="section section-soft">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Free vs Pro</span>
-        <h2>Compare Free and Pro</h2>
+        <div class="tile span-5 on-sky progress">
+          <h3>They see how it goes</h3>
+          <Stages id="shoulder-tribal" />
+          <p>Real photos with dates. Never blended.</p>
+        </div>
+        <div class="tile span-5 on-tint">
+          <h3>You keep order</h3>
+          <ul class="points">
+            <li><b>After photos to take</b>A list of every case that still waits for one.</li>
+            <li><b>Gallery health</b>Finds missing or small photos, and pairs that do not line up.</li>
+            <li><b>Export and backup</b>All cases and photos in ZIP files.</li>
+          </ul>
+        </div>
+        <div class="tile span-7 on-ink">
+          <h3>Patients stay protected</h3>
+          <ul class="points two">
+            <li><b>Consent first</b>Without it, a new case cannot be published.</li>
+            <li><b>Covers</b>Eye bar, blurred face, or a cover for a tattoo.</li>
+            <li><b>Watermarks</b>On copies. Your originals are never changed.</li>
+            <li><b>Your own website</b>Photos and case details are not sent to third parties.</li>
+          </ul>
+        </div>
       </div>
-      <ComparisonTable />
     </div>
   </section>
 
-  <CtaBanner />
+  <section class="section section-next" id="compare">
+    <div class="container">
+      <h2>Free or Pro?</h2>
+      <ComparisonTable short />
+      <p class="actions">
+        <a class="btn" href="/pricing/">See the prices</a>
+        <a class="go" href="/pricing/#compare">Compare everything</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section block on-tint" id="all-features">
+    <div class="container">
+      <div class="head">
+        <h2>Every feature</h2>
+        <p class="lead">Free {site.freeVersion} and Pro {site.proVersion}, subject by subject. Everything in Free is in Pro too.</p>
+      </div>
+      <div class="groups">
+        {
+          featureGroups.map((group) => (
+            <details id={group.id} data-group>
+              <summary>
+                <h3>{group.title}</h3>
+                <span>{group.description}</span>
+              </summary>
+              <ul>
+                {group.features.map((f) => (
+                  <li>
+                    <h4>
+                      {f.title}
+                      <span class:list={['tag', f.tier === 'pro' ? 'tag-pro' : 'tag-free']}>{f.tier === 'pro' ? 'Pro' : 'Free'}</span>
+                    </h4>
+                    <p>{f.description}</p>
+                    {f.href && (
+                      <a href={f.href}>
+                        How it works<span class="sr-only">: {f.title}</span>
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
-<style>
-  .page-hero {
-    background: var(--gradient-soft);
-    padding-block: clamp(2.75rem, 7vw, 4.5rem);
-    text-align: center;
-  }
-  .page-hero .lead {
-    max-width: 58ch;
-    margin: 1rem auto 0;
-  }
-  .grad {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .group-head {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-  .group-icon {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    flex-shrink: 0;
-    border-radius: 16px;
-    background: var(--gradient-primary);
-    color: #fff;
-    font-size: 1.4rem;
-    box-shadow: var(--shadow-primary);
-  }
-  .group-head h2 {
-    font-size: clamp(1.4rem, 3vw, 1.9rem);
-  }
-  .group-head p {
-    color: var(--text-light);
-    margin-top: 0.2rem;
-  }
-  .feat-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-  .feat-card {
-    padding: 1.6rem;
-  }
-  .feat-icon {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 13px;
-    background: var(--primary-50);
-    color: var(--primary);
-    font-size: 1.15rem;
-    margin-bottom: 1rem;
-  }
-  .feat-card h3 {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    font-size: 1.1rem;
-    margin-bottom: 0.45rem;
-  }
-  .feat-card p {
-    color: var(--text-light);
-    font-size: 0.95rem;
-  }
-  @media (max-width: 900px) {
-    .feat-grid {
-      grid-template-columns: repeat(2, 1fr);
+<script>
+  // A link to a group (/features/#browse) opens it.
+  const openGroup = () => {
+    const group = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (group instanceof HTMLDetailsElement) {
+      group.open = true;
+      group.scrollIntoView();
     }
+  };
+  addEventListener('hashchange', openGroup);
+  openGroup();
+</script>
+
+<style>
+  .bench {
+    padding-top: clamp(28px, 3.2vw, 46px);
   }
-  @media (max-width: 560px) {
-    .feat-grid {
-      grid-template-columns: 1fr;
+  #compare .actions {
+    margin-top: 30px;
+  }
+  .demos {
+    margin-top: 18px;
+    color: var(--text-light);
+  }
+  .points {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .points.two {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 34px;
+  }
+  .points b {
+    display: block;
+    font-size: 1.06rem;
+  }
+  .find {
+    display: flex;
+    flex-direction: column;
+  }
+  .alike {
+    margin-top: auto;
+    padding-top: 34px;
+  }
+  .alike p {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .alike ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .alike img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border-radius: 18px;
+    margin-bottom: 8px;
+  }
+  .progress h3 {
+    margin-bottom: 22px;
+  }
+  .progress p {
+    margin-top: 12px;
+  }
+
+  .groups details {
+    border-top: 1px solid #c3d6f7;
+  }
+  .groups details:last-child {
+    border-bottom: 1px solid #c3d6f7;
+  }
+  .groups summary {
+    display: grid;
+    grid-template-columns: 5fr 7fr auto;
+    gap: 4px 5%;
+    align-items: center;
+    min-height: 84px;
+    padding: 16px 0;
+    list-style: none;
+    cursor: pointer;
+  }
+  .groups summary::-webkit-details-marker {
+    display: none;
+  }
+  .groups summary::after {
+    content: '';
+    width: 46px;
+    height: 26px;
+    border-radius: 13px;
+    background: radial-gradient(circle at 13px 50%, #fff 9px, transparent 9.6px) var(--switch-off);
+  }
+  .groups details[open] summary::after {
+    background: radial-gradient(circle at 33px 50%, #fff 9px, transparent 9.6px) var(--primary-dark);
+  }
+  .groups summary span {
+    color: var(--text-light);
+    font-weight: 400;
+  }
+  .groups ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 7%;
+    padding: 14px 0 44px;
+  }
+  .groups h4 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .groups li p {
+    margin-top: 6px;
+    color: var(--text-light);
+  }
+  .groups li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    margin-top: 2px;
+    font-weight: 500;
+    color: var(--primary-darker);
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 800px) {
+    .points.two,
+    .groups ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .alike ul {
+      grid-template-columns: 1fr 1fr;
+    }
+    .groups summary {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .groups summary span {
+      grid-row: 2;
+    }
+    .groups summary::after {
+      grid-row: 1 / 3;
+      grid-column: 2;
     }
   }
 </style>

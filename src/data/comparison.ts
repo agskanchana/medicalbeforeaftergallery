@@ -1,59 +1,95 @@
-// Free vs Pro (the one paid plan, the Photo app included).
-// Rows in comparisonOverrides show words instead of a tick.
+// Free or Pro (the one paid plan, the Photo app included): the whole list for /pricing/, a short one for /features/.
+// true and false read "Yes" and "No"; words and numbers stand as they are.
 
-export interface ComparisonRow {
-  feature: string;
-  free: boolean;
-  pro: boolean;
-}
+export type Value = boolean | string;
+/** What it is, in the free plugin, in Pro. */
+export type ComparisonRow = [name: string, free: Value, pro: Value];
 
-export const comparisonRows: ComparisonRow[] = [
-  { feature: 'Number of cases', free: true, pro: true },
-  { feature: 'Number of categories', free: true, pro: true },
-  { feature: 'Comparison slider with Slider, Before and After views', free: true, pro: true },
-  { feature: 'Hover-reveal cards', free: true, pro: true },
-  { feature: 'Blurred photo background in the case window', free: true, pro: true },
-  { feature: 'Doctors and doctor cards', free: true, pro: true },
-  { feature: 'Category styles', free: true, pro: true },
-  { feature: 'Ways photos compare on a card', free: true, pro: true },
-  { feature: 'Category manager, image cropping and brand colour', free: true, pro: true },
-  { feature: 'Guided case editor and Cases screen', free: true, pro: true },
-  { feature: 'Gallery block and Elementor widget, or a shortcode', free: true, pro: true },
-  { feature: 'Number of galleries', free: true, pro: true },
-  { feature: 'Several photo pairs per case', free: false, pro: true },
-  { feature: 'Refined portrait cards', free: true, pro: true },
-  { feature: 'Thirteen ready-made looks, with a live preview of your own cases', free: false, pro: true },
-  { feature: 'Body map: large above the results, or beside them', free: false, pro: true },
-  { feature: 'Someone like you: the closest results first', free: false, pro: true },
-  { feature: 'Masonry, Rows by treatment, One per row, Flip wall and Open row layouts', free: false, pro: true },
-  { feature: 'Category icons (built-in library or your own image)', free: false, pro: true },
-  { feature: 'Full screen, Comparison desk and Case story windows; swipe like a story on phones', free: false, pro: true },
-  { feature: 'Progress timeline with dated stage photos', free: false, pro: true },
-  { feature: 'Single case, scroll story, category carousel and body map on any page', free: false, pro: true },
-  { feature: 'Galleries that start with your treatments or your doctors', free: false, pro: true },
-  { feature: 'Compare two cases', free: false, pro: true },
-  { feature: 'Find by area and Help me choose', free: false, pro: true },
-  { feature: 'Case filters (incl. doctor), search, sort and shareable links', free: false, pro: true },
-  { feature: 'Shared colours, fonts and corners, five styles and dark mode', free: false, pro: true },
-  { feature: 'Privacy covers for eyes, faces and other areas', free: false, pro: true },
-  { feature: 'Patient consent recorded for each case', free: false, pro: true },
-  { feature: 'Watermarks and protection of the original files', free: false, pro: true },
-  { feature: 'Sensitive-content notice (photo by photo or whole page)', free: false, pro: true },
-  { feature: 'Image annotations with a “What to notice” tour', free: false, pro: true },
-  { feature: 'Booking button in the case window', free: false, pro: true },
-  { feature: 'Setup wizard and ready-to-publish checks', free: false, pro: true },
-  { feature: 'Export and backup of cases, photos and consent records', free: false, pro: true },
-  { feature: 'List of the after photos still to take', free: false, pro: true },
-  { feature: 'Guided Photo app for clinic phones (live match guide, offline queue, privacy lock)', free: false, pro: true },
-  { feature: 'Gallery photographer role and device pairing in wp-admin', free: false, pro: true },
-  { feature: 'Email support and plugin updates while active', free: false, pro: true },
+export const comparisonGroups: { name: string; rows: ComparisonRow[] }[] = [
+  {
+    name: 'Your cases',
+    rows: [
+      ['Cases', 'Up to 12', 'Unlimited'],
+      ['Categories', 'Up to 4', 'Unlimited'],
+      ['Photo pairs in one case', 'One', 'Several'],
+      ['Doctors and doctor cards', true, true],
+      ['Guided case editor and Cases screen', true, true],
+      ['Photo cropping', true, true],
+      ['Category manager: drag categories into order', true, true],
+      ['Progress photos with dates', false, true],
+      ['Notes on the photo: what to notice', false, true],
+    ],
+  },
+  {
+    name: 'How it looks',
+    rows: [
+      ['Galleries, each with its own design', '1', 'Unlimited'],
+      ['Ready-made looks, with a live preview of your own cases', false, '13'],
+      ['Comparison line, with Slider, Before and After views', true, true],
+      ['Cards that show the other photo under the pointer', true, true],
+      ['Portrait cards without boxes', true, true],
+      ['Masonry, Rows by treatment, One per row, Flip wall and Open row', false, true],
+      ['Ways to compare on a card', '2', '6'],
+      ['Category styles', '4', '9'],
+      ['Category icons from the library, or your own image', false, true],
+      ['Blurred photo background in the case window', true, true],
+      ['Full screen, Comparison desk and Case story windows', false, true],
+      ['Your colour', true, true],
+      ['Shared colours, fonts and corners, five styles, dark mode', false, true],
+      ['Block, Elementor widget or shortcode', true, true],
+      ['Single cases, scroll stories and carousels on other pages', false, true],
+    ],
+  },
+  {
+    name: 'How patients find their result',
+    rows: [
+      ['Body map: large, beside the cases, or on any page', false, true],
+      ['Someone like you: the closest results first', false, true],
+      ['Start with your treatments or your doctors', false, true],
+      ['Find by area and Help me choose', false, true],
+      ['Filters, search, sort and links to share', false, true],
+      ['Compare two cases', false, true],
+      ['Booking button in the case window', false, true],
+    ],
+  },
+  {
+    name: 'Protection and order',
+    rows: [
+      ['Patient consent recorded for each case', false, true],
+      ['Privacy covers for eyes, faces and other areas', false, true],
+      ['Watermarks on copies, originals protected', false, true],
+      ['Notice for sensitive photos, one by one or for the page', false, true],
+      ['Setup wizard and checks before you publish', false, true],
+      ['List of after photos to take', false, true],
+      ['Export and backup of cases, photos and consent records', false, true],
+    ],
+  },
+  {
+    name: 'Photo app and help',
+    rows: [
+      ['MBA Capture for clinic phones and tablets', false, true],
+      ['Guide that matches the after photo to the before photo', false, true],
+      ['Photos wait in the app when there is no connection', false, true],
+      ['Own role for photographers, phones managed in WordPress', false, true],
+      ['Plugin updates', true, 'Yes, while active'],
+      ['Email support', false, 'Yes, while active'],
+    ],
+  },
 ];
 
-// Rows where the value is a number or word rather than a tick.
-export const comparisonOverrides: Record<string, { free: string; pro: string }> = {
-  'Number of galleries': { free: '1', pro: 'Unlimited' },
-  'Number of cases': { free: 'Up to 12', pro: 'Unlimited' },
-  'Number of categories': { free: 'Up to 4', pro: 'Unlimited' },
-  'Category styles': { free: '4', pro: '9' },
-  'Ways photos compare on a card': { free: '2', pro: '6' },
-};
+export const comparisonShort: ComparisonRow[] = [
+  ['Cases', 'Up to 12', 'Unlimited'],
+  ['Categories', 'Up to 4', 'Unlimited'],
+  ['Comparison line', true, true],
+  ['Doctor cards', true, true],
+  ['Photo cropping', true, true],
+  ['Ready-made looks', false, '13'],
+  ['Body map and Someone like you', false, true],
+  ['Filters and search', false, true],
+  ['Progress photos with dates', false, true],
+  ['Consent, privacy covers, watermarks', false, true],
+  ['Booking button', false, true],
+  ['Export and backup', false, true],
+  ['MBA Capture for clinic phones', false, true],
+  ['Email support', false, true],
+];

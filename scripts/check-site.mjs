@@ -12,6 +12,7 @@
 // /demo/ except the ones in src/data/demo-retired.json (styles Pro no longer has), which nothing may link,
 // the video files exist. Requests to analytics and the
 // checkout are blocked, so nothing is sent anywhere. One browser, one page at a time.
+// --only checks the pages whose address fits, as a regular expression: --only=docs, or --only='^.(?!docs|blog)' for the rest.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -52,7 +53,7 @@ const pages = [];
   }
 })(DIST);
 pages.sort();
-const list = pages.filter((p) => !ONLY || p.includes(ONLY));
+const list = pages.filter((p) => !ONLY || new RegExp(ONLY).test(p));
 
 const exists = (rel) => {
   const clean = decodeURIComponent(rel.split('#')[0].split('?')[0]);
@@ -202,8 +203,8 @@ for (const l of demoPages) {
   if (!demoLinks.includes(l)) linkProblems.push(`/demo/: the demo page ${l} is not linked`);
 }
 
-// The video files.
-for (const f of ['video/mba-gallery-features.mp4', 'video/mba-gallery-features.webm', 'video/mba-gallery-features-poster.webp', 'video/mba-gallery-features.en.vtt']) {
+// The film (src/data/film.ts).
+for (const f of ['hero-loop.mp4', 'film.mp4', 'film.vtt', 'poster.webp', 'poster-800.webp'].map((n) => `video/film/${n}`)) {
   checks++;
   if (!fs.existsSync(path.join(DIST, f))) linkProblems.push(`missing ${f}`);
 }

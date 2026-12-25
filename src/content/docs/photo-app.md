@@ -11,7 +11,7 @@ The Photo app is called **MBA Capture**. It is part of [MBA Gallery Pro](/pricin
 
 ## What you need
 
-- The free plugin 1.5.1 or newer, and Pro
+- The free plugin 1.6.0 or newer, and Pro
 - An address that starts with **https://**. Without it, phones do not let a website use the camera
 - An iPhone, iPad, Android phone or Android tablet. There is nothing to download from an app store
 

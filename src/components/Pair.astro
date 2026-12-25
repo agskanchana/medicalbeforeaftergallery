@@ -1,0 +1,16 @@
+---
+// Before and after of a sample case, side by side.
+import { caseById } from '../data/demo-cases';
+import { pairHtml } from '../utils/pair';
+
+interface Props {
+  id: string;
+  /** The words under the after photo; "After 4 months" by itself. */
+  note?: string;
+  /** For a pair at the top of a page: it loads at once. */
+  eager?: boolean;
+}
+const { id, note, eager } = Astro.props;
+---
+
+<Fragment set:html={pairHtml(caseById(id), note, eager)} />

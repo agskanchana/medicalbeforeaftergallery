@@ -1,105 +1,87 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
-import video from '../data/video.json';
-const onYouTube = video.player === 'youtube' && !!video.youtubeId;
 const updated = 'December 2026';
 ---
 
 <BaseLayout title="Privacy Policy" description="How medicalbeforeaftergallery.com handles your data, including messages you send through our forms.">
-  <section class="legal">
-    <div class="container narrow">
-      <span class="eyebrow">Legal</span>
+  <header class="text-head block on-tint">
+    <div class="container">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: {updated}</p>
-
-      <div class="prose">
-        <p>
-          This Privacy Policy explains how {site.legalName} (“we”, “us”) handles information when you visit
-          <a href={site.url}>{site.domain}</a> (the “Site”).
-        </p>
-
-        <h2>Information we collect</h2>
-        <ul>
-          <li>
-            <strong>Our forms.</strong> When you send the <a href="/contact/">contact form</a>, we get your name, email,
-            topic and message, so that we can answer. When you <a href="/request-a-feature/">request a feature</a>, we get
-            what you wrote, which plugin you use and, if you give it, your email. Web3Forms delivers these messages to
-            us. It also stores them, and may store your IP address, browser, the time and the page you came from. By
-            its own account it deletes them after three years, unless we delete them sooner.
-          </li>
-          <li>
-            <strong>Analytics.</strong> We use Google Analytics to understand aggregate, anonymized traffic (pages
-            viewed, approximate location, device/browser). This uses cookies.
-          </li>
-          <li>
-            <strong>Server logs.</strong> Our host (GitHub Pages) may process standard request data such as IP address
-            for security and reliability.
-          </li>
-        </ul>
-
-        <h2>How we use information</h2>
-        <ul>
-          <li>To respond to your enquiries and provide support.</li>
-          <li>To measure and improve the Site’s content and performance.</li>
-          <li>To keep the Site secure and operational.</li>
-        </ul>
-
-        <h2>Sharing</h2>
-        <p>
-          We do not sell your personal information. We share data only with the service providers that operate
-          this Site — Google Analytics (analytics), Web3Forms (delivery of our forms), and our checkout
-          provider Freemius if you choose to purchase Pro. Each processes data under their own privacy terms.
-        </p>
-
-        {
-          onYouTube && (
-            <p>
-              The feature video on the home page is hosted by YouTube. Nothing is loaded from YouTube until you press play; from
-              then on, YouTube receives your IP address and may set cookies under Google’s privacy terms.
-            </p>
-          )
-        }
-
-        <h2>Cookies</h2>
-        <p>
-          The Site uses analytics cookies. You can disable cookies in your browser settings; the Site will still
-          function.
-        </p>
-
-        <h2>Patient data</h2>
-        <p>
-          Please do not submit patient images or any protected health information (PHI) through our forms
-          or by email. You are responsible for obtaining valid patient consent and complying with applicable
-          privacy regulations when storing or publishing before/after images on your own website.
-        </p>
-
-        <h2>Your rights</h2>
-        <p>
-          Depending on your location, you may have the right to access, correct or delete the personal information
-          we hold about you. To make a request, use our <a href="/contact/">contact form</a>.
-        </p>
-
-        <h2>Contact</h2>
-        <p>Questions about this policy? <a href="/contact/">Get in touch</a>.</p>
-      </div>
+      <p>Last updated: {updated}</p>
     </div>
-  </section>
+  </header>
+  <div class="container">
+    <div class="prose legal">
+      <p>
+        This Privacy Policy explains how {site.legalName} (“we”, “us”) handles information when you visit
+        <a href={site.url}>{site.domain}</a> (the “Site”).
+      </p>
+
+      <h2>Information we collect</h2>
+      <ul>
+        <li>
+          <strong>Our forms.</strong> When you send the <a href="/contact/">contact form</a>, we get your name, email,
+          topic and message, so that we can answer. When you <a href="/request-a-feature/">request a feature</a>, we get
+          what you wrote, which plugin you use and, if you give it, your email. Web3Forms delivers these messages to
+          us. It also stores them, and may store your IP address, browser, the time and the page you came from. By
+          its own account it deletes them after three years, unless we delete them sooner.
+        </li>
+        <li>
+          <strong>Analytics.</strong> We use Google Analytics to understand aggregate, anonymized traffic (pages
+          viewed, approximate location, device/browser). This uses cookies.
+        </li>
+        <li>
+          <strong>Server logs.</strong> Our host (GitHub Pages) may process standard request data such as IP address
+          for security and reliability.
+        </li>
+      </ul>
+
+      <h2>How we use information</h2>
+      <ul>
+        <li>To respond to your enquiries and provide support.</li>
+        <li>To measure and improve the Site’s content and performance.</li>
+        <li>To keep the Site secure and operational.</li>
+      </ul>
+
+      <h2>Sharing</h2>
+      <p>
+        We do not sell your personal information. We share data only with the service providers that operate
+        this Site — Google Analytics (analytics), Web3Forms (delivery of our forms), and our checkout
+        provider Freemius if you choose to purchase Pro. Each processes data under their own privacy terms.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        The Site uses analytics cookies. You can disable cookies in your browser settings; the Site will still
+        function.
+      </p>
+
+      <h2>Patient data</h2>
+      <p>
+        Please do not submit patient images or any protected health information (PHI) through our forms
+        or by email. You are responsible for obtaining valid patient consent and complying with applicable
+        privacy regulations when storing or publishing before/after images on your own website.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Depending on your location, you may have the right to access, correct or delete the personal information
+        we hold about you. To make a request, use our <a href="/contact/">contact form</a>.
+      </p>
+
+      <h2>Contact</h2>
+      <p>Questions about this policy? <a href="/contact/">Get in touch</a>.</p>
+    </div>
+  </div>
 </BaseLayout>
 
 <style>
   .legal {
-    padding-block: clamp(2.5rem, 6vw, 4rem);
+    max-width: 46rem;
+    padding-block: clamp(28px, 3.4vw, 48px) var(--space);
   }
-  .narrow {
-    max-width: 760px;
-  }
-  .legal h1 {
-    margin-top: 0.5rem;
-  }
-  .updated {
-    color: var(--text-light);
-    font-size: 0.9rem;
-    margin-bottom: 2rem;
+  .text-head p {
+    margin-top: 12px;
   }
 </style>

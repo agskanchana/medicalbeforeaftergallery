@@ -1,0 +1,23 @@
+---
+// The few signs the site uses, drawn here: no icon font and nothing from another server.
+interface Props {
+  name: keyof typeof icons;
+}
+
+const line = 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+const icons = {
+  arrow: `<g ${line}><path d="M4 12h15.5M13 5.5l6.5 6.5-6.5 6.5"/></g>`,
+  back: `<g ${line}><path d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5"/></g>`,
+  external: `<g ${line}><path d="M8 16 18.5 5.5M9.5 5h9.5v9.5M19 18.5H5V9"/></g>`,
+  menu: `<g ${line.replace('2.2', '2.4')}><path d="M3 8h18M3 16h18"/></g>`,
+  close: `<g ${line}><path d="m6 6 12 12M18 6 6 18"/></g>`,
+  play: '<path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/>',
+  pause: '<path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/>',
+  youtube:
+    '<path fill="currentColor" d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.7 12 4.7 12 4.7s-6.8 0-8.5.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 4.8 2.8 2.8 0 0 0 2 2c1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-4.8zM9.8 15.2V8.8l5.6 3.2z"/>',
+};
+
+const { name } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" set:html={icons[name]} />

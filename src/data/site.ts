@@ -90,11 +90,20 @@ export const site = {
   },
 } as const;
 
+/** The rating on WordPress.org in words, for every page that shows it. */
+export const ratingText = `Rated ${site.wpOrg.rating} on WordPress.org by ${site.wpOrg.ratingCount} users`;
+
 /** The Pro price in words, for sentences: "$49 a month, or $490 a year (2 months free)". */
 export const proPriceText = `$${site.pricing.pro.monthly} a month, or $${site.pricing.pro.annual} a year (${site.pricing.pro.annualNote})`;
 
 export type Site = typeof site;
 export type FreemiusPlanKey = keyof typeof site.freemius.plans;
+
+/** The address of the checkout itself: the buy buttons lead there when the Freemius window cannot open. */
+export const checkoutUrl = (plan: FreemiusPlanKey): string => {
+  const { productId, plans } = site.freemius;
+  return `https://checkout.freemius.com/product/${productId}/plan/${plans[plan].planId}/?billing_cycle=${plans[plan].billingCycle}`;
+};
 
 export function getMissingFreemiusFields(): string[] {
   const missing: string[] = [];

@@ -1,0 +1,287 @@
+---
+// The gallery a visitor can try: choose a look, filter, open a case, change the colour.
+// The server draws the first look, src/scripts/gallery.ts makes it work.
+import '../styles/gallery.css';
+import { lookById, looks as allLooks } from '../data/looks';
+import { draw } from '../scripts/gallery';
+
+interface Props {
+  /** Ids from src/data/looks.ts; all thirteen when left out. */
+  looks?: string[];
+  /** The names stand beside the gallery instead of above it. */
+  beside?: boolean;
+}
+
+const { looks = allLooks.map((l) => l.id), beside = false } = Astro.props;
+const list = looks.map(lookById);
+const first = list[0];
+const drawn = draw(first);
+const colours = [
+  ['#1e62d4', 'Blue'],
+  ['#0f1b33', 'Dark blue'],
+  ['#0b6b5c', 'Green'],
+  ['#9a2f55', 'Berry'],
+  ['#8a4b12', 'Bronze'],
+];
+---
+
+<div class:list={['gallery-box', { beside }]} data-gallery>
+  <div class="choose" role="group" aria-label="Choose a look">
+    {
+      list.map((l, i) => (
+        <>
+          {beside && l.kind !== list[i - 1]?.kind && <p class="kind">{l.kind}</p>}
+          <button type="button" data-look={l.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {l.name}
+          </button>
+        </>
+      ))
+    }
+  </div>
+  <div class="work">
+    {beside && <p class="say" data-look-text aria-live="polite"><b>{first.name}.</b> {first.text}</p>}
+    <noscript><p class="say">The gallery stands still here, because JavaScript is switched off in your browser.</p></noscript>
+    <div class="room">
+      <div class="live" data-stage tabindex="0" role="region" aria-label="Sample gallery">
+        <div class={drawn.className} set:html={drawn.html} />
+      </div>
+      <div class="gwin" data-window hidden></div>
+    </div>
+    <p class="sr-only" role="status" data-say></p>
+    <div class="knobs">
+      <fieldset>
+        <legend>Your colour</legend>
+        {
+          colours.map(([value, name], i) => (
+            <label class="dot" style={`--c:${value}`}>
+              <input type="radio" name="gallery-colour" value={value} aria-label={name} data-colour checked={i === 0} />
+              <span />
+            </label>
+          ))
+        }
+      </fieldset>
+      <label class="corners">Corners <input type="range" min="0" max="28" value="16" data-corners /></label>
+      <p>Set once, for all your galleries.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .choose {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .choose button {
+    min-height: 48px;
+    padding: 0 21px;
+    border-radius: 24px;
+    background: var(--primary-50);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .choose button:hover {
+    background: var(--primary-100);
+  }
+  .choose button[aria-pressed='true'] {
+    background: var(--primary-dark);
+    color: #fff;
+    font-weight: 600;
+  }
+  .room {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r);
+    background: var(--primary-50);
+  }
+  .live {
+    height: 760px;
+    padding: clamp(18px, 2.6vw, 40px);
+    overflow: auto;
+    overscroll-behavior-y: auto;
+  }
+  .say {
+    min-height: 3.2em;
+    padding: 8px 4px 14px;
+    color: var(--text-light);
+  }
+  .knobs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 40px;
+    padding: 18px 4px 0;
+  }
+  .knobs fieldset {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .knobs legend {
+    float: left;
+    margin-right: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .dot {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+  }
+  .dot input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .dot span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: inset 0 0 0 5px #fff, 0 0 0 2px var(--border);
+  }
+  .dot input:checked + span {
+    box-shadow: inset 0 0 0 5px #fff, 0 0 0 3px var(--ink);
+  }
+  .dot input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 5px;
+  }
+  .corners {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .corners input {
+    width: 190px;
+    height: 44px;
+    accent-color: var(--primary-dark);
+  }
+  .knobs p {
+    margin-left: auto;
+    color: var(--text-light);
+  }
+  html:not(.js) :is(.choose, .knobs, [data-look-text]) {
+    display: none;
+  }
+
+  /* The names beside the gallery */
+  .beside {
+    display: grid;
+    grid-template-columns: minmax(200px, 2fr) 9.5fr;
+    gap: 0 2.4%;
+    align-items: start;
+  }
+  html:not(.js) .beside {
+    display: block;
+  }
+  .beside .choose {
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+  }
+  .kind {
+    margin-bottom: 8px;
+    padding-left: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  button + .kind {
+    margin-top: 22px;
+  }
+  .beside .choose button {
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 23px;
+    background: none;
+    color: var(--text);
+  }
+  .beside .choose button:hover {
+    background: var(--primary-50);
+  }
+  .beside .choose button[aria-pressed='true'] {
+    background: var(--primary-dark);
+    color: #fff;
+  }
+  .beside .live {
+    height: min(820px, 90vh);
+    min-height: 560px;
+  }
+  @media (max-width: 1100px) {
+    .beside {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    .beside .choose {
+      flex-direction: row;
+      gap: 8px;
+    }
+    .kind {
+      flex-basis: 100%;
+      margin: 6px 0 0 !important;
+      padding: 0;
+    }
+    .beside .choose button {
+      background: var(--primary-50);
+    }
+    .say {
+      min-height: 0;
+    }
+    .knobs p {
+      margin-left: 0;
+    }
+  }
+  @media (max-width: 800px) {
+    .choose,
+    .beside .choose {
+      flex-wrap: nowrap;
+      gap: 8px;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 4px var(--gutter) 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .choose button {
+      flex: none;
+      white-space: nowrap;
+    }
+    .kind {
+      display: none;
+    }
+    .room {
+      margin-inline: calc(var(--edge) - var(--gutter));
+    }
+    .live,
+    .beside .live {
+      height: 640px;
+      padding: 16px 12px;
+    }
+    .knobs {
+      gap: 14px 40px;
+    }
+    .knobs fieldset {
+      flex-wrap: wrap;
+    }
+    .knobs legend {
+      float: none;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+  }
+</style>
+
+<script>
+  import { startGallery } from '../scripts/gallery';
+
+  // Built up when it comes near: the page itself is readable without it.
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((box) => startGallery(box));
+</script>

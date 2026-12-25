@@ -17,81 +17,40 @@ const tags = [...counts.entries()].sort((a, b) => b[1].count - a[1].count);
 ---
 
 <BaseLayout title="Blog topics" description="Browse MBA Gallery blog articles by topic.">
-  <section class="page-hero">
+  <header class="text-head block on-tint">
     <div class="container">
-      <a href="/blog/" class="back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All articles</a>
-      <span class="eyebrow">Blog</span>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/">Blog</a></nav>
       <h1>Browse by topic</h1>
     </div>
-  </section>
+  </header>
 
-  <section class="section">
+  <section class="section topics">
     <div class="container">
       <h2 class="sr-only">Topics</h2>
-      <div class="tags">
+      <ul class="pills">
         {
           tags.map(([slug, { label, count }]) => (
-            <a href={`/blog/tags/${slug}/`} class="tag">
-              <span>#{label}</span>
-              <span class="count">{count}</span>
-            </a>
+            <li>
+              <a href={`/blog/tags/${slug}/`}>
+                {label}
+                <span>
+                  {count}
+                  <span class="sr-only">{count === 1 ? 'article' : 'articles'}</span>
+                </span>
+              </a>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .page-hero {
-    background: var(--gradient-soft);
-    padding-block: clamp(2.5rem, 6vw, 4rem);
-    text-align: center;
+  .topics {
+    padding-top: clamp(30px, 3.4vw, 50px);
   }
-  .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.9rem;
-    color: var(--primary-dark);
-    margin-bottom: 1rem;
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-    justify-content: center;
-    max-width: 760px;
-    margin-inline: auto;
-  }
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
-    padding: 0.6rem 1.1rem;
-    font-weight: 500;
-    color: var(--text);
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-  }
-  .tag:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary-light);
-    color: var(--primary-dark);
-  }
-  .count {
-    display: grid;
-    place-items: center;
-    min-width: 22px;
-    height: 22px;
-    padding-inline: 6px;
-    background: var(--primary-50);
-    color: var(--primary-dark);
-    border-radius: var(--radius-pill);
-    font-size: 0.75rem;
-    font-weight: 700;
+  a > span {
+    color: var(--text-light);
   }
 </style>

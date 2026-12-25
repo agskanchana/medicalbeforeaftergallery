@@ -90,10 +90,7 @@ const forum = 'https://wordpress.org/support/plugin/medical-before-after-gallery
 
   <p class="hint" id={`${id}-note`}>Please send no patient photos, no patient names and no passwords.</p>
 
-  <button type="submit" class="btn btn-primary btn-lg" data-cf-submit>
-    <span class="cf-label">{submitLabel}</span>
-    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-  </button>
+  <button type="submit" class="btn" data-cf-submit><span class="cf-label">{submitLabel}</span></button>
 
   <p class="cf-status" data-cf-status role="status" aria-live="polite" tabindex="-1"></p>
   <p class="cf-fallback" data-cf-fallback hidden>
@@ -104,73 +101,67 @@ const forum = 'https://wordpress.org/support/plugin/medical-before-after-gallery
 
 <style>
   .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
+    display: grid;
+    gap: 20px;
   }
   .row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.1rem;
+    gap: 20px;
   }
   .field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+    display: grid;
+    gap: 6px;
   }
   label,
   legend {
-    font-size: 0.88rem;
     font-weight: 600;
     color: var(--ink);
   }
   input:not([type='checkbox'], [type='radio']),
   select,
   textarea {
-    font-family: inherit;
-    font-size: 1rem;
-    color: var(--text);
-    background: #fff;
-    border: 1.5px solid var(--border-strong);
-    border-radius: var(--radius-sm);
-    padding: 0.75rem 0.9rem;
     width: 100%;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    min-height: 54px;
+    padding: 12px 18px;
+    border: 1.5px solid var(--field);
+    border-radius: 18px;
+    background: #fff;
+    color: var(--ink);
+    line-height: 1.5;
   }
-  input:not([type='checkbox'], [type='radio']):focus,
-  select:focus,
-  textarea:focus {
-    outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px var(--primary-100);
+  select {
+    appearance: none;
+    padding-right: 50px;
+    background: #fff
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f1b33' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      right 18px center / 20px no-repeat;
   }
   textarea {
     resize: vertical;
   }
-  .choices {
-    border: 0;
-    padding: 0;
-  }
   .choices legend {
+    margin-bottom: 4px;
     padding: 0;
-    margin-bottom: 0.4rem;
   }
   .choice {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    min-height: 32px;
-    font-size: 1rem;
+    gap: 12px;
+    min-height: 40px;
     font-weight: 400;
     color: var(--text);
   }
   .choice input {
-    width: 18px;
-    height: 18px;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--primary-dark);
   }
   .hint,
   .cf-fallback {
-    font-size: 0.88rem;
+    font-size: 0.98rem;
     color: var(--text-light);
   }
   .hp {
@@ -181,30 +172,32 @@ const forum = 'https://wordpress.org/support/plugin/medical-before-after-gallery
     opacity: 0;
   }
   button[type='submit'] {
-    align-self: flex-start;
-    margin-top: 0.25rem;
+    justify-self: start;
   }
   button[disabled] {
     opacity: 0.7;
     cursor: progress;
   }
   .cf-status {
-    font-size: 0.95rem;
-    margin: 0;
-    min-height: 1.4em;
+    min-height: 1.6em;
+    font-weight: 600;
+  }
+  .cf-status:empty {
+    min-height: 0;
+    margin-top: -20px;
   }
   .cf-status.success {
     color: var(--accent-text);
   }
   .cf-status.error {
-    color: #b91c1c;
+    color: #b3261e;
   }
-  @media (max-width: 540px) {
+  @media (max-width: 560px) {
     .row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     button[type='submit'] {
-      align-self: stretch;
+      justify-self: stretch;
     }
   }
 </style>

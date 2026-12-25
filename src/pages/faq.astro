@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
-import CtaBanner from '../components/CtaBanner.astro';
 import { faqGroups, faqItems, plainAnswer } from '../data/faq';
 
 const faqJsonLd = {
@@ -23,66 +22,61 @@ const faqJsonLd = {
   description="Answers about MBA Gallery: free or Pro, price, the Photo app and phones, where patient photos are stored, page builders, and what happens when you stop paying."
   jsonLd={faqJsonLd}
 >
-  <section class="page-hero">
+  <section class="page-head is-small block on-blue">
     <div class="container">
-      <span class="eyebrow">FAQ</span>
-      <h1>Frequently asked <span class="grad">questions</span></h1>
-      <p class="lead">Free or Pro, the Photo app, where the photos are, and what happens when you stop paying. No answer here? <a href="/contact/">Write to us</a>.</p>
+      <h1>Frequently asked questions</h1>
+      <p class="lead">Free or Pro, the Photo app, where the photos are, and what happens when you stop paying.</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section answers">
     <div class="container">
       {
         faqGroups.map((group) => (
-          <div class="faq-group">
+          <div class="split">
             <h2>{group.heading}</h2>
             <Faq items={group.items} />
           </div>
         ))
       }
-      <p class="faq-more">
-        No answer here? <a href="/contact/">Write to us</a>. Missing something in the plugin?
-        <a href="/request-a-feature/">Request a feature</a>.
-      </p>
     </div>
   </section>
 
-  <CtaBanner />
+  <section class="section section-next">
+    <div class="container">
+      <div class="tiles">
+        <div class="tile span-6 on-tint2">
+          <h2>No answer here?</h2>
+          <p>Write to us. We answer by email.</p>
+          <p class="actions"><a class="btn" href="/contact/">Contact us</a></p>
+        </div>
+        <div class="tile span-6 on-tint">
+          <h2>Missing something in the plugin?</h2>
+          <p>Tell us what it should do for your clinic.</p>
+          <p class="actions"><a class="btn" href="/request-a-feature/">Request a feature</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .page-hero {
-    background: var(--gradient-soft);
-    padding-block: clamp(2.75rem, 7vw, 4.5rem);
-    text-align: center;
+  .answers {
+    padding-top: clamp(38px, 4.4vw, 64px);
   }
-  .page-hero .lead {
-    max-width: 54ch;
-    margin: 1rem auto 0;
+  .split + .split {
+    margin-top: clamp(54px, 6vw, 88px);
   }
-  .page-hero .lead a {
-    text-decoration: underline;
+  .split h2 {
+    font-size: clamp(1.7rem, 2.7vw, 2.4rem);
+    letter-spacing: -0.04em;
   }
-  .faq-group + .faq-group {
-    margin-top: 2.5rem;
+  .tile h2 {
+    margin-bottom: 10px;
+    font-size: clamp(1.5rem, 2.1vw, 1.9rem);
+    line-height: 1.12;
   }
-  .faq-group h2 {
-    max-width: 760px;
-    margin: 0 auto 1rem;
-    font-size: 1.35rem;
-  }
-  .faq-more {
-    max-width: 760px;
-    margin: 2.5rem auto 0;
-  }
-  .faq-more a {
-    text-decoration: underline;
-  }
-  .grad {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .tile .actions {
+    margin-top: 24px;
   }
 </style>

@@ -1,7 +1,9 @@
 ---
+// A page of the documentation: quiet, white, the menu on the left, what is on the page on the right.
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import DocsSidebar from '../components/DocsSidebar.astro';
+import Icon from '../components/Icon.astro';
 import type { DocEntry } from '../utils/docs';
 
 interface Props {
@@ -26,266 +28,242 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 <BaseLayout title={title} description={description}>
-  <div class="docs">
-    <div class="container docs-grid">
-      <!-- Sidebar -->
-      <aside class="docs-aside">
-        <details class="docs-mobile">
-          <summary>Documentation menu</summary>
-          <DocsSidebar />
-        </details>
-        <div class="docs-desktop">
-          <DocsSidebar />
-        </div>
-      </aside>
-
-      <!-- Content -->
-      <article class="docs-content">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="/docs/">Docs</a>
-          {group && (<><span aria-hidden="true">/</span> <span>{group}</span></>)}
-        </nav>
-        <h1>{title}</h1>
-        {
-          planLabel && (
-            <p class="docs-plan">
-              <span class:list={['badge', plan === 'pro' ? 'badge-pro' : 'badge-free']}>{planLabel.badge}</span> {planLabel.text}
-            </p>
-          )
-        }
-        {description && <p class="docs-lead">{description}</p>}
-
-        <div class="prose docs-prose">
-          <slot />
-        </div>
-
-        <nav class="docs-prevnext" aria-label="Pagination">
-          {
-            prev ? (
-              <a href={`/docs/${prev.id}/`} class="pn prev">
-                <span class="pn-label"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Previous</span>
-                <span class="pn-title">{prev.data.title}</span>
-              </a>
-            ) : (
-              <span />
-            )
-          }
-          {
-            next && (
-              <a href={`/docs/${next.id}/`} class="pn next">
-                <span class="pn-label">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                <span class="pn-title">{next.data.title}</span>
-              </a>
-            )
-          }
-        </nav>
-      </article>
-
-      <!-- On this page -->
+  <header class="text-head block on-tint">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/docs/">Docs</a>
+        {group && (<><span aria-hidden="true">/</span> <span>{group}</span></>)}
+      </nav>
+      <h1>{title}</h1>
+      {description && <p class="lead">{description}</p>}
       {
-        toc.length > 0 && (
-          <aside class="docs-toc">
-            <p class="toc-title">On this page</p>
-            <ul>
-              {toc.map((h) => (
-                <li class:list={[`depth-${h.depth}`]}>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </aside>
+        planLabel && (
+          <p class="plan">
+            <span class:list={['tag', plan === 'pro' ? 'tag-pro' : 'tag-free']}>{planLabel.badge}</span> {planLabel.text}
+          </p>
         )
       }
     </div>
+  </header>
+
+  <div class="container docs-grid">
+    <aside class="menu">
+      <details class="menu-phone">
+        <summary>All pages of the documentation</summary>
+        <DocsSidebar />
+      </details>
+      <div class="menu-wide"><DocsSidebar /></div>
+    </aside>
+
+    <article>
+      <div class="prose">
+        <slot />
+      </div>
+      <nav class="turn" aria-label="Previous and next page">
+        {
+          prev && (
+            <a href={`/docs/${prev.id}/`}>
+              <span><Icon name="back" /> Previous</span>
+              <b>{prev.data.title}</b>
+            </a>
+          )
+        }
+        {
+          next && (
+            <a href={`/docs/${next.id}/`} class="next">
+              <span>Next <Icon name="arrow" /></span>
+              <b>{next.data.title}</b>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+
+    {
+      toc.length > 0 && (
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title">On this page</p>
+          <ul>
+            {toc.map((h) => (
+              <li class:list={{ sub: h.depth === 3 }}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
   </div>
 </BaseLayout>
 
 <style>
-  .docs {
-    padding-block: 2.5rem 4rem;
-  }
-  .docs-grid {
-    display: grid;
-    grid-template-columns: 250px minmax(0, 1fr) 200px;
-    gap: 2.5rem;
-    align-items: start;
-  }
-  .docs-aside,
-  .docs-toc {
-    position: sticky;
-    top: calc(var(--header-h) + 1.5rem);
-    align-self: start;
-    max-height: calc(100vh - var(--header-h) - 3rem);
-    overflow-y: auto;
-  }
-  .docs-mobile {
-    display: none;
-  }
-
-  .crumbs {
-    display: flex;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    color: var(--text-light);
-    margin-bottom: 0.75rem;
-  }
-  .crumbs a {
-    color: var(--primary-dark);
-  }
-  .docs-content h1 {
-    font-size: clamp(1.8rem, 4vw, 2.4rem);
-  }
-  .docs-plan {
+  .plan {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
-    margin-top: 0.75rem;
-    font-size: 0.9rem;
-    color: var(--text-light);
+    gap: 6px 12px;
+    margin-top: 18px;
   }
-  .docs-lead {
-    font-size: 1.1rem;
-    color: var(--text-light);
-    margin-top: 0.75rem;
+  .docs-grid {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 46rem) minmax(180px, 230px);
+    justify-content: space-between;
+    gap: 0 clamp(32px, 4.4vw, 72px);
+    align-items: start;
+    padding-block: clamp(34px, 4vw, 58px) var(--space);
   }
-  .docs-prose {
-    margin-top: 2rem;
+  .menu,
+  .toc {
+    position: sticky;
+    top: calc(var(--header-h) + 18px);
+    max-height: calc(100vh - var(--header-h) - 36px);
+    overflow-y: auto;
+    /* Room for the focus ring inside the scrolling box. */
+    margin: -6px;
+    padding: 6px;
+  }
+  .menu {
+    margin-left: -14px;
+  }
+  .menu-phone {
+    display: none;
   }
 
-  .docs-prevnext {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 3rem;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--border);
+  .turn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+    margin-top: 58px;
   }
-  .pn {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.9rem 1.1rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    max-width: 48%;
-    transition: border-color 0.18s ease, transform 0.18s ease;
+  .turn a {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+    padding: 20px 24px;
+    border-radius: 24px;
+    background: var(--primary-50);
+    text-decoration: none;
   }
-  .pn:hover {
-    border-color: var(--primary-light);
-    transform: translateY(-2px);
+  .turn a:hover {
+    background: var(--primary-100);
   }
-  .pn.next {
+  .turn .next {
+    grid-column: 2;
     text-align: right;
-    margin-left: auto;
   }
-  .pn-label {
-    font-size: 0.78rem;
-    color: var(--text-lighter);
+  .turn span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-light);
   }
-  .pn-title {
+  .turn .next span {
+    justify-content: flex-end;
+  }
+  .turn :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .toc {
+    font-size: 0.94rem;
+  }
+  .toc p {
+    margin-bottom: 8px;
     font-weight: 600;
     color: var(--ink);
   }
-
-  .docs-toc {
-    font-size: 0.85rem;
-  }
-  .toc-title {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-lighter);
-    margin-bottom: 0.75rem;
-  }
-  .docs-toc ul {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    border-left: 2px solid var(--border);
-  }
-  .docs-toc a {
+  .toc a {
     display: block;
-    padding-left: 0.85rem;
-    margin-left: -2px;
-    border-left: 2px solid transparent;
-    color: var(--text-light);
+    padding: 5px 0 5px 14px;
+    border-left: 2px solid var(--border);
     line-height: 1.4;
+    text-decoration: none;
+    color: var(--text-light);
   }
-  .docs-toc a:hover {
-    color: var(--primary-dark);
+  .toc .sub a {
+    padding-left: 28px;
   }
-  .docs-toc .depth-3 a {
-    padding-left: 1.6rem;
-    font-size: 0.82rem;
+  .toc a:hover {
+    color: var(--primary-darker);
   }
-  .docs-toc a.toc-active {
-    color: var(--primary-dark);
+  .toc a[aria-current] {
+    border-color: var(--primary-dark);
+    color: var(--primary-darker);
     font-weight: 600;
-    border-left-color: var(--primary);
   }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1240px) {
     .docs-grid {
-      grid-template-columns: 230px minmax(0, 1fr);
+      grid-template-columns: 240px minmax(0, 1fr);
     }
-    .docs-toc {
+    .toc {
       display: none;
     }
   }
-  @media (max-width: 820px) {
+  @media (max-width: 1000px) {
     .docs-grid {
       grid-template-columns: minmax(0, 1fr);
+      padding-top: 16px;
     }
-    .docs-aside {
+    .menu {
       position: static;
       max-height: none;
+      margin: 0 0 30px;
+      padding: 0;
       overflow: visible;
     }
-    .docs-desktop {
+    .menu-wide {
       display: none;
     }
-    .docs-mobile {
+    .menu-phone {
       display: block;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.5rem 1rem;
-      background: #fff;
+      border-radius: 24px;
+      box-shadow: inset 0 0 0 1px var(--border);
     }
-    .docs-mobile summary {
-      cursor: pointer;
+    .menu-phone summary {
+      display: flex;
+      align-items: center;
+      min-height: 52px;
+      padding: 0 22px;
       font-weight: 600;
-      padding: 0.4rem 0;
+      cursor: pointer;
     }
-    .docs-mobile[open] summary {
-      margin-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
+    .menu-phone[open] {
+      padding-bottom: 18px;
+    }
+    .menu-phone > :global(nav) {
+      padding: 0 8px;
+    }
+  }
+  @media (max-width: 560px) {
+    .turn {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .turn .next {
+      grid-column: 1;
     }
   }
 </style>
 
 <script>
-  // Highlight the current TOC entry while scrolling
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.docs-toc a'));
-  if (links.length) {
-    const map = new Map<string, HTMLAnchorElement>();
-    links.forEach((l) => {
-      const id = decodeURIComponent(l.getAttribute('href') || '').slice(1);
-      if (id) map.set(id, l);
-    });
-    const headings = [...map.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            links.forEach((l) => l.classList.remove('toc-active'));
-            map.get(e.target.id)?.classList.add('toc-active');
-          }
-        });
-      },
-      { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+  // The part of the page one reads is marked in "On this page".
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const byId = new Map(links.map((l) => [decodeURIComponent(l.hash.slice(1)), l]));
+  if (byId.size) {
+    const seen = new IntersectionObserver(
+      (entries) =>
+        entries
+          .filter((e) => e.isIntersecting)
+          .forEach((e) => {
+            links.forEach((l) => l.removeAttribute('aria-current'));
+            byId.get(e.target.id)?.setAttribute('aria-current', 'true');
+          }),
+      { rootMargin: '-80px 0px -70% 0px' },
     );
-    headings.forEach((h) => io.observe(h));
+    byId.forEach((_, id) => {
+      const heading = document.getElementById(id);
+      if (heading) seen.observe(heading);
+    });
   }
 </script>

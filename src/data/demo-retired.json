@@ -1,5 +1,5 @@
 {
-  "_note": "Demo pages of styles that Pro 1.7.0 no longer has. The site never links them; scripts/check-site.mjs reads this list. Take a page off the list once the demo site has dropped it.",
+  "_note": "Demo pages of styles that Pro 1.7.0 no longer has. The site never links them; scripts/check-site.mjs reads this list. Since 25 December 2026 the demo site sends each of these addresses on to the closest demo; the list keeps the website from linking them.",
   "pages": {
     "/pro-demos/window-drawer/": "Drawer window: opens the Standard window now",
     "/pro-demos/expanding-strips/": "layout: shows Clean grid now",

@@ -16,8 +16,8 @@ export interface Specialty {
   slug: string;
   /** Short name, as in "for {name}". */
   name: string;
-  /** Font Awesome icon class. */
-  icon: string;
+  /** The sample case at the top of the page (src/data/demo-cases.ts). */
+  example: string;
   title: string;
   description: string;
   lead: string;
@@ -36,7 +36,7 @@ export const specialties: Specialty[] = [
   {
     slug: 'dental',
     name: 'dental practices',
-    icon: 'fa-solid fa-tooth',
+    example: 'aligners',
     title: 'Before and after gallery for dental practices',
     description:
       'Smile makeovers, implants, veneers, whitening and orthodontics: a before and after gallery for dental practices on WordPress, free with a Pro add-on.',
@@ -61,7 +61,7 @@ export const specialties: Specialty[] = [
   {
     slug: 'plastic-surgery',
     name: 'plastic surgery practices',
-    icon: 'fa-solid fa-user-doctor',
+    example: 'body-contouring',
     title: 'Before and after gallery for plastic surgery practices',
     description:
       'Face, nose, breast and body contouring results in a before and after gallery for plastic surgeons on WordPress: several angles per case, a body map, a gallery that starts with your surgeons and a notice for sensitive photos.',
@@ -82,7 +82,7 @@ export const specialties: Specialty[] = [
   {
     slug: 'dermatology',
     name: 'dermatology practices',
-    icon: 'fa-solid fa-hand-sparkles',
+    example: 'melasma',
     title: 'Before and after gallery for dermatology practices',
     description:
       'Acne, scars, pigmentation and skin rejuvenation results in a before and after gallery for dermatology practices on WordPress, with zoom, a magnifier, case filters and a guided search.',
@@ -103,7 +103,7 @@ export const specialties: Specialty[] = [
   {
     slug: 'hair-restoration',
     name: 'hair restoration clinics',
-    icon: 'fa-solid fa-scissors',
+    example: 'crown-fue',
     title: 'Before and after gallery for hair restoration clinics',
     description:
       'Hair transplant and hairline results with dated progress photos: a before and after gallery for hair restoration clinics on WordPress, with a progress timeline in every case window and on any page.',
@@ -124,7 +124,7 @@ export const specialties: Specialty[] = [
   {
     slug: 'med-spa',
     name: 'med spas',
-    icon: 'fa-solid fa-spa',
+    example: 'lip-filler',
     title: 'Before and after gallery for med spas and aesthetic clinics',
     description:
       'Injectables, laser, skin and body treatments in a before and after gallery for med spas on WordPress: treatment icons, a Spa style, a treatment hub and a guided search.',
@@ -145,7 +145,7 @@ export const specialties: Specialty[] = [
   {
     slug: 'weight-loss',
     name: 'weight loss clinics',
-    icon: 'fa-solid fa-weight-scale',
+    example: 'medical-weight-loss',
     title: 'Before and after gallery for weight loss clinics',
     description:
       'Medical weight loss, bariatric surgery and body contouring results with dated progress photos: a before and after gallery for weight loss clinics on WordPress.',

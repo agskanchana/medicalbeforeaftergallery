@@ -11,6 +11,7 @@ const TYPES = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.avif': 'image/avif',
   '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf',
   '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.mp4': 'video/mp4', '.webm': 'video/webm',
+  '.vtt': 'text/vtt; charset=utf-8',
 };
 export function serveStatic(dir, port, host = '127.0.0.1') {
   const root = path.resolve(dir);
@@ -20,8 +21,19 @@ export function serveStatic(dir, port, host = '127.0.0.1') {
     try { rel = decodeURIComponent(req.url.split('?')[0]); } catch { rel = '/'; }
     let file = path.join(root, rel);
     const send = (status, f) => {
-      res.writeHead(status, { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
-      fs.createReadStream(f).pipe(res);
+      const size = stat(f).size;
+      const head = { 'Content-Type': TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes' };
+      // Parts of a file: without them a browser cannot go to another place in a film.
+      const part = status === 200 && /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+      if (part && Number(part[1]) < size) {
+        const start = Number(part[1]);
+        const end = Math.min(part[2] ? Number(part[2]) : size - 1, size - 1);
+        res.writeHead(206, { ...head, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': Math.max(0, end - start + 1) });
+        fs.createReadStream(f, { start, end }).on('error', () => res.destroy()).pipe(res);
+        return;
+      }
+      res.writeHead(status, { ...head, 'Content-Length': size });
+      fs.createReadStream(f).on('error', () => res.destroy()).pipe(res);
     };
     const notFound = () => {
       const f = path.join(root, '404.html');

@@ -29,13 +29,22 @@ You’ll find the menu **MBA Gallery** in the admin sidebar, with your cases, ca
 
 ## 2. Add the Pro add-on
 
-Pro extends the free plugin, so keep the free plugin active. Use the newest version of both: the blocks and Elementor widgets need free **1.6.0**, the Photo app needs free 1.5.1.
+Pro extends the free plugin, so keep the free plugin active. Use the newest version of both: the Photo app, the blocks and the Elementor widgets need free **1.6.0**.
 
 1. After purchasing Pro, download the Pro add-on ZIP.
 2. Go to **Plugins → Add New → Upload Plugin** and upload the ZIP.
 3. Click **Activate**.
 
 If the free plugin is missing or too old, Pro stays switched off and says so in a notice.
+
+### If the upload is refused
+
+The Pro ZIP is about **20 MB**, because the Photo app’s face and body recognition is inside it (nothing is loaded from other companies later). Some web hosts allow only smaller uploads. WordPress then says “The uploaded file exceeds the upload_max_filesize directive” or “The link you followed has expired”. One of these helps:
+
+- Ask your host to raise the upload limit to **32 MB** or more. Many hosts also let you change it yourself in their control panel, under PHP settings (`upload_max_filesize` and `post_max_size`).
+- Or unpack the ZIP on your computer and copy the folder `mba-gallery-pro` to `wp-content/plugins/` with your host’s file manager or FTP. Then activate it under **Plugins**.
+
+You need this only once. Updates come through WordPress and don’t use the upload.
 
 ## 3. Activate your Pro license
 

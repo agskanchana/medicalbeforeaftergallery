@@ -6,86 +6,79 @@ const updated = 'December 2026';
 ---
 
 <BaseLayout title="Terms of Service" description="The terms that govern use of this website, the MBA Gallery plugin and Pro subscriptions.">
-  <section class="legal">
-    <div class="container narrow">
-      <span class="eyebrow">Legal</span>
+  <header class="text-head block on-tint">
+    <div class="container">
       <h1>Terms of Service</h1>
-      <p class="updated">Last updated: {updated}</p>
-
-      <div class="prose">
-        <p>
-          These Terms govern your use of <a href={site.url}>{site.domain}</a>, the Medical Before After Gallery
-          plugin (the “Plugin”). By using the Site or the Plugin, you agree to these Terms.
-        </p>
-
-        <h2>Plans &amp; licence</h2>
-        <p>
-          The free Plugin is distributed under the GPL v2 or later. The paid plan — <strong>{p.pro.name}</strong>
-          (${p.pro.monthly} a month or ${p.pro.annual} a year) — is licensed on a recurring subscription basis and entitles you to updates
-          and support while your plan is active, on the number of sites included with your purchase. The Pro add-on
-          may not be redistributed.
-        </p>
-        <p>
-          Customers who previously purchased the ${p.legacyLifetimePrice} lifetime licence keep everything included
-          with their original purchase, including updates and the Photo app.
-        </p>
-
-        <h2>Payments, renewals, cancellation &amp; refunds</h2>
-        <p>
-          Pro purchases and renewals are processed by our checkout provider, Freemius. Subscriptions renew
-          automatically at the end of each billing period unless cancelled. You may cancel auto-renewal at any time
-          from your Freemius customer portal or from <strong>MBA Gallery → Help &amp; account</strong> inside
-          WordPress; your plan stays active until the end of the period you already paid for.
-        </p>
-        <p>
-          We offer a {p.guaranteeDays}-day money-back guarantee on new Pro purchases — <a href="/contact/">contact us</a>
-          within {p.guaranteeDays} days of purchase for a full refund.
-        </p>
-        <p>
-          If a subscription ends while Pro stays installed alongside the free plugin, your cases, categories and
-          settings stay on your site, and visitor-facing photo safety features (watermarked copies, privacy covers,
-          the notice for sensitive photos and original-file protection) continue running with your saved settings. Pro looks, blocks and widgets,
-          admin tools, updates and the Photo app stop, and the free plugin’s 12-case / 4-category limits apply again
-          until you renew.
-        </p>
-
-        <h2>Acceptable use</h2>
-        <p>
-          You are responsible for the content you publish using the Plugin, including obtaining valid patient
-          consent for any before/after images and complying with all applicable medical-advertising and privacy
-          laws in your jurisdiction.
-        </p>
-
-        <h2>Disclaimer</h2>
-        <p>
-          The Site and Plugin are provided “as is” without warranties of any kind. We do not warrant
-          that the Plugin will be error-free or uninterrupted. To the maximum extent permitted by law, we are not
-          liable for any indirect or consequential damages arising from use of the Site or Plugin.
-        </p>
-
-        <h2>Changes</h2>
-        <p>We may update these Terms from time to time. Continued use of the Site constitutes acceptance of the updated Terms.</p>
-
-        <h2>Contact</h2>
-        <p>Questions? <a href="/contact/">Contact us</a>.</p>
-      </div>
+      <p>Last updated: {updated}</p>
     </div>
-  </section>
+  </header>
+  <div class="container">
+    <div class="prose legal">
+      <p>
+        These Terms govern your use of <a href={site.url}>{site.domain}</a>, the Medical Before After Gallery
+        plugin (the “Plugin”). By using the Site or the Plugin, you agree to these Terms.
+      </p>
+
+      <h2>Plans &amp; licence</h2>
+      <p>
+        The free Plugin is distributed under the GPL v2 or later. The paid plan — <strong>{p.pro.name}</strong>
+        (${p.pro.monthly} a month or ${p.pro.annual} a year) — is licensed on a recurring subscription basis and entitles you to updates
+        and support while your plan is active, on the number of sites included with your purchase. The Pro add-on
+        may not be redistributed.
+      </p>
+      <p>
+        Customers who previously purchased the ${p.legacyLifetimePrice} lifetime licence keep everything included
+        with their original purchase, including updates and the Photo app.
+      </p>
+
+      <h2>Payments, renewals, cancellation &amp; refunds</h2>
+      <p>
+        Pro purchases and renewals are processed by our checkout provider, Freemius. Subscriptions renew
+        automatically at the end of each billing period unless cancelled. You may cancel auto-renewal at any time
+        from your Freemius customer portal or from <strong>MBA Gallery → Help &amp; account</strong> inside
+        WordPress; your plan stays active until the end of the period you already paid for.
+      </p>
+      <p>
+        We offer a {p.guaranteeDays}-day money-back guarantee on new Pro purchases — <a href="/contact/">contact us</a>
+        within {p.guaranteeDays} days of purchase for a full refund.
+      </p>
+      <p>
+        If a subscription ends while Pro stays installed alongside the free plugin, your cases, categories and
+        settings stay on your site, and visitor-facing photo safety features (watermarked copies, privacy covers,
+        the notice for sensitive photos and original-file protection) continue running with your saved settings. Pro looks, blocks and widgets,
+        admin tools, updates and the Photo app stop, and the free plugin’s 12-case / 4-category limits apply again
+        until you renew.
+      </p>
+
+      <h2>Acceptable use</h2>
+      <p>
+        You are responsible for the content you publish using the Plugin, including obtaining valid patient
+        consent for any before/after images and complying with all applicable medical-advertising and privacy
+        laws in your jurisdiction.
+      </p>
+
+      <h2>Disclaimer</h2>
+      <p>
+        The Site and Plugin are provided “as is” without warranties of any kind. We do not warrant
+        that the Plugin will be error-free or uninterrupted. To the maximum extent permitted by law, we are not
+        liable for any indirect or consequential damages arising from use of the Site or Plugin.
+      </p>
+
+      <h2>Changes</h2>
+      <p>We may update these Terms from time to time. Continued use of the Site constitutes acceptance of the updated Terms.</p>
+
+      <h2>Contact</h2>
+      <p>Questions? <a href="/contact/">Contact us</a>.</p>
+    </div>
+  </div>
 </BaseLayout>
 
 <style>
   .legal {
-    padding-block: clamp(2.5rem, 6vw, 4rem);
+    max-width: 46rem;
+    padding-block: clamp(28px, 3.4vw, 48px) var(--space);
   }
-  .narrow {
-    max-width: 760px;
-  }
-  .legal h1 {
-    margin-top: 0.5rem;
-  }
-  .updated {
-    color: var(--text-light);
-    font-size: 0.9rem;
-    margin-bottom: 2rem;
+  .text-head p {
+    margin-top: 12px;
   }
 </style>

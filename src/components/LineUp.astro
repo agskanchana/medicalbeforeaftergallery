@@ -1,0 +1,288 @@
+---
+// "Try it": the after photo of a sample case and the outline of its before photo. Works with src/scripts/line-up.ts;
+// without JavaScript the finished pair stands here.
+const wall = (which: string) => `/images/cases/wall-forehead-lines-${which}.webp`;
+---
+
+<div class="line-up" data-line-up>
+  <p class="ask" id="line-up-ask" data-ask>Try it: move the photo until the dots sit in the rings.</p>
+  <div class="view" data-view tabindex="0" role="slider" aria-labelledby="line-up-ask" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45">
+    <div class="cam" data-photo style="transform: translate(15%, 9%) scale(0.74)">
+      <img src={wall('after')} width="2400" height="1000" alt="The after photo, not lined up yet" draggable="false" />
+      <svg viewBox="0 0 680 850" aria-hidden="true"><circle cx="284.5" cy="452.6" r="11"></circle><circle cx="449" cy="452.6" r="11"></circle></svg>
+    </div>
+    <svg class="guide" viewBox="0 0 680 850" aria-hidden="true">
+      <g transform="matrix(.939 0 0 .939 19.7 69.5)">
+        <path class="thin" d="M365 196C470 196 566 268 572 400C578 560 500 722 365 722C230 722 150 560 156 400C162 268 260 196 365 196Z"></path>
+        <circle cx="282" cy="408" r="37"></circle>
+        <circle cx="457" cy="408" r="37"></circle>
+        <path d="M204 350Q250 308 318 352M420 350Q480 308 530 354M370 420V508M330 520Q352 540 372 532Q394 540 418 520M298 606Q340 586 370 594Q400 586 444 606Q372 656 298 606Z"></path>
+      </g>
+    </svg>
+  </div>
+  <div class="view result" data-result hidden>
+    <div class="cam"><img src={wall('after')} width="2400" height="1000" loading="lazy" alt="After: softer forehead lines" draggable="false" /></div>
+    <div class="cam top"><img src={wall('before')} width="2400" height="1000" loading="lazy" alt="Before: forehead lines" draggable="false" /></div>
+    <b aria-hidden="true"></b>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" data-line />
+  </div>
+  <div class="bar">
+    <p class="cue" data-cue aria-live="polite">Step closer</p>
+    <p>Match <b data-score>45</b></p>
+  </div>
+  <div class="tools">
+    <label>Distance<input type="range" min="66" max="124" value="74" aria-label="Distance: step closer or back" data-zoom /></label>
+    <button type="button" class="btn btn-line" data-show>Show me</button>
+    <button type="button" class="btn shoot" data-shoot disabled>Take photo</button>
+  </div>
+  <noscript>
+    <div class="view result still">
+      <div class="cam"><img src={wall('after')} width="2400" height="1000" alt="After: softer forehead lines" /></div>
+      <div class="cam top"><img src={wall('before')} width="2400" height="1000" alt="Before: forehead lines" /></div>
+    </div>
+    <p>Before and after in one photo: the same angle, the same distance.</p>
+  </noscript>
+</div>
+
+<style>
+  .line-up {
+    width: min(100%, calc((100svh - 334px) * 0.8));
+    min-width: min(100%, 340px);
+    max-width: 470px;
+    justify-self: end;
+  }
+  .ask {
+    margin-bottom: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .view {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--r) var(--r) 0 0;
+    background: #d3d4d8;
+    cursor: grab;
+    touch-action: none;
+  }
+  .view:active {
+    cursor: grabbing;
+  }
+  .view:focus-visible {
+    outline-width: 4px;
+  }
+  /* The border of the app: orange until it fits, then green. */
+  .view:not(.result)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border: 8px solid var(--wait);
+    border-bottom-width: 6px;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: border-color 0.15s;
+  }
+  .good .view:not(.result)::after {
+    border-color: var(--accent-dark);
+  }
+  .cam {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 100%;
+  }
+  .cam img {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 353%;
+    max-width: none;
+    transform: translateX(-50%);
+  }
+  .view:not(.result) .cam img {
+    -webkit-mask-image: linear-gradient(transparent, #000 16%);
+    mask-image: linear-gradient(transparent, #000 16%);
+  }
+  .cam svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .cam circle {
+    fill: var(--wait);
+    stroke: #fff;
+    stroke-width: 3;
+  }
+  .good .cam circle {
+    fill: var(--accent-dark);
+  }
+  .guide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 4;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.65));
+    pointer-events: none;
+  }
+  .guide .thin {
+    stroke-width: 2;
+    opacity: 0.75;
+  }
+
+  /* Both photos with one line */
+  .result {
+    --x: 50%;
+    border-radius: var(--r);
+    background: #cdced2;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .result .top {
+    clip-path: inset(0 calc(100% - var(--x)) 0 0);
+  }
+  .result b {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--x);
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    pointer-events: none;
+  }
+  .result b::after {
+    content: '';
+    position: absolute;
+    left: -21px;
+    bottom: 22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f1b33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E")
+      center / 26px no-repeat;
+  }
+  .result input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .result:focus-within {
+    outline: 4px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 70px;
+    padding: 0 24px;
+    border-radius: 0 0 var(--r) var(--r);
+    background: var(--ink);
+  }
+  .bar p {
+    color: #fff;
+  }
+  .bar :is(.cue, b) {
+    font-size: 1.36rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .bar b {
+    display: inline-block;
+    min-width: 1.5em;
+    margin-left: 6px;
+    text-align: right;
+  }
+  .good .bar {
+    background: var(--accent);
+  }
+  .good .bar :is(p, b) {
+    color: var(--ink);
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .tools label {
+    display: grid;
+    align-content: center;
+    flex: 1 1 130px;
+    min-width: 0;
+    color: #fff;
+  }
+  .tools input {
+    width: 100%;
+    height: 26px;
+    margin: 0;
+    accent-color: #fff;
+  }
+  .tools .btn {
+    min-height: 50px;
+    padding: 0 20px;
+  }
+  .shoot {
+    background: var(--accent);
+    color: var(--ink);
+  }
+  .shoot:hover {
+    background: var(--accent-light);
+  }
+  .shoot:disabled {
+    background: var(--primary-deep);
+    color: var(--primary-100);
+    cursor: not-allowed;
+  }
+  .taken :is(.bar, .tools label, .shoot) {
+    display: none;
+  }
+  :global(html:not(.js)) :is(.ask, .view:not(.still), .bar, .tools) {
+    display: none;
+  }
+  .still {
+    margin-bottom: 14px;
+  }
+  @media (max-width: 1100px) {
+    .line-up {
+      width: 100%;
+      max-width: 470px;
+      justify-self: start;
+    }
+  }
+  @media (max-width: 800px) {
+    .line-up {
+      max-width: none;
+      justify-self: stretch;
+    }
+    .tools label {
+      flex: 1 0 100%;
+    }
+    .tools .btn {
+      flex: 1;
+    }
+    .bar :is(.cue, b) {
+      font-size: 1.2rem;
+    }
+  }
+</style>
+
+<script>
+  import { startLineUp } from '../scripts/line-up';
+  document.querySelectorAll<HTMLElement>('[data-line-up]').forEach(startLineUp);
+</script>
