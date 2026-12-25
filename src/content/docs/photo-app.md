@@ -6,7 +6,7 @@ groupOrder: 7
 order: 1
 ---
 
-The Photo app (MBA Capture) comes with the **Pro + Photo app** plan. It helps your staff take after photos that match the before photos, and sends them to your own website as drafts. What it does is on the [Photo app page](/photo-app/).
+The Photo app (MBA Capture) is part of **MBA Gallery Pro**. It helps your staff take after photos that match the before photos, and sends them to your own website as drafts. What it does is on the [Photo app page](/photo-app/).
 
 ## What you need
 
@@ -35,7 +35,7 @@ The list shows each device with its waiting photos, its last contact and its app
 
 ## After photos to take
 
-**MBA Gallery → After photos to take** is in both Pro plans. It lists every case that has a before photo but no after photo yet, with the longest wait first. In the app the same cases are under **Waiting for photos**: tap a case and take its after photo.
+**MBA Gallery → After photos to take** lists every case that has a before photo but no after photo yet, with the longest wait first. In the app the same cases are under **Waiting for photos**: tap a case and take its after photo.
 
 It is a list to look at. The plugin does not send reminders.
 

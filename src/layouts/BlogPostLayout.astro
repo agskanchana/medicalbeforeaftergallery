@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import { formatDate, isoDate, slugifyTag } from '../utils/format';
-import { site } from '../data/site';
+import { site, proPriceText } from '../data/site';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -74,10 +74,10 @@ const jsonLd = {
       <div class="post-cta card">
         <div>
           <h3>Try it on your own site</h3>
-          <p>Install the free plugin from WordPress.org, or choose a Pro plan from ${site.pricing.proGallery.annual}/year.</p>
+          <p>Install the free plugin from WordPress.org, or get {site.pricing.pro.product}: {proPriceText}.</p>
         </div>
         <div class="post-cta-actions">
-          <a class="btn btn-primary" href="/pricing/">See Pro plans</a>
+          <a class="btn btn-primary" href="/pricing/">See pricing</a>
           <a class="btn btn-secondary" href={site.wpOrgUrl} target="_blank" rel="noopener noreferrer">Download free</a>
         </div>
       </div>

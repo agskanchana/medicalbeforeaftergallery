@@ -1,6 +1,6 @@
 // FAQ written from the readmes and the plugin code.
 // Answers are plain text or inline HTML; rendered into an accordion and FAQPage JSON-LD.
-import { site } from './site';
+import { site, proPriceText } from './site';
 
 export interface FaqItem {
   question: string;
@@ -13,7 +13,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'What’s the difference between the free plugin and Pro?',
     answer:
-      `The free plugin gives you a working gallery: the comparison slider with Slider, Before and After views, side-by-side, hover-reveal or refined cards, doctor cards, four category styles, a category manager, image cropping and a brand colour, for up to 12 cases and 4 categories. ${p.proGallery.name} removes those limits. You can make <a href="/docs/your-galleries/">several galleries</a>, each with its own design from thirteen ready-made looks, and see your own cases change while you edit. It also adds the large body map, Someone like you, seven layouts, five more category styles with icons, three more case windows, progress timelines, single cases and carousels on other pages, filters and search, watermarks, privacy covers, consent records, and export and backup. ${p.proPhotoApp.name} adds the guided <a href="/photo-app/">Photo app</a> for clinic phones. The <a href="/features/#comparison">comparison table</a> lists everything.`,
+      `The free plugin gives you a working gallery: the comparison slider with Slider, Before and After views, side-by-side, hover-reveal or refined cards, doctor cards, four category styles, a category manager, image cropping and a brand colour, for up to 12 cases and 4 categories. ${p.pro.product} removes those limits. You can make <a href="/docs/your-galleries/">several galleries</a>, each with its own design from thirteen ready-made looks, and see your own cases change while you edit. It also adds the large body map, Someone like you, seven layouts, five more category styles with icons, three more case windows, progress timelines, single cases and carousels on other pages, filters and search, watermarks, privacy covers, consent records, and export and backup. The guided <a href="/photo-app/">Photo app</a> for clinic phones is part of Pro. The <a href="/features/#comparison">comparison table</a> lists everything.`,
   },
   {
     question: 'Do I need the free plugin to use Pro?',
@@ -23,10 +23,10 @@ export const faqItems: FaqItem[] = [
   {
     question: 'How much does Pro cost?',
     answer:
-      `The free plugin is $0 on WordPress.org. <strong>${p.proGallery.name}</strong> is $${p.proGallery.annual}/year. <strong>${p.proPhotoApp.name}</strong> (recommended) is $${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year. Every Pro plan has a ${p.guaranteeDays}-day money-back guarantee. People who bought the $${p.legacyLifetimePrice} lifetime licence keep everything, including the Photo app and updates.`,
+      `The free plugin is $0 on WordPress.org. ${p.pro.product} has one plan, <strong>${p.pro.name}</strong>: ${proPriceText}. Every feature and the Photo app are included, with a ${p.guaranteeDays}-day money-back guarantee. People who bought the $${p.legacyLifetimePrice} lifetime licence keep everything, including the Photo app and updates.`,
   },
   {
-    question: 'How do I cancel, and what happens when a plan ends?',
+    question: 'How do I cancel, and what happens when my plan ends?',
     answer:
       'You can cancel auto-renewal at any time from your Freemius customer portal (linked in your purchase email) or from <strong>MBA Gallery → Help &amp; account</strong> inside WordPress, and your plan stays active until the end of the paid period. If a plan ends and Pro stays installed, <strong>nothing is deleted and patient photo protection stays on</strong>: visitors keep seeing the watermarked copies, privacy covers and the notice for sensitive photos stay on, “Block original files” stays on, and a case whose consent has ended or was withdrawn stays off the website. Pro looks, blocks and widgets, admin tools, updates and the Photo app stop, and the free plugin’s 12-case / 4-category limits apply again until you renew (your extra cases stay saved in WordPress). Photos waiting to upload on a paired phone stay on the phone and are not erased.',
   },
@@ -103,6 +103,6 @@ export const faqItems: FaqItem[] = [
   {
     question: 'What happens to my cases if I deactivate Pro or delete the plugin?',
     answer:
-      'Your cases, categories and settings stay. If you deactivate Pro, the gallery goes back to the free plugin’s features and limits (12 cases and 4 categories) — note that deactivating Pro also turns off its watermarks and its notice for sensitive photos, while leaving Pro active after a plan ends keeps them on. Deleting the free plugin keeps your cases too, unless you first tick “Also delete all cases, categories and doctors when this plugin is deleted”. With Pro you can also download everything first: <a href="/docs/export-and-backup/">export and backup</a>.',
+      'Your cases, categories and settings stay. If you deactivate Pro, the gallery goes back to the free plugin’s features and limits (12 cases and 4 categories) — note that deactivating Pro also turns off its watermarks and its notice for sensitive photos, while leaving Pro active after your plan ends keeps them on. Deleting the free plugin keeps your cases too, unless you first tick “Also delete all cases, categories and doctors when this plugin is deleted”. With Pro you can also download everything first: <a href="/docs/export-and-backup/">export and backup</a>.',
   },
 ];

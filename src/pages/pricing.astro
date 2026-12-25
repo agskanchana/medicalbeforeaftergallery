@@ -4,7 +4,7 @@ import Pricing from '../components/Pricing.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import Faq from '../components/Faq.astro';
 import { faqItems } from '../data/faq';
-import { site } from '../data/site';
+import { site, proPriceText } from '../data/site';
 
 const p = site.pricing;
 
@@ -17,29 +17,21 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: 'Medical Before After Gallery Pro',
-  description: `Pro plans for the Medical Before After Gallery WordPress plugin: ${p.proGallery.name} ($${p.proGallery.annual}/year) and ${p.proPhotoApp.name} ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year).`,
+  description: `The Pro add-on for the Medical Before After Gallery WordPress plugin, with the guided Photo app: ${proPriceText}.`,
   brand: { '@type': 'Brand', name: site.name },
   offers: [
     {
       '@type': 'Offer',
-      name: `${p.proGallery.name} (annual)`,
-      price: String(p.proGallery.annual),
+      name: `${p.pro.name} (monthly)`,
+      price: String(p.pro.monthly),
       priceCurrency: p.currency,
       availability: 'https://schema.org/InStock',
       url: site.url + '/pricing/',
     },
     {
       '@type': 'Offer',
-      name: `${p.proPhotoApp.name} (annual)`,
-      price: String(p.proPhotoApp.annual),
-      priceCurrency: p.currency,
-      availability: 'https://schema.org/InStock',
-      url: site.url + '/pricing/',
-    },
-    {
-      '@type': 'Offer',
-      name: `${p.proPhotoApp.name} (monthly)`,
-      price: String(p.proPhotoApp.monthly),
+      name: `${p.pro.name} (yearly)`,
+      price: String(p.pro.annual),
       priceCurrency: p.currency,
       availability: 'https://schema.org/InStock',
       url: site.url + '/pricing/',
@@ -50,16 +42,16 @@ const jsonLd = {
 
 <BaseLayout
   title="Pricing"
-  description={`Medical Before After Gallery (MBA Gallery) pricing: Free on WordPress.org, ${p.proGallery.name} $${p.proGallery.annual}/year, and ${p.proPhotoApp.name} $${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year. Every Pro plan has a ${p.guaranteeDays}-day money-back guarantee.`}
+  description={`Medical Before After Gallery (MBA Gallery) pricing: Free on WordPress.org, or Pro with the Photo app for ${proPriceText}. ${p.guaranteeDays}-day money-back guarantee.`}
   jsonLd={jsonLd}
 >
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow">Pricing</span>
-      <h1>Simple plans for <span class="grad">growing clinics</span></h1>
+      <h1>One Pro plan, <span class="grad">everything included</span></h1>
       <p class="lead">
-        Start free on WordPress.org. Choose {p.proGallery.name} for your website, or add the guided{' '}
-        <a href="/photo-app/">Photo app</a> for clinic phones. Every Pro plan has a {p.guaranteeDays}-day money-back guarantee.
+        Start free on WordPress.org. {p.pro.product} removes the limits and adds your own designs, photo protection and the guided{' '}
+        <a href="/photo-app/">Photo app</a> for clinic phones. It has a {p.guaranteeDays}-day money-back guarantee.
       </p>
     </div>
   </section>
@@ -75,7 +67,7 @@ const jsonLd = {
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Plain terms</span>
-        <h2>Cancelling, and what happens if a plan ends</h2>
+        <h2>Cancelling, and what happens if your plan ends</h2>
         <p>No surprises and no patient photos left unprotected if a card fails or you cancel.</p>
       </div>
 
@@ -121,7 +113,7 @@ const jsonLd = {
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Compare plans</span>
+        <span class="eyebrow">Free vs Pro</span>
         <h2>What’s included</h2>
       </div>
       <ComparisonTable />

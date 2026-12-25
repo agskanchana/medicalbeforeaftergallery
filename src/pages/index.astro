@@ -40,7 +40,7 @@ const p = site.pricing;
 // Software + rating, matching the rating shown in the testimonials section.
 const homeTitle = 'Medical Before After Gallery (MBA Gallery) — before and after galleries for clinics';
 const homeDescription =
-  'Medical Before After Gallery (MBA Gallery) is a WordPress plugin for before and after photo galleries in clinics: free on WordPress.org, with Pro plans adding several galleries with their own design, a body map, privacy covers, consent records, backup and a guided Photo app.';
+  'Medical Before After Gallery (MBA Gallery) is a WordPress plugin for before and after photo galleries in clinics: free on WordPress.org, with MBA Gallery Pro adding several galleries with their own design, a body map, privacy covers, consent records, backup and a guided Photo app.';
 
 const softwareJsonLd = {
   '@context': 'https://schema.org',
@@ -60,26 +60,18 @@ const softwareJsonLd = {
     { '@type': 'Offer', name: p.free.name, price: String(p.free.price), priceCurrency: p.currency, url: site.wpOrgUrl },
     {
       '@type': 'Offer',
-      name: `${p.proGallery.name} (annual)`,
-      price: String(p.proGallery.annual),
+      name: `${p.pro.name} (monthly)`,
+      price: String(p.pro.monthly),
       priceCurrency: p.currency,
-      description: 'Annual plan with unlimited cases, all Pro gallery features',
+      description: 'Billed monthly. All Pro features and the guided Photo app.',
       url: site.url + '/pricing/',
     },
     {
       '@type': 'Offer',
-      name: `${p.proPhotoApp.name} (annual)`,
-      price: String(p.proPhotoApp.annual),
+      name: `${p.pro.name} (yearly)`,
+      price: String(p.pro.annual),
       priceCurrency: p.currency,
-      description: 'Annual plan with all Pro gallery features and the guided Photo app',
-      url: site.url + '/pricing/',
-    },
-    {
-      '@type': 'Offer',
-      name: `${p.proPhotoApp.name} (monthly)`,
-      price: String(p.proPhotoApp.monthly),
-      priceCurrency: p.currency,
-      description: 'Monthly plan with all Pro gallery features and the guided Photo app',
+      description: 'Billed yearly. All Pro features and the guided Photo app.',
       url: site.url + '/pricing/',
     },
   ],
@@ -124,7 +116,7 @@ const videoJsonLd = video.uploadDate
           consent records, export and backup, and a guided <a href="/photo-app/">Photo app</a> for clinic phones.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="/pricing/">See Pro plans</a>
+          <a class="btn btn-primary btn-lg" href="/pricing/">See Pro pricing</a>
           <a class="btn btn-secondary btn-lg" href={site.wpOrgUrl} target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-wordpress" aria-hidden="true"></i> Download free
           </a>
@@ -187,7 +179,7 @@ const videoJsonLd = video.uploadDate
   <section class="section section-soft" id="photo-app" aria-labelledby="photo-app-title">
     <div class="container photo-app-grid">
       <div class="photo-app-copy">
-        <span class="eyebrow"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> {p.proPhotoApp.name}</span>
+        <span class="eyebrow"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Included in Pro</span>
         <h2 id="photo-app-title">Take matching before &amp; after photos on a clinic phone</h2>
         <p class="lead">
           Before you build a gallery, the photos have to line up. <strong>MBA Capture</strong> overlays the before
@@ -390,8 +382,8 @@ const videoJsonLd = video.uploadDate
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Pricing</span>
-        <h2>Simple plans, from free</h2>
-        <p>Start free on WordPress.org, or choose {p.proGallery.name} or {p.proPhotoApp.name}. Every Pro plan has a {p.guaranteeDays}-day money-back guarantee.</p>
+        <h2>Free, or one Pro plan with everything</h2>
+        <p>Start free on WordPress.org, or get {p.pro.product} with the Photo app included. Pro has a {p.guaranteeDays}-day money-back guarantee.</p>
       </div>
       <Pricing />
     </div>

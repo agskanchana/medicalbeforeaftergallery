@@ -467,7 +467,7 @@ export const featureGroups: FeatureGroup[] = [
   {
     id: 'photo-app',
     title: 'Photo app',
-    description: 'In the Pro + Photo app plan: matching photos from a clinic phone.',
+    description: 'Part of Pro: matching photos from a clinic phone.',
     icon: 'fa-solid fa-mobile-screen-button',
     features: [
       {
@@ -479,7 +479,7 @@ export const featureGroups: FeatureGroup[] = [
       },
       {
         title: 'After photos to take',
-        description: 'In both Pro plans: a list of every case that has a before photo but no after photo yet, the longest wait first. The app shows the same cases.',
+        description: 'A list of every case that has a before photo but no after photo yet, the longest wait first. The app shows the same cases.',
         icon: 'fa-solid fa-clipboard-list',
         tier: 'pro',
         href: '/docs/photo-app/#after-photos-to-take',

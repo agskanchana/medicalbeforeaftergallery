@@ -33,7 +33,6 @@ export const site = {
   gaId: 'G-B88DD33940',
 
   // Freemius checkout (Pro purchase).
-  // Fill in each planId and pricingId before running a production build.
   // While any field below is empty, `npm run build` fails so an incomplete checkout cannot go live.
   freemius: {
     productId: '25192',
@@ -41,19 +40,15 @@ export const site = {
     productName: 'Medical Before After Gallery',
     image: 'https://medicalbeforeaftergallery.com/100-100.jpg',
     plans: {
-      proGalleryAnnual: {
-        planId: '',
-        pricingId: '',
-        billingCycle: 'annual',
-      },
-      proPhotoAppMonthly: {
-        planId: '',
-        pricingId: '',
+      // One paid plan: the same plan and pricing id for both billing cycles.
+      proMonthly: {
+        planId: '90097',
+        pricingId: '141915',
         billingCycle: 'monthly',
       },
-      proPhotoAppAnnual: {
-        planId: '',
-        pricingId: '',
+      proAnnual: {
+        planId: '90097',
+        pricingId: '141915',
         billingCycle: 'annual',
       },
     },
@@ -71,15 +66,13 @@ export const site = {
       name: 'Free',
       price: 0,
     },
-    proGallery: {
-      name: 'Pro gallery',
-      annual: 149,
-    },
-    proPhotoApp: {
+    // The only paid plan. The Photo app is always part of it.
+    pro: {
       name: 'Pro + Photo app',
+      product: 'MBA Gallery Pro',
       monthly: 49,
-      annual: 390,
-      recommended: true,
+      annual: 490,
+      annualNote: '2 months free',
     },
   },
 
@@ -96,6 +89,9 @@ export const site = {
     youtube: 'https://www.youtube.com/@mba_gallery',
   },
 } as const;
+
+/** The Pro price in words, for sentences: "$49 a month, or $490 a year (2 months free)". */
+export const proPriceText = `$${site.pricing.pro.monthly} a month, or $${site.pricing.pro.annual} a year (${site.pricing.pro.annualNote})`;
 
 export type Site = typeof site;
 export type FreemiusPlanKey = keyof typeof site.freemius.plans;

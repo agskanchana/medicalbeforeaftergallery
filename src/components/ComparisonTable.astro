@@ -20,13 +20,9 @@ const cell = (val: boolean) =>
             <span class="ct-plan">{p.free.name}</span>
             <span class="ct-price">$0</span>
           </th>
-          <th scope="col">
-            <span class="ct-plan">{p.proGallery.name}</span>
-            <span class="ct-price">${p.proGallery.annual}/yr</span>
-          </th>
           <th scope="col" class="ct-pro-col">
-            <span class="ct-plan ct-plan-pro">{p.proPhotoApp.name}</span>
-            <span class="ct-price">${p.proPhotoApp.annual}/yr or ${p.proPhotoApp.monthly}/mo</span>
+            <span class="ct-plan ct-plan-pro">{p.pro.name}</span>
+            <span class="ct-price">${p.pro.monthly} a month or ${p.pro.annual} a year</span>
           </th>
         </tr>
       </thead>
@@ -38,9 +34,8 @@ const cell = (val: boolean) =>
               <tr>
                 <th scope="row">{row.feature}</th>
                 <td>{override ? <span class="ct-text">{override.free}</span> : <Fragment set:html={cell(row.free)} />}</td>
-                <td>{override ? <span class="ct-text">{override.proGallery}</span> : <Fragment set:html={cell(row.proGallery)} />}</td>
                 <td class="ct-pro-col">
-                  {override ? <span class="ct-text ct-text-pro">{override.proPhotoApp}</span> : <Fragment set:html={cell(row.proPhotoApp)} />}
+                  {override ? <span class="ct-text ct-text-pro">{override.pro}</span> : <Fragment set:html={cell(row.pro)} />}
                 </td>
               </tr>
             );
@@ -51,11 +46,8 @@ const cell = (val: boolean) =>
           <td>
             <a class="btn btn-secondary btn-sm" href={site.wpOrgUrl} target="_blank" rel="noopener noreferrer">Download free</a>
           </td>
-          <td>
-            <a class="btn btn-secondary btn-sm" href="/pricing/">Choose Pro gallery</a>
-          </td>
           <td class="ct-pro-col">
-            <a class="btn btn-primary btn-sm" href="/pricing/">Choose Pro + Photo app</a>
+            <a class="btn btn-primary btn-sm" href="/pricing/">Choose Pro</a>
           </td>
         </tr>
       </tbody>
@@ -65,7 +57,7 @@ const cell = (val: boolean) =>
 
 <style>
   .comparison {
-    max-width: 960px;
+    max-width: 820px;
     margin-inline: auto;
   }
   .ct-scroll {
@@ -78,7 +70,6 @@ const cell = (val: boolean) =>
   .ct-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 640px;
   }
   .ct-table thead th {
     background: var(--bg-soft);
@@ -142,6 +133,25 @@ const cell = (val: boolean) =>
   .btn-sm {
     padding: 0.55rem 1rem;
     font-size: 0.84rem;
+  }
+  @media (min-width: 601px) {
+    .ct-price {
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 600px) {
+    .ct-table thead th,
+    .ct-table tbody th,
+    .ct-table tbody td {
+      padding-inline: 0.55rem;
+    }
+    .ct-table .ct-actions td {
+      padding-inline: 0.25rem;
+    }
+    .ct-table .btn-sm {
+      padding-inline: 0.5rem;
+      font-size: 0.78rem;
+    }
   }
   tbody tr:hover th,
   tbody tr:hover td {

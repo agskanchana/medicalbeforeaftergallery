@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
 import CtaBanner from '../components/CtaBanner.astro';
-import { site } from '../data/site';
+import { site, proPriceText } from '../data/site';
 
 const p = site.pricing;
 
@@ -85,9 +85,9 @@ const appFaqs = [
       'Yes. Pro includes a dedicated <strong>Gallery photographer</strong> role that only allows using the Capture app and their own profile — they cannot change site settings, themes, plugins or other posts. Administrators can see every paired device and revoke access in one click.',
   },
   {
-    question: 'Which plan includes the Photo app?',
+    question: 'Is the Photo app included in Pro?',
     answer:
-      `The Photo app is included in <strong>${p.proPhotoApp.name}</strong> ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year), along with everything in ${p.proGallery.name}. People who bought the $${p.legacyLifetimePrice} lifetime licence keep everything, including the Photo app.`,
+      `Yes. The Photo app is part of ${p.pro.product}, at no extra cost: ${proPriceText}. People who bought the $${p.legacyLifetimePrice} lifetime licence keep everything, including the Photo app.`,
   },
 ];
 
@@ -118,14 +118,14 @@ const jsonLd = [
 
 <BaseLayout
   title="Photo app — Guided before & after photography"
-  description={`Take matching before and after photos on clinic phones with MBA Capture, built into ${p.proPhotoApp.name}. Live alignment guides, automatic framing, no camera-roll saves, straight to your WordPress site as drafts.`}
+  description={`Take matching before and after photos on clinic phones with MBA Capture, built into ${p.pro.product}. Live alignment guides, automatic framing, no camera-roll saves, straight to your WordPress site as drafts.`}
   jsonLd={jsonLd}
 >
   <!-- ============ HERO ============ -->
   <section class="page-hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Included in {p.proPhotoApp.name}</span>
+        <span class="eyebrow"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Included in {p.pro.product}</span>
         <h1>Matching before &amp; after photos, <span class="grad">straight from a clinic phone</span></h1>
         <p class="lead">
           Good before and after galleries start at the camera. <strong>MBA Capture</strong> guides your staff to the
@@ -133,7 +133,7 @@ const jsonLd = [
           never to the phone’s camera roll.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="/pricing/">See {p.proPhotoApp.name} plans</a>
+          <a class="btn btn-primary btn-lg" href="/pricing/">See pricing</a>
           <a class="btn btn-secondary btn-lg" href="#how-it-works">See the 3 steps</a>
         </div>
         <ul class="hero-pills">
@@ -379,7 +379,7 @@ const jsonLd = [
 
   <CtaBanner
     title="Ready for consistent before & after photos?"
-    text={`Get ${p.proPhotoApp.name} ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year). Every plan has a ${p.guaranteeDays}-day money-back guarantee.`}
+    text={`The Photo app is part of ${p.pro.product}: ${proPriceText}, with a ${p.guaranteeDays}-day money-back guarantee.`}
   />
 
   <p class="container credits">

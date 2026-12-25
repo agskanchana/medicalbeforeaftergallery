@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, proPriceText } from '../data/site';
 
 interface Props {
   title?: string;
@@ -7,7 +7,7 @@ interface Props {
 }
 const {
   title = 'Ready to showcase your results?',
-  text = `Start free on WordPress.org, or choose a Pro plan from $${site.pricing.proGallery.annual}/year.`,
+  text = `Start free on WordPress.org, or get ${site.pricing.pro.product}: ${proPriceText}.`,
 } = Astro.props;
 ---
 
@@ -17,7 +17,7 @@ const {
       <h2>{title}</h2>
       <p>{text}</p>
       <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="/pricing/">See Pro plans</a>
+        <a class="btn btn-primary btn-lg" href="/pricing/">See pricing</a>
         <a class="btn btn-secondary btn-lg" href={site.wpOrgUrl} target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-wordpress" aria-hidden="true"></i> Download free
         </a>

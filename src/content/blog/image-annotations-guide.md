@@ -66,6 +66,6 @@ Annotations pair naturally with the rest of the Pro toolkit — [multiple image 
 
 > ### Ready to guide every visitor's eye?
 >
-> Image annotations are included in **MBA Gallery Pro** — starting at $149/year with a 30-day money-back guarantee.
+> Image annotations are included in **MBA Gallery Pro** — $49 a month, or $490 a year (2 months free), with a 30-day money-back guarantee.
 >
 > [See pricing](/pricing/) · [View the live demos](/demo/)

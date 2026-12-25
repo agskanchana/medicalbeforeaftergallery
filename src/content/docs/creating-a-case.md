@@ -39,4 +39,4 @@ With Pro, a new case can be published only when the [patient’s consent](/docs/
 
 ## Limits of the free plugin
 
-The free plugin has up to **12 cases** and **4 categories**. Pro removes both limits. If a Pro plan ends, your cases stay in WordPress and the gallery goes back to the free limits.
+The free plugin has up to **12 cases** and **4 categories**. Pro removes both limits. If your Pro plan ends, your cases stay in WordPress and the gallery goes back to the free limits.

@@ -106,8 +106,9 @@ Edit `src/data/site.ts`:
    link to each. Add new reviews the same way.
 4. **Social profiles** — `site.social`: filled-in profiles appear in the footer and in the
    Organization structured data (`sameAs`).
-5. Prices live in `src/data/site.ts` (`pricing`). The GA id is set; the Freemius plan ids are still empty, and a
-   production build stops until they are filled in. For a local build: `ALLOW_INCOMPLETE_CHECKOUT=1`.
+5. Prices live in `src/data/site.ts` (`pricing`). The GA id is set; so are the Freemius ids (one
+   paid plan, the same ids for monthly and yearly). A production build stops if one of them is empty;
+   `ALLOW_INCOMPLETE_CHECKOUT=1` skips that check for a local build.
 
 ## Deploy (GitHub Pages, apex domain)
 
