@@ -1,6 +1,6 @@
 // The film: a silent loop at the top of the home page, and the whole film with sound in a window.
-// These files and the lines below are the only place that knows them. The film of 25 December 2026 is in place
-// (next/film17/out; stills in stills.jpg). For another film:
+// These files and the lines below are the only place that knows them. The film of 26 December 2026 is in place
+// (next/film20/out). For another film:
 //   1. Replace hero-loop.mp4, film.mp4, film.vtt and poster.webp (1600 x 900), and poster-800.webp (800 x 450, the same picture).
 //   2. Set uploadDate, duration, title and description, and the start of each scene of the loop.
 // The production build refuses the older stand-in files and missing ones (assertRealFilm).
@@ -17,9 +17,9 @@ export const film = {
 
   title: 'Medical Before After Gallery: before and after photos on your clinic website',
   description:
-    'How a clinic shows its results with Medical Before After Gallery for WordPress: the comparison slider, the body map, thirteen looks, the phone app that lines up the after photo, eye covers, watermark and patient consent.',
-  uploadDate: '2026-12-25',
-  duration: 'PT1M18S',
+    'How a clinic shows its results with Medical Before After Gallery for WordPress: the comparison slider, the body map, thirteen looks, the photo app MBA Capture that lines up the after photo, eye covers, watermark and patient consent.',
+  uploadDate: '2026-12-26',
+  duration: 'PT1M27S',
 
   /** What the loop shows, and the second each scene starts at. */
   scenes: [
