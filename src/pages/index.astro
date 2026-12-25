@@ -28,7 +28,7 @@ const groupIcons: Record<string, string> = {
   free: 'fa-brands fa-wordpress',
   layouts: 'fa-solid fa-table-cells-large',
   categories: 'fa-solid fa-icons',
-  templates: 'fa-solid fa-swatchbook',
+  style: 'fa-solid fa-swatchbook',
   browse: 'fa-solid fa-filter',
   window: 'fa-solid fa-window-maximize',
   embeds: 'fa-solid fa-code',
@@ -40,7 +40,7 @@ const p = site.pricing;
 // Software + rating, matching the rating shown in the testimonials section.
 const homeTitle = 'Medical Before After Gallery (MBA Gallery) — before and after galleries for clinics';
 const homeDescription =
-  'Medical Before After Gallery (MBA Gallery) is a WordPress plugin for before and after photo galleries in clinics: free on WordPress.org, with Pro plans adding the guided Photo app, free setup, a live map, layouts, case windows, progress timelines, single-case embeds and watermarks.';
+  'Medical Before After Gallery (MBA Gallery) is a WordPress plugin for before and after photo galleries in clinics: free on WordPress.org, with Pro plans adding several galleries with their own design, a body map, privacy covers, consent records, backup and a guided Photo app.';
 
 const softwareJsonLd = {
   '@context': 'https://schema.org',
@@ -63,7 +63,7 @@ const softwareJsonLd = {
       name: `${p.proGallery.name} (annual)`,
       price: String(p.proGallery.annual),
       priceCurrency: p.currency,
-      description: 'Annual plan with unlimited cases, all Pro gallery features and free setup',
+      description: 'Annual plan with unlimited cases, all Pro gallery features',
       url: site.url + '/pricing/',
     },
     {
@@ -71,7 +71,7 @@ const softwareJsonLd = {
       name: `${p.proPhotoApp.name} (annual)`,
       price: String(p.proPhotoApp.annual),
       priceCurrency: p.currency,
-      description: 'Annual plan with all Pro gallery features, guided Photo app and free setup',
+      description: 'Annual plan with all Pro gallery features and the guided Photo app',
       url: site.url + '/pricing/',
     },
     {
@@ -119,9 +119,9 @@ const videoJsonLd = video.uploadDate
         <h1>Show your patients real <span class="grad">before &amp; after</span> results</h1>
         <p class="lead">
           <strong>Medical Before After Gallery (MBA Gallery)</strong> is a before and after gallery for medical and aesthetic
-          practices. The free plugin gives you a comparison slider, categories and doctor cards. Pro adds the guided{' '}
-          <a href="/photo-app/">Photo app</a> for clinic phones, <a href="/setup/">free setup</a>, a live map, Someone like you,
-          eleven layouts, full-screen case windows, scroll stories, watermarks and more.
+          practices. The free plugin gives you a comparison slider, categories and doctor cards. Pro adds{' '}
+          <a href="/docs/your-galleries/">several galleries</a>, each with its own design, a large body map, privacy covers and
+          consent records, export and backup, and a guided <a href="/photo-app/">Photo app</a> for clinic phones.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="/pricing/">See Pro plans</a>
@@ -148,7 +148,7 @@ const videoJsonLd = video.uploadDate
           <span class="bar" aria-hidden="true"><span></span><span></span><span></span></span>
           <img
             src="/video/clips/live-map.webp"
-            alt="The live map: a face beside the before and after cases of the area pointed at"
+            alt="The body map: a face beside the before and after cases of the area pointed at"
             width="1280"
             height="720"
             loading="eager"
@@ -201,7 +201,7 @@ const videoJsonLd = video.uploadDate
         </ul>
         <div class="photo-app-cta">
           <a href="/photo-app/" class="btn btn-primary btn-lg">Explore the Photo app <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <a href="/setup/" class="btn btn-secondary btn-lg">Free setup with yearly plans</a>
+          <a href="/pricing/" class="btn btn-secondary btn-lg">See prices</a>
         </div>
       </div>
 
@@ -248,7 +248,7 @@ const videoJsonLd = video.uploadDate
     <div class="container">
       <div class="section-head">
         <h2>See Pro at work</h2>
-        <p>The live map, Someone like you, the flip wall and more, in under two minutes.</p>
+        <p>The body map, Someone like you, the flip wall and more, in under two minutes.</p>
       </div>
       <VideoTour />
     </div>
@@ -258,7 +258,7 @@ const videoJsonLd = video.uploadDate
   <section class="section section-soft" id="highlights">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">New in Pro {site.proVersion}</span>
+        <span class="eyebrow">In Pro {site.proVersion}</span>
         <h2>Galleries patients want to explore</h2>
         <p>Every one of these is a live demo you can try.</p>
       </div>
@@ -282,7 +282,7 @@ const videoJsonLd = video.uploadDate
     <div class="container">
       <div class="section-head">
         <h2>Put cases where patients read about a treatment</h2>
-        <p>Embeds, doctors, page structures and other ways to browse.</p>
+        <p>Single cases, carousels, doctors and other ways to find a result.</p>
       </div>
       <FeatureCards />
 
@@ -291,8 +291,8 @@ const videoJsonLd = video.uploadDate
           <span class="badge badge-pro">Pro</span>
           <h3>Setup wizard and ready-to-publish checks</h3>
           <p>
-            A new gallery starts with a short wizard. Afterwards, the Overview lists the cases that need attention before you
-            publish them, with a Ready column in the case list.
+            A new gallery starts with a short wizard. Afterwards, the Overview lists the cases that need attention, and the case list
+            shows which ones are ready to publish.
           </p>
           <a href="/docs/setup-wizard-and-ready-to-publish/" class="setup-link">
             How it works <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -390,8 +390,8 @@ const videoJsonLd = video.uploadDate
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Pricing</span>
-        <h2>Simple plans, with free setup on yearly plans</h2>
-        <p>Start free on WordPress.org, or choose {p.proGallery.name} or {p.proPhotoApp.name}. Yearly plans include <a href="/setup/">free setup</a>, and every Pro plan has a {p.guaranteeDays}-day money-back guarantee.</p>
+        <h2>Simple plans, from free</h2>
+        <p>Start free on WordPress.org, or choose {p.proGallery.name} or {p.proPhotoApp.name}. Every Pro plan has a {p.guaranteeDays}-day money-back guarantee.</p>
       </div>
       <Pricing />
     </div>

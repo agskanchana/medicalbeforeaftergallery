@@ -1,12 +1,12 @@
 ---
 title: Case filters
-description: Use the six built-in filters, the doctor filter, or your own, then set values per case.
+description: Use the six built-in filters, the doctor filter or your own, and fill them in for each case.
 group: Finding Cases
 groupOrder: 4
-order: 1
+order: 3
 ---
 
-Filters let visitors narrow the gallery to the cases that matter to them. They are a Pro feature, managed in the **Filters** section of the Pro workspace.
+Filters let visitors narrow the gallery to the cases that matter to them. They are a Pro feature.
 
 ## Built-in filters
 
@@ -19,25 +19,36 @@ Filters let visitors narrow the gallery to the cases that matter to them. They a
 | **Results Visibility** | Immediate, Gradual |
 | **Procedure Type** | Surgical, Minimally Invasive, Non-Surgical |
 
-With free 1.5.0 or newer, visitors can also filter by **doctor**.
+Visitors can also filter by **doctor**.
 
-## Managing filters
+## Change the filters
 
-- **Turn any filter on or off** (turned-off filters are kept, just hidden).
-- **Edit the label and options**, and **reorder** filters.
-- **Add your own filters** with your own label and options. A URL key is generated for shareable links.
-- **Reset to defaults** restores the original six.
+The filters are the same for all galleries. Open **MBA Gallery → Galleries → Shared settings** and follow the link **Fields and choices**. The link **Edit these fields and choices** in a case leads to the same screen.
 
-## Setting values per case
+- Turn a filter on or off. A filter that is off is kept, just hidden.
+- Change its name and options, or its place in the list.
+- **Add New Filter** adds one of your own.
+- **Reset to Defaults** brings back the original six. Filters of your own are removed.
 
-Open a case and set its values for each filter that is on. A case can match more than one value of a filter.
+Choose **Save Filters** when you are done.
+
+## Fill them in for a case
+
+Open a case and choose its values under **Case Details**. A case can have more than one value for a filter.
 
 ## On the page
 
-Under **Design → Categories & filters**, choose whether the filters sit in a **sidebar** or open in a **drawer**. Visitors can combine filters; active choices show as removable tags with a clear-all control. Filters work together with [search and sort](/docs/search-sort-deep-linking/).
+Each gallery decides where its filters are: **Galleries → Edit → Filters, search and sort**.
 
-`[medbeafgallery show_filters="false"]` hides the category bar and the filters for one gallery.
+| Filters | What visitors see |
+| --- | --- |
+| **Automatic** | Beside the cases where there is room, behind a button everywhere else |
+| **Sidebar** | A column beside the cases; behind a button on narrow screens |
+| **Button** | Behind a button; the cases have the full width |
+| **Hidden** | No filters in this gallery |
 
-The **Filter bar** category style puts treatment, doctor and recovery time in one row of drop-downs instead — see [Category styles](/docs/category-styles-and-icons/).
+Visitors can combine filters, remove each choice again and clear all of them at once. Filters work together with [search and sort](/docs/search-sort-deep-linking/).
+
+`[medbeafgallery show_filters="false"]` hides the category bar and the filters on one page.
 
 Try it: [case filters demo](https://demo.medicalbeforeaftergallery.com/pro-demos/custom-case-filters/).

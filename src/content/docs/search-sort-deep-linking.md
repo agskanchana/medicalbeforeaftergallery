@@ -3,35 +3,35 @@ title: Search, sort & shareable links
 description: A search box, a sort menu, and links that open a case or a filtered view directly.
 group: Finding Cases
 groupOrder: 4
-order: 2
+order: 4
 ---
 
-These are Pro features. Search and sort are under **Design → Categories & filters**; shareable links under **Design → Case window**.
+These are Pro features.
 
-## Search
+## Search and sort
 
-**Show a search box on the gallery** lets visitors search case titles, descriptions and category names. Set the placeholder text to suit your visitors. Results update as they type.
+Each gallery has its own settings: **MBA Gallery → Galleries → Edit → Filters, search and sort**.
 
-The **Search first** category style turns the search box into the way in: it suggests treatments as visitors type — see [Category styles](/docs/category-styles-and-icons/).
+- **Search box** — visitors search case titles, descriptions and category names. You choose the words in the empty box.
+- **Sort menu** — visitors choose which cases come first.
+- **Show first** — newest cases, oldest cases, or A to Z.
 
-## Sort
-
-**Show a sort dropdown on the gallery** and choose the default order: **Newest first**, **Oldest first** or **Title (A–Z)**. Sorting works together with filters and search.
+The category bar **Search box** makes the search the way in: it suggests treatments as visitors type. See [Category bar & icons](/docs/category-styles-and-icons/).
 
 ## Shareable links
 
-Opening a case updates the address bar, so every case has its own link. With **Reflect filters, search and sort in the URL** on, a filtered view can be bookmarked and shared too.
+Under **Galleries → Shared settings → Cases and categories**, the switch **Visitors can share what they see** keeps the open case, the filters and the search in the address of the page. A copied link then opens the same view.
 
-| Parameter | Purpose |
+| Parameter | What it does |
 | --- | --- |
-| `?mbcase=ID` | Open a case directly |
-| `?mbcat=slug` | Choose a category |
-| `?mbq=term` | Fill in the search |
-| `?mbsort=newest\|oldest\|title` | Set the sort order |
-| `?<filter>=value1,value2` | Choose filter values |
+| `?mbcase=ID` | Opens a case |
+| `?mbcat=slug` | Chooses a category |
+| `?mbq=term` | Fills in the search |
+| `?mbsort=newest\|oldest\|title` | Sets the order |
+| `?<filter>=value1,value2` | Chooses filter values |
 
-For example, `…/gallery/?mbcase=128` opens that case straight away — handy for sending a result by email. The page structures, Find by area and Help me choose keep their state in the address as well.
+For example, `…/gallery/?mbcase=128` opens that case straight away. What a visitor chooses under **Someone like you** is never written into the address.
 
-If the [sensitive-content notice](/docs/photo-protection/) is on, it also shows for visitors who arrive through a shared link.
+If the [notice for sensitive photos](/docs/photo-protection/) is on, visitors who arrive through a shared link see it too.
 
 Try it: [search and sort](https://demo.medicalbeforeaftergallery.com/pro-demos/search-and-sort/) · [shareable case links](https://demo.medicalbeforeaftergallery.com/pro-demos/shareable-case-links/).

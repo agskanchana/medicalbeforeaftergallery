@@ -1,28 +1,24 @@
 ---
 title: Doctors
-description: Add your doctors, choose who treated each case, and show doctor cards, a doctor filter and doctor portfolios.
+description: Add your doctors, choose who treated each case, and show doctor cards, a doctor filter or a gallery that starts with your doctors.
 group: Getting Started
 groupOrder: 1
 order: 5
 ---
 
-## Doctors screen (Free)
+## Add your doctors (Free)
 
-Go to **Medical Before After Gallery → Doctors**. It is laid out as a staff directory: photo (or initials), credentials, location and case count on each card. Add and edit a doctor in a side panel, drag to reorder, and delete with a clear warning.
-
-Each doctor has a name, photo, credentials, location and a profile link.
+Open **MBA Gallery → Doctors**. With Pro, it is the tab **Doctors** on the **Categories** screen. Each doctor has a name, photo, credentials, location and a link to a profile page. Add and edit a doctor in the panel at the side, and drag the cards to change the order.
 
 ## Choose the doctor in each case
 
-In the case editor, pick the doctor who treated the case. The case window then shows a **doctor card** — under the photo on wide screens.
+In the case editor, pick the doctor who treated the case. The case window then shows a **doctor card**.
 
 ## With Pro
 
-- **Doctor on the cards** — turn on the doctor’s avatar and name under **Design → Gallery** (card extras).
-- **Doctor filter** — visitors can filter the gallery by doctor.
-- **Doctor cards in every case window** style.
-- **Doctor portfolios** — a page structure where visitors pick a doctor and see that doctor’s treatments and results: `[medbeafgallery structure="doctors"]`. See [Treatment hub, concern first & collections](/docs/page-structures-and-collections/).
+- **The doctor on the cards** — **Galleries → Edit → On each card**, switch **Doctor**.
+- **A doctor filter** — visitors can filter the gallery by doctor.
+- **The doctor in every case window.**
+- **A gallery that starts with your doctors** — add a gallery with the look **Our doctors**, or choose **Doctors** under **Visitors start with**. Visitors pick a doctor and see that doctor’s treatments and results. See [Ways to find cases](/docs/ways-to-find-cases/#doctors).
 
-Doctors need free 1.5.0 or newer.
-
-Try it: [doctors demo](https://demo.medicalbeforeaftergallery.com/pro-demos/doctors/) · [doctor portfolios](https://demo.medicalbeforeaftergallery.com/pro-demos/doctor-portfolios/).
+Try it: [doctor cards and filter](https://demo.medicalbeforeaftergallery.com/pro-demos/doctors/) · [start with a doctor](https://demo.medicalbeforeaftergallery.com/pro-demos/doctor-portfolios/).

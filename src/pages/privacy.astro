@@ -6,7 +6,7 @@ const onYouTube = video.player === 'youtube' && !!video.youtubeId;
 const updated = 'December 2026';
 ---
 
-<BaseLayout title="Privacy Policy" description="How medicalbeforeaftergallery.com handles your data, including contact and free setup requests.">
+<BaseLayout title="Privacy Policy" description="How medicalbeforeaftergallery.com handles your data, including messages from the contact form.">
   <section class="legal">
     <div class="container narrow">
       <span class="eyebrow">Legal</span>
@@ -16,7 +16,7 @@ const updated = 'December 2026';
       <div class="prose">
         <p>
           This Privacy Policy explains how {site.legalName} (“we”, “us”) handles information when you visit
-          <a href={site.url}>{site.domain}</a> (the “Site”) or request our free setup service.
+          <a href={site.url}>{site.domain}</a> (the “Site”).
         </p>
 
         <h2>Information we collect</h2>
@@ -24,13 +24,6 @@ const updated = 'December 2026';
           <li>
             <strong>Contact form.</strong> When you submit our contact form, we collect the name, email, topic and
             message you provide so we can respond. Submissions are delivered to us by our form provider, Web3Forms.
-          </li>
-          <li>
-            <strong>Free setup request form.</strong> When you submit the <a href="/setup/">free setup form</a>, we
-            collect only your name, work email, the email used to buy Pro, your clinic website address, areas treated,
-            preferred call time and setup wishes so we can verify your Pro purchase and schedule your setup. Submissions
-            are delivered via Web3Forms. The form has no file upload and must not be used to send passwords, licence
-            keys or patient photos.
           </li>
           <li>
             <strong>Analytics.</strong> We use Google Analytics to understand aggregate, anonymized traffic (pages
@@ -44,35 +37,15 @@ const updated = 'December 2026';
 
         <h2>How we use information</h2>
         <ul>
-          <li>To respond to your enquiries, provide support and deliver the free setup service for Pro customers.</li>
+          <li>To respond to your enquiries and provide support.</li>
           <li>To measure and improve the Site’s content and performance.</li>
           <li>To keep the Site secure and operational.</li>
         </ul>
 
-        <h2>Free setup service &amp; clinic websites</h2>
-        <p>
-          When you ask us to carry out free setup, we work only inside your own WordPress site after you turn on
-          <strong>“Allow setup help”</strong> in the Pro plugin. That feature creates a narrow temporary account
-          limited to gallery cases, categories, doctors, Pro design settings and placing the gallery on your chosen
-          page. Access expires automatically after the period you choose (3, 7 or 14 days), and you can end it
-          immediately at any time.
-        </p>
-        <p>
-          We do not ask for administrator passwords or licence keys, and we do not copy, download or store your
-          clinic’s patient photos on our servers or ask you to send them by email, chat or web form. All photos stay
-          on your own WordPress server as private drafts until your clinic confirms patient consent and publishes them.
-        </p>
-        <p>
-          If your clinic requires a formal healthcare or data-processing agreement (such as a HIPAA Business Associate
-          Agreement or a GDPR Data Processing Agreement) before allowing temporary setup access to a WordPress site
-          that holds identifiable patient photos, please <a href="/contact/">contact us</a> before turning on setup
-          access or adding patient photos.
-        </p>
-
         <h2>Sharing</h2>
         <p>
           We do not sell your personal information. We share data only with the service providers that operate
-          this Site — Google Analytics (analytics), Web3Forms (contact and setup form delivery), and our checkout
+          this Site — Google Analytics (analytics), Web3Forms (contact form delivery), and our checkout
           provider Freemius if you choose to purchase Pro. Each processes data under their own privacy terms.
         </p>
 
@@ -93,8 +66,8 @@ const updated = 'December 2026';
 
         <h2>Patient data</h2>
         <p>
-          Please do not submit patient images or any protected health information (PHI) through our contact form,
-          setup form or email. You are responsible for obtaining valid patient consent and complying with applicable
+          Please do not submit patient images or any protected health information (PHI) through our contact form
+          or email. You are responsible for obtaining valid patient consent and complying with applicable
           privacy regulations when storing or publishing before/after images on your own website.
         </p>
 

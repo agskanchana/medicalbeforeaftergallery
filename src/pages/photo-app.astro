@@ -44,7 +44,7 @@ const privacyPoints = [
   {
     icon: 'fa-solid fa-user-shield',
     title: 'Photographer role and one-click revoke',
-    body: 'Pair clinic phones with a 10-minute QR code or 8-character code. Assign the narrow Gallery photographer role and disconnect any lost or shared phone anytime in wp-admin.',
+    body: 'Connect a phone under MBA Gallery → Photo app with a QR code or an 8-character code. Give staff the Gallery photographer role, which can do little else, and remove a lost phone from the list at any time.',
   },
 ];
 
@@ -70,6 +70,16 @@ const appFaqs = [
       'Yes. You can import an existing before photo into a case (or open a case created on your website), pick its area and view, and the app builds the live alignment guide from that photo.',
   },
   {
+    question: 'How do we know which after photos are still missing?',
+    answer:
+      'WordPress has a list, <strong>MBA Gallery → After photos to take</strong>: every case that has a before photo but no after photo yet, with the longest wait first. In the app the same cases are under <strong>Waiting for photos</strong>. It is a list to look at; the plugin does not send reminders.',
+  },
+  {
+    question: 'Can we cover a patient’s eyes?',
+    answer:
+      'Yes. When you check a photo in the app, <strong>Suggest eye cover</strong> places a cover over the eyes that you can move. In WordPress you can also cover the whole face or any other area. The original photo is not changed. <a href="/docs/privacy-covers/">More about privacy covers</a>.',
+  },
+  {
     question: 'Can staff take photos without getting full WordPress admin access?',
     answer:
       'Yes. Pro includes a dedicated <strong>Gallery photographer</strong> role that only allows using the Capture app and their own profile — they cannot change site settings, themes, plugins or other posts. Administrators can see every paired device and revoke access in one click.',
@@ -77,7 +87,7 @@ const appFaqs = [
   {
     question: 'Which plan includes the Photo app?',
     answer:
-      `The Photo app is included in <strong>${p.proPhotoApp.name}</strong> ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year), along with everything in ${p.proGallery.name}. The yearly plan also includes <a href="/setup/">free setup</a>. People who bought the $${p.legacyLifetimePrice} lifetime licence keep everything, including the Photo app.`,
+      `The Photo app is included in <strong>${p.proPhotoApp.name}</strong> ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year), along with everything in ${p.proGallery.name}. People who bought the $${p.legacyLifetimePrice} lifetime licence keep everything, including the Photo app.`,
   },
 ];
 
@@ -300,7 +310,7 @@ const jsonLd = [
         <h2>Built for clinical photos, not personal phones</h2>
         <p>
           Nothing is sent to our servers, nothing goes into a staff member’s photo library, and administrators keep
-          full control from WordPress.
+          full control from WordPress. <a href="/docs/photo-app/">How to connect a phone</a>.
         </p>
       </div>
 
@@ -369,7 +379,7 @@ const jsonLd = [
 
   <CtaBanner
     title="Ready for consistent before & after photos?"
-    text={`Get ${p.proPhotoApp.name} ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year, with free setup). Every plan has a ${p.guaranteeDays}-day money-back guarantee.`}
+    text={`Get ${p.proPhotoApp.name} ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year). Every plan has a ${p.guaranteeDays}-day money-back guarantee.`}
   />
 
   <p class="container credits">

@@ -1,44 +1,49 @@
 ---
 title: Shortcode reference
-description: Every shortcode and attribute — the gallery, the single-case embed, the category carousel and the body map.
+description: "Every shortcode and attribute: the gallery, a single case, the category carousel and the body map."
 group: Reference
-groupOrder: 7
+groupOrder: 8
 order: 1
 ---
 
-There are four shortcodes. `[medbeafgallery]` is in the free plugin; the other three are Pro. All of them work in the Block editor (Shortcode block), the Classic editor and page builders such as Elementor, Divi and WPBakery.
+You rarely need this page. In the WordPress editor and in Elementor, use the [blocks and widgets](/docs/embedding-the-gallery/); for other builders, copy the shortcode from **MBA Gallery → Galleries**.
 
-## `[medbeafgallery]` — the gallery
+There are four shortcodes. `[medbeafgallery]` is in the free plugin; the other three are Pro.
+
+## `[medbeafgallery]` — a gallery
 
 ### Free attributes
 
 | Attribute | Default | Values |
 | --- | --- | --- |
-| `items_per_page` | `6` | Cases loaded at a time. |
-| `default_category` | `all` | Slug of the category shown first. |
-| `show_filters` | `true` | `false` hides the category bar (and Pro’s filter sidebar or drawer). |
-| `card_style` | from Design | `split`, `reveal`, `refined` — Pro adds `reveal-after`, `slider`, `toggle`, `stacked`. |
-| `category_style` | from Design | `carousel`, `grid`, `buttons`, `dropdown` — Pro adds `tabs`, `photos`, `cards`, `areas`, `menu`, `search`, `icons`, `bar`. |
+| `items_per_page` | `6` | Cases at first and with each “load more”. |
+| `default_category` | `all` | Slug of the category to start with. |
+| `show_filters` | `true` | `false` hides the category bar and Pro’s filters. |
+| `card_style` | as set | `split`, `reveal`, `refined` — Pro adds `reveal-after`, `slider`, `toggle`, `stacked`. |
+| `category_style` | as set | `carousel`, `grid`, `buttons`, `dropdown` — Pro adds `tabs`, `photos`, `icons`, `menu`, `search`. |
 
 ### Pro attributes
 
 | Attribute | Default | Values |
 | --- | --- | --- |
-| `layout` | from Design | `classic`, `refined`, `strips`, `openrow`, `wall`, `masonry`, `spotlight`, `rows`, `editorial`, `angles`, `uncropped`, `collections` |
-| `card_frame` | `boxed` | `boxed`, `framed`, `open` |
-| `columns` | from Design | `auto`, `1`, `2`, `3`, `4` |
-| `preset` | `default` | `default`, `clinical`, `luxury`, `spa`, `midnight` |
-| `motion` | `subtle` | `none`, `subtle`, `lively` |
-| `structure` | `gallery` | `gallery`, `map`, `match`, `hub`, `index`, `concerns`, `doctors` |
-| `compare` | `off` | `off`, `on` |
+| `gallery` | the Main gallery | The key of one of [your galleries](/docs/your-galleries/), as **Copy shortcode** gives it. |
+| `layout` | as set | `refined`, `classic`, `masonry`, `rows`, `editorial`, `wall`, `openrow` |
+| `card_frame` | as set | `boxed`, `framed`, `open` |
+| `columns` | as set | `auto`, `1`, `2`, `3`, `4` |
+| `preset` | as set | `default`, `clinical`, `luxury`, `spa`, `midnight` |
+| `motion` | as set | `none`, `subtle`, `lively` |
+| `structure` | as set | `gallery`, `map-large`, `map`, `match`, `hub`, `index`, `doctors` |
+| `compare` | as set | `off`, `on` |
 
-`gallery_layout` and `grid_columns` are accepted as other names for `layout` and `columns`. An attribute that is left out uses the saved Design setting, so existing galleries keep their look.
+“As set” means: as you chose it for the gallery. An attribute counts only for the page it is on. `gallery_layout` and `grid_columns` are other names for `layout` and `columns`.
 
 ```text
-[medbeafgallery layout="spotlight" preset="luxury"]
-[medbeafgallery structure="hub" layout="classic" compare="on"]
+[medbeafgallery gallery="smile-page"]
+[medbeafgallery layout="wall" preset="luxury"]
 [medbeafgallery default_category="veneers" show_filters="false" card_style="stacked"]
 ```
+
+Shortcodes with a value from Pro 1.6.0 that is gone keep working and show the closest style of today; see [the table](/docs/styles-that-are-gone/).
 
 ## `[mba_case]` — one case (Pro)
 
@@ -46,52 +51,51 @@ There are four shortcodes. `[medbeafgallery]` is in the free plugin; the other t
 | --- | --- | --- |
 | `id` | *(required)* | A published case’s ID |
 | `layout` | `auto` | `auto`, `split`, `stacked`, `compact`, `story` |
-| `view` | `slider` | `slider`, `before`, `after`, `side` |
+| `view` | automatic | `slider`, `before`, `after`, `side` |
+| `photos_only` | `no` | `yes` shows just the photos |
 | `show_title` | `true` | `true`, `false` |
 | `heading` | `3` | `2`–`6` |
 | `show_details` | `true` | `true`, `false` |
-| `show_cta` | `true` | `true`, `false` |
+| `show_cta` | `true` | `true`, `false` (the booking button) |
 | `show_stages` | `true` | `true`, `false` |
 
 ```text
 [mba_case id="123" layout="split" show_stages="false"]
 ```
 
-Details: [Single-case embed](/docs/single-case-embed/).
+Details: [A single case on a page](/docs/single-case-embed/).
 
 ## `[mba_category_carousel]` — category carousel (Pro)
 
 | Attribute | Default | Values |
 | --- | --- | --- |
 | `category` | *(required)* | Category slug |
-| `items_per_view` | `3` | Slides visible at once |
+| `limit` | all | Number of cases, the newest first |
+| `see_all` | `true` | The “See all results” link |
+| `items_per_view` | `3` | Cases side by side |
 | `autoplay` | `false` | `true`, `false` |
-| `autoplay_speed` | `3000` | Milliseconds per slide (at least 1000) |
+| `autoplay_speed` | `3000` | Milliseconds per step (at least 1000) |
 | `show_navigation` | `true` | Arrows |
 | `show_dots` | `true` | Dots |
 | `loop` | `true` | `true`, `false` |
-| `gap` | `20` | Pixels between slides |
+| `gap` | `20` | Pixels between cases |
 
 ```text
-[mba_category_carousel category="veneers" items_per_view="4" autoplay="true"]
+[mba_category_carousel category="veneers" limit="12"]
 ```
 
 Details: [Category carousel](/docs/category-carousel/).
 
-## `[mba_body_map]` — the map on any page (Pro)
+## `[mba_body_map]` — the body map on any page (Pro)
 
 | Attribute | Default | Values |
 | --- | --- | --- |
 | `url` | *(none)* | Your gallery page, to open it instead of listing the cases under the map |
-| `figures` | from Discovery | `face`, `body-front`, `body-back`, `smile`, comma-separated |
-| `items_per_page`, `layout`, `card_style`, `columns`, `preset` | `8`, from Design | How the cases under the map look |
+| `figures` | as set | `face`, `body-front`, `body-back`, `smile`, with commas |
+| `items_per_page`, `layout`, `card_style`, `columns`, `preset` | `8`, as set | How the cases under the map look |
 
 ```text
 [mba_body_map figures="face,smile"]
 ```
 
-Details: [Find by area & Help me choose](/docs/find-by-area-and-help-me-choose/).
-
-## Builders
-
-The Pro workspace builds the embed shortcodes for you under **Embeds → Carousel** and **Embeds → Single case**, and the **Overview** shows the gallery shortcode with a copy button.
+Details: [Find by area & Help me choose](/docs/find-by-area-and-help-me-choose/#the-map-on-any-page).

@@ -10,14 +10,14 @@ const p = site.pricing;
 
 // Pricing-relevant FAQs
 const pricingFaqs = faqItems.filter((f) =>
-  /cost|cancel|free setup|difference|deactivate/i.test(f.question)
+  /cost|cancel|difference|deactivate/i.test(f.question)
 );
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: 'Medical Before After Gallery Pro',
-  description: `Pro plans for the Medical Before After Gallery WordPress plugin: ${p.proGallery.name} ($${p.proGallery.annual}/year) and ${p.proPhotoApp.name} ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year). Free setup comes with yearly plans.`,
+  description: `Pro plans for the Medical Before After Gallery WordPress plugin: ${p.proGallery.name} ($${p.proGallery.annual}/year) and ${p.proPhotoApp.name} ($${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year).`,
   brand: { '@type': 'Brand', name: site.name },
   offers: [
     {
@@ -50,7 +50,7 @@ const jsonLd = {
 
 <BaseLayout
   title="Pricing"
-  description={`Medical Before After Gallery (MBA Gallery) pricing: Free on WordPress.org, ${p.proGallery.name} $${p.proGallery.annual}/year, and ${p.proPhotoApp.name} $${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year. Free setup with yearly plans and a ${p.guaranteeDays}-day money-back guarantee.`}
+  description={`Medical Before After Gallery (MBA Gallery) pricing: Free on WordPress.org, ${p.proGallery.name} $${p.proGallery.annual}/year, and ${p.proPhotoApp.name} $${p.proPhotoApp.monthly}/month or $${p.proPhotoApp.annual}/year. Every Pro plan has a ${p.guaranteeDays}-day money-back guarantee.`}
   jsonLd={jsonLd}
 >
   <section class="page-hero">
@@ -59,8 +59,7 @@ const jsonLd = {
       <h1>Simple plans for <span class="grad">growing clinics</span></h1>
       <p class="lead">
         Start free on WordPress.org. Choose {p.proGallery.name} for your website, or add the guided{' '}
-        <a href="/photo-app/">Photo app</a> for clinic phones. Yearly plans include{' '}
-        <a href="/setup/">free setup</a>, and every Pro plan has a {p.guaranteeDays}-day money-back guarantee.
+        <a href="/photo-app/">Photo app</a> for clinic phones. Every Pro plan has a {p.guaranteeDays}-day money-back guarantee.
       </p>
     </div>
   </section>
@@ -85,7 +84,7 @@ const jsonLd = {
           <h3><i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i> How to cancel</h3>
           <p>
             Cancel auto-renewal anytime from your Freemius customer portal (the link is in your receipt email) or
-            from <strong>Medical Before After Gallery → Account</strong> inside WordPress. Your plan keeps working
+            from <strong>MBA Gallery → Help &amp; account</strong> inside WordPress. Your plan keeps working
             until the end of the period you already paid for.
           </p>
         </article>
@@ -95,9 +94,9 @@ const jsonLd = {
           <ul>
             <li>All your cases, photos, categories, doctors and saved settings stay in WordPress.</li>
             <li>
-              <strong>Patient photo safety stays active</strong> (while Pro stays installed): watermarked copies keep
-              serving, bare originals are not exposed while watermarking is on, the sensitive-content cover and
-              consent notice stay on, and “Protect the originals” stays active.
+              <strong>Patient photo safety stays active</strong> (while Pro stays installed): visitors keep
+              seeing the watermarked copies, privacy covers and the notice for sensitive photos stay on, “Block original
+              files” stays on, and cases with an ended or withdrawn consent stay off the website.
             </li>
             <li>The free gallery keeps working (comparison slider, categories and doctor cards).</li>
             <li>Photos waiting in a paired phone’s upload queue stay on the phone and are never deleted silently.</li>
@@ -111,7 +110,7 @@ const jsonLd = {
               The free plugin’s 12-case and 4-category limits apply again on the public gallery and when adding new
               cases (extra cases stay saved in WordPress until you renew).
             </li>
-            <li>Pro layouts, case windows, embeds, Pro admin tools, plugin updates and the Photo app pause.</li>
+            <li>Pro looks, case windows, blocks and widgets, Pro admin tools, plugin updates and the Photo app pause.</li>
             <li>Renewing restores every Pro feature immediately with all your settings intact.</li>
           </ul>
         </article>

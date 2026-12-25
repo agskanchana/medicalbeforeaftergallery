@@ -1,21 +1,11 @@
 ---
 import { site } from '../data/site';
 
-interface Props {
-  mode?: 'contact' | 'setup';
-}
-
-const { mode = 'contact' } = Astro.props;
 const { web3formsKey } = site;
-const isSetup = mode === 'setup';
-const formId = isSetup ? 'setup-form' : 'contact-form';
-const subject = isSetup
-  ? 'Free setup request from medicalbeforeaftergallery.com'
-  : 'New message from medicalbeforeaftergallery.com';
-const submitLabel = isSetup ? 'Request free setup' : 'Send message';
-const successMessage = isSetup
-  ? '✓ Thanks! Your setup request has been sent — we’ll reply with next steps.'
-  : '✓ Thanks! Your message has been sent — we’ll reply soon.';
+const formId = 'contact-form';
+const subject = 'New message from medicalbeforeaftergallery.com';
+const submitLabel = 'Send message';
+const successMessage = '✓ Thanks! Your message has been sent — we’ll reply soon.';
 ---
 
 <form id={formId} class="contact-form" data-web3form data-success-msg={successMessage} novalidate>
@@ -25,122 +15,32 @@ const successMessage = isSetup
   <!-- Web3Forms honeypot: bots fill this, humans never see it -->
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-  {
-    isSetup ? (
-      <>
-        <div class="row">
-          <div class="field">
-            <label for="sf-name">Your name</label>
-            <input id="sf-name" name="name" type="text" autocomplete="name" required placeholder="Dr. Jane Doe" />
-          </div>
-          <div class="field">
-            <label for="sf-work-email">Work email</label>
-            <input
-              id="sf-work-email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              required
-              placeholder="you@clinic.com"
-            />
-          </div>
-        </div>
+  <div class="row">
+    <div class="field">
+      <label for="cf-name">Name</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe" />
+    </div>
+    <div class="field">
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="you@clinic.com" />
+    </div>
+  </div>
 
-        <div class="row">
-          <div class="field">
-            <label for="sf-purchase-email">Email used to buy Pro</label>
-            <input
-              id="sf-purchase-email"
-              name="purchase_email"
-              type="email"
-              required
-              placeholder="billing@clinic.com"
-            />
-          </div>
-          <div class="field">
-            <label for="sf-website">Clinic website</label>
-            <input
-              id="sf-website"
-              name="clinic_website"
-              type="url"
-              required
-              placeholder="https://yourclinic.com"
-            />
-          </div>
-        </div>
+  <div class="field">
+    <label for="cf-topic">Topic</label>
+    <select id="cf-topic" name="topic">
+      <option>General question</option>
+      <option>Pre-sales / Pro purchase</option>
+      <option>Technical support</option>
+      <option>Billing / license</option>
+      <option>Feature request</option>
+    </select>
+  </div>
 
-        <div class="row">
-          <div class="field">
-            <label for="sf-areas">Areas treated</label>
-            <input
-              id="sf-areas"
-              name="areas_treated"
-              type="text"
-              required
-              placeholder="e.g. Face, veneers, hair restoration"
-            />
-          </div>
-          <div class="field">
-            <label for="sf-time">Preferred time</label>
-            <input
-              id="sf-time"
-              name="preferred_time"
-              type="text"
-              required
-              placeholder="e.g. Tue/Thu mornings, EST"
-            />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="sf-wishes">Wishes and notes</label>
-          <textarea
-            id="sf-wishes"
-            name="wishes"
-            rows="4"
-            placeholder="Which page the gallery should live on, design style, colours or anything else you’d like us to match (do not include passwords, licence keys or patient photos)."
-          />
-        </div>
-
-        <label class="consent-check" for="sf-consent">
-          <input id="sf-consent" name="privacy_consent" type="checkbox" required />
-          <span>
-            I agree to send the details above so you can verify my Pro plan and arrange setup, and I have read the{' '}
-            <a href="/privacy/">Privacy Policy</a>. I have not included passwords, licence keys or patient photos.
-          </span>
-        </label>
-      </>
-    ) : (
-      <>
-        <div class="row">
-          <div class="field">
-            <label for="cf-name">Name</label>
-            <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe" />
-          </div>
-          <div class="field">
-            <label for="cf-email">Email</label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="you@clinic.com" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="cf-topic">Topic</label>
-          <select id="cf-topic" name="topic">
-            <option>General question</option>
-            <option>Pre-sales / Pro purchase</option>
-            <option>Technical support</option>
-            <option>Billing / license</option>
-            <option>Feature request</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="cf-message">Message</label>
-          <textarea id="cf-message" name="message" rows="6" required placeholder="How can we help?" />
-        </div>
-      </>
-    )
-  }
+  <div class="field">
+    <label for="cf-message">Message</label>
+    <textarea id="cf-message" name="message" rows="6" required placeholder="How can we help?" />
+  </div>
 
   <button type="submit" class="btn btn-primary btn-lg" data-cf-submit>
     <span class="cf-label">{submitLabel}</span>
@@ -193,27 +93,6 @@ const successMessage = isSetup
   }
   textarea {
     resize: vertical;
-  }
-  .consent-check {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-    font-size: 0.88rem;
-    font-weight: 400;
-    color: var(--text);
-    line-height: 1.55;
-    cursor: pointer;
-  }
-  .consent-check input[type='checkbox'] {
-    width: 18px;
-    height: 18px;
-    margin-top: 0.15rem;
-    flex-shrink: 0;
-    accent-color: var(--primary-dark);
-  }
-  .consent-check a {
-    text-decoration: underline;
-    text-underline-offset: 2px;
   }
   .hp {
     position: absolute !important;

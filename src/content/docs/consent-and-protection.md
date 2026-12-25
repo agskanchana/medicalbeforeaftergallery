@@ -1,38 +1,34 @@
 ---
-title: Sensitive-content notice settings
-description: The settings of the sensitive-content notice — style, wording and how long the answer is remembered — and image protection.
+title: Notice for sensitive photos
+description: "A notice before visitors see sensitive photos: its style, its wording and how long the answer is remembered."
 group: Media & Protection
 groupOrder: 6
-order: 3
+order: 5
 ---
 
-The notice and image protection are Pro settings under **Protection → Privacy**. For what visitors see, start with [Photo protection](/docs/photo-protection/).
+With Pro, visitors can choose when to see sensitive photos. Turn it on under **MBA Gallery → Patient privacy → Cover sensitive photos**. The settings are further down on the same screen; choose **Save changes** when you are done.
 
-## Sensitive Content Notice
+This is a notice for your visitors. What your patients agreed to belongs in the [Patient consent](/docs/patient-consent/) box of each case.
 
-Turn on **Sensitive Content Notice**, then set:
+## Settings
 
 | Setting | Default |
 | --- | --- |
-| **How it looks** | **Photo by photo** — each photo blurred with its own Show button (recommended). Or **Whole page** — a dialog covers the page until the visitor agrees. |
+| **How it looks** | **Photo by photo** — each photo is blurred with its own Show button (recommended). Or **Whole page** — a notice covers the page until the visitor agrees. |
 | **Heading** | Sensitive Content |
-| **Message** | This gallery contains before-and-after medical images that some viewers may find graphic. Please confirm you wish to continue. |
-| **Button Text** | I Understand — Show Gallery |
+| **Message** | The text of the notice, in your own words |
+| **Button Text** | The words on the button |
 | **Remember the visitor’s answer** | On |
 | **Remember for** | 30 days (0 = until the visitor clears their browser) |
 
-Changing the wording asks visitors again. Sites that already used the notice before 1.6.0 keep the whole-page style until you choose another.
+New wording asks visitors again. The notice also covers single cases and carousels on other pages, and cases opened from a shared link.
 
-The notice also applies to the single-case and carousel embeds and to shared case links.
+With Photo by photo, the photos are still downloaded (blurred). The notice is a courtesy to visitors; it does not lock the photos.
 
-## Image protection
+## Right-click saving
 
-**Image Protection** (“Discourage right-click saving and image dragging”) turns off right-click saving and dragging photos away in the gallery and the case window.
+Under **Block original files** you can also turn off right-click saving and dragging photos away.
 
-> **A deterrent, not a lock.** Determined visitors can still find images through the browser’s tools. For real protection, use [watermarks](/docs/watermarking/) and **Protect the originals**.
-
-## A note on consent
-
-These tools help you present sensitive photos responsibly; they do not replace your patients’ written consent to publish their photos. Follow the privacy rules that apply to your practice.
+> **A deterrent, not a lock.** Determined visitors can still find images through the browser’s tools. For real protection, use [watermarks](/docs/watermarking/) and [Block original files](/docs/photo-protection/#block-original-files).
 
 Try it: [photo by photo](https://demo.medicalbeforeaftergallery.com/pro-demos/sensitive-photos-notice/) · [whole page](https://demo.medicalbeforeaftergallery.com/pro-demos/sensitive-content-notice/) · [image protection](https://demo.medicalbeforeaftergallery.com/pro-demos/image-protection/).

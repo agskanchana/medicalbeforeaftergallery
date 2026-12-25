@@ -23,7 +23,6 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
       { label: 'Photo app', href: '/photo-app/' },
       { label: 'Features', href: '/features/' },
       { label: 'Pricing', href: '/pricing/' },
-      { label: 'Free setup', href: '/setup/' },
       { label: 'Live demo', href: '/demo/' },
       { label: 'Download free', href: 'https://wordpress.org/plugins/medical-before-after-gallery/', external: true },
     ],

@@ -1,36 +1,44 @@
 ---
 title: Category carousel
-description: A sliding row of one category’s cases for treatment pages — [mba_category_carousel] and its attributes.
+description: "A sliding row of one category’s cases for a treatment page: block, Elementor widget or shortcode."
 group: Embeds
 groupOrder: 5
 order: 2
 ---
 
-`[mba_category_carousel]` (Pro) shows the cases of one category as a sliding row — for example the smile cases on a veneers page. Each slide has a caption with the doctor, and a slide opens the full case window.
+A category carousel (Pro) shows the cases of one category as a sliding row, for example the smile cases on your veneers page. Each slide names the doctor, and a slide opens the full case window.
+
+## Put it on a page
+
+- **WordPress editor:** press **+** and choose **Before & After Carousel**. Pick the category in the panel on the right.
+- **Elementor:** drag the widget **Before & After Carousel** onto the page.
+- **Everywhere else:** use the shortcode. **MBA Gallery → Categories** has the link **Copy carousel shortcode** at each category.
 
 ```text
 [mba_category_carousel category="veneers"]
 ```
 
-Build it under **Embeds → Carousel** in the Pro workspace: choose the category and options, then copy the shortcode.
+## Options
 
-## Attributes
+The block and the widget have the same options in their panel.
 
 | Attribute | Default | Description |
 | --- | --- | --- |
 | `category` | *(required)* | The category’s slug. |
-| `items_per_view` | `3` | Slides visible at once on wide screens. |
-| `autoplay` | `false` | `true` moves to the next slide by itself; visitors get a pause button. |
-| `autoplay_speed` | `3000` | Time per slide in milliseconds (at least 1000). |
+| `limit` | all | The number of cases, the newest first. 12 or fewer load quickly. |
+| `see_all` | `true` | A “See all results” link, when there are more cases than `limit` and a page with your gallery is published. |
+| `items_per_view` | `3` | Cases side by side on wide screens. Small screens show fewer. |
+| `autoplay` | `false` | `true` moves by itself; visitors get a pause button. |
+| `autoplay_speed` | `3000` | Time per step in milliseconds (at least 1000). |
 | `show_navigation` | `true` | Arrows (shown only when the row scrolls). |
 | `show_dots` | `true` | Dots (shown only when the row scrolls). |
-| `loop` | `true` | Start again after the last slide. |
-| `gap` | `20` | Space between slides, in pixels. |
+| `loop` | `true` | Start again after the last case. |
+| `gap` | `20` | Space between cases, in pixels. |
 
 ```text
-[mba_category_carousel category="hair-transplant" items_per_view="4" autoplay="true" autoplay_speed="5000"]
+[mba_category_carousel category="hair-transplant" limit="12" items_per_view="4"]
 ```
 
-On phones the next card peeks in from the side, so visitors can see there is more. A carousel and a gallery can sit on the same page.
+A carousel and a gallery can be on the same page.
 
 Try it: [category carousel demo](https://demo.medicalbeforeaftergallery.com/pro-demos/category-carousel/).

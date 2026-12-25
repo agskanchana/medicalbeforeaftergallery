@@ -6,11 +6,11 @@ groupOrder: 1
 order: 1
 ---
 
-The plugin comes in two parts: the **free plugin** (required, on WordPress.org) and the optional **Pro add-on**. This page covers installing both.
+The plugin comes in two parts: the **free plugin** (required, on WordPress.org) and the optional **Pro add-on**.
 
 ## Requirements
 
-- WordPress 5.0 or newer
+- WordPress 5.0 or newer (6.3 or newer for the block)
 - PHP 7.4 or newer
 - The **GD** or **Imagick** PHP image library for cropping and watermarks (most hosts have one; the plugin tells you which it uses)
 
@@ -22,29 +22,37 @@ The plugin comes in two parts: the **free plugin** (required, on WordPress.org) 
 
 You can also download it from [WordPress.org](https://wordpress.org/plugins/medical-before-after-gallery/) and upload the ZIP under **Plugins → Add New → Upload Plugin**.
 
-You’ll find a **Medical Before After Gallery** menu in the admin sidebar, with the Dashboard, Cases, Add New Case, Categories and Doctors screens.
+You’ll find the menu **MBA Gallery** in the admin sidebar, with your cases, categories, doctors and settings.
 
 > The free plugin works on its own, for up to **12 cases** and **4 categories**.
 
 ## 2. Add the Pro add-on
 
-Pro extends the free plugin — keep the free plugin active. Pro 1.6.0 works with free 1.3.2 and newer; doctor cards, the doctor filter and per-gallery shortcode options need free **1.5.0**.
+Pro extends the free plugin, so keep the free plugin active. Use the newest version of both: the blocks and Elementor widgets need free **1.6.0**, the Photo app needs free 1.5.1.
 
 1. After purchasing Pro, download the Pro add-on ZIP.
 2. Go to **Plugins → Add New → Upload Plugin** and upload the ZIP.
 3. Click **Activate**.
 
-If the free plugin is missing or too old, Pro stays switched off and says so in a notice. If you switch the free plugin off, Pro waits and picks up again as soon as it is back.
+If the free plugin is missing or too old, Pro stays switched off and says so in a notice.
 
 ## 3. Activate your Pro license
 
-1. Open the **Medical Before After Gallery** menu — you’ll be asked to activate your license.
+1. Open the **MBA Gallery** menu. You’ll be asked to activate your license.
 2. Enter the license key from your purchase email.
-3. The case and category limits are removed and the Pro workspace appears.
+3. The case and category limits are removed and the Pro screens appear.
 
 ## 4. Set up the gallery
 
-On a site with no cases yet, Pro offers a short [setup wizard](/docs/setup-wizard-and-ready-to-publish/): practice type, starter categories, a design template and the gallery page.
+On a site with no cases yet, Pro offers a short [setup wizard](/docs/setup-wizard-and-ready-to-publish/): practice type, starter categories, a look and the gallery page.
+
+## Updating from Pro 1.6.0
+
+Update the free plugin and Pro together. Your gallery is then the **Main gallery** under **MBA Gallery → Galleries**, and your cases and shortcodes stay as they are. Some styles are gone; [this table](/docs/styles-that-are-gone/) shows what took their place.
+
+## If you delete the plugin
+
+Your cases, categories and doctors stay in WordPress, unless you tick **Also delete all cases, categories and doctors when this plugin is deleted** first. Photos are never deleted; they stay in your Media Library.
 
 ## What’s next
 

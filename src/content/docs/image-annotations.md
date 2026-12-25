@@ -24,6 +24,6 @@ Markers appear as small numbered pins. Visitors hover (desktop) or tap (phones) 
 
 ## “What to notice” tour
 
-With **Show the “What to notice” tour** on (Design → Case window), the case window offers a short tour that steps through the markers one by one. Visitors start it themselves.
+With **What to notice** on (**MBA Gallery → Galleries → Edit → When a case opens**), the case window offers a short tour that steps through the markers one by one. Visitors start it themselves.
 
 Try it: [image annotations demo](https://demo.medicalbeforeaftergallery.com/pro-demos/image-annotations/).

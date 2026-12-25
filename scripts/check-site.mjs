@@ -9,7 +9,8 @@
 // loads and has alt text, no sideways scroll, JSON-LD parses, one h1 and no skipped heading
 // levels. Then: every internal link and #anchor resolves, every demo link points to a page of
 // the demo export that passed its check and is in its page list, every demo page is linked from
-// /demo/, the video files exist. Requests to analytics and the
+// /demo/ except the ones in src/data/demo-retired.json (styles Pro no longer has), which nothing may link,
+// the video files exist. Requests to analytics and the
 // checkout are blocked, so nothing is sent anywhere. One browser, one page at a time.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -38,6 +39,7 @@ const DEMO_HOST = 'demo.medicalbeforeaftergallery.com';
 const BLOCK = /googletagmanager|google-analytics|freemius|web3forms/;
 
 const check = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/demo-check.json'), 'utf8')).pages;
+const retired = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/demo-retired.json'), 'utf8')).pages));
 const demoPages = new Set(JSON.parse(fs.readFileSync(DEMO_PAGES, 'utf8')).pages.map((x) => x.path));
 
 // Every built page.
@@ -78,6 +80,8 @@ for (const p of list) {
     const ok = (what, pass, detail = '') => { checks++; if (!pass) problems.push(detail ? `${what}: ${detail}` : what); };
     const context = await browser.newContext(vp.options);
     await context.route('**/*', (route) => (BLOCK.test(route.request().url()) ? route.abort() : route.continue()));
+    // Redirect files name the live address: answer it from dist, the new page may not be published yet.
+    await context.route((u) => u.hostname === SITE_HOST, (route) => route.fulfill({ status: 302, headers: { location: BASE + new URL(route.request().url()).pathname } }));
     const page = await context.newPage();
     const log = { console: [], failed: [] };
     page.on('console', (m) => { if (m.type() === 'error' && !BLOCK.test((m.location() || {}).url || '') && !/ERR_FAILED|blocked/i.test(m.text())) log.console.push(m.text().slice(0, 200)); });
@@ -174,7 +178,8 @@ for (const [href, from] of links) {
     }
   } else if (url.hostname === DEMO_HOST) {
     const f = path.join(DEMO, decodeURIComponent(url.pathname), url.pathname.endsWith('/') ? 'index.html' : '');
-    if (!fs.existsSync(f)) linkProblems.push(`${from}: demo link ${href} is not in the export`);
+    if (retired.has(url.pathname)) linkProblems.push(`${from}: demo link ${href} shows a style that is gone`);
+    else if (!fs.existsSync(f)) linkProblems.push(`${from}: demo link ${href} is not in the export`);
     else if (!demoPages.has(url.pathname)) linkProblems.push(`${from}: demo link ${href} is not in the demo's page list`);
     else if (!(check[url.pathname] && check[url.pathname].ok)) linkProblems.push(`${from}: demo link ${href} did not pass its check`);
     external.set(DEMO_HOST, (external.get(DEMO_HOST) || 0) + 1);
@@ -190,8 +195,9 @@ for (const l of demoLinks) {
   checks++;
   if (!(check[l] && check[l].ok)) linkProblems.push(`/demo/: ${l} is linked but did not pass its check`);
 }
-// No demo page is left out.
+// No demo page is left out, except the retired ones.
 for (const l of demoPages) {
+  if (retired.has(l)) continue;
   checks++;
   if (!demoLinks.includes(l)) linkProblems.push(`/demo/: the demo page ${l} is not linked`);
 }

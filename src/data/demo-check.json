@@ -1,9 +1,9 @@
 {
   "checked": "2026-11-25",
   "export": "demo-site/out",
-  "note": "Written by scripts/capture-demo-shots.mjs. A page with ok:false is left off /demo/.",
-  "passed": 83,
-  "total": 83,
+  "note": "Written by scripts/capture-demo-shots.mjs. A page with ok:false is left off /demo/. The 16 pages in demo-retired.json were taken out by hand on 25 December 2026.",
+  "passed": 67,
+  "total": 67,
   "pages": {
     "/pro-demos/window-cinema/": {
       "ok": true,
@@ -21,11 +21,6 @@
       "notes": []
     },
     "/pro-demos/window-comparison-desk/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/window-drawer/": {
       "ok": true,
       "problems": [],
       "notes": []
@@ -60,11 +55,6 @@
       "problems": [],
       "notes": []
     },
-    "/pro-demos/expanding-strips/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
     "/pro-demos/open-row/": {
       "ok": true,
       "problems": [],
@@ -76,11 +66,6 @@
       "notes": []
     },
     "/pro-demos/masonry-layout/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/spotlight-layout/": {
       "ok": true,
       "problems": [],
       "notes": []
@@ -125,16 +110,6 @@
       "problems": [],
       "notes": []
     },
-    "/pro-demos/uncropped-layout/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/angles/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
     "/pro-demos/classic-grid/": {
       "ok": true,
       "problems": [],
@@ -165,16 +140,6 @@
       "problems": [],
       "notes": []
     },
-    "/pro-demos/area-then-treatment/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/treatment-cards/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
     "/pro-demos/photo-pills/": {
       "ok": true,
       "problems": [],
@@ -191,11 +156,6 @@
       "notes": []
     },
     "/pro-demos/category-tabs/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/filter-bar/": {
       "ok": true,
       "problems": [],
       "notes": []
@@ -225,22 +185,12 @@
       "problems": [],
       "notes": []
     },
-    "/pro-demos/concern-first/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
     "/pro-demos/doctor-portfolios/": {
       "ok": true,
       "problems": [],
       "notes": []
     },
     "/pro-demos/doctors/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/collections/": {
       "ok": true,
       "problems": [],
       "notes": []
@@ -291,36 +241,6 @@
       "notes": []
     },
     "/pro-demos/body-map-embed/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/template-luxury/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/template-modern/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/template-editorial/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/template-photo-first/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/template-compact/": {
-      "ok": true,
-      "problems": [],
-      "notes": []
-    },
-    "/pro-demos/template-clinical/": {
       "ok": true,
       "problems": [],
       "notes": []

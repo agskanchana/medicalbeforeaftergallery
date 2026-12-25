@@ -162,4 +162,4 @@ Don't let an outdated, ineffective before-after gallery hold your practice back.
 >
 > Ready to implement a professional before-after gallery that showcases your cosmetic dentistry transformations and drives real business results? Explore the Medical Before After Gallery plugin for WordPress—specifically designed for dental and medical practices with features like interactive sliders, smart filtering, HIPAA compliance support, and mobile optimization.
 >
-> **Ready to upgrade?** Pro plans start at $149/year, include free setup and are backed by a 30-day money-back guarantee. [See pricing and features →](/pricing/)
+> **Ready to upgrade?** Pro plans start at $149/year and are backed by a 30-day money-back guarantee. [See pricing and features →](/pricing/)

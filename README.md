@@ -35,7 +35,7 @@ src/
                    DocsSidebar, FeatureShowcase, FeatureCards, DemoCard, VideoTour
   layouts/         BaseLayout, BlogPostLayout, DocsLayout
   data/            site, nav, features, showcase, comparison, pricing, faq, testimonials,
-                   demos (+ demo-check.json), specialties, video.json   (edit copy here)
+                   demos (+ demo-check.json, demo-retired.json), specialties, video.json   (edit copy here)
   content/
     blog/          Markdown blog posts  (add a .md file = a new post)
     docs/          Markdown docs        (frontmatter: group, groupOrder, order)
@@ -76,6 +76,8 @@ is rebuilt:
    (the `/demo/` page, the feature sections and the specialty pages only link pages that passed).
    Screenshots go to `public/images/demos/` and `public/images/features/`.
    Only ever point it at the demo export — never at a development site.
+   `src/data/demo-retired.json` lists the demo pages of styles that Pro 1.7.0 no longer has. The site does not link
+   them; take a page off the list once the demo site has dropped it.
 3. The feature video (Pro features, drawn on a canvas, with a spoken voiceover). Scenes are in
    `scripts/video/scenes.json`, the spoken lines (also the captions) in `scripts/video/narration.json`.
 
@@ -104,7 +106,8 @@ Edit `src/data/site.ts`:
    link to each. Add new reviews the same way.
 4. **Social profiles** — `site.social`: filled-in profiles appear in the footer and in the
    Organization structured data (`sameAs`).
-5. Pro price lives in `src/data/site.ts` (`proPrice`). Freemius IDs and the GA id are already set.
+5. Prices live in `src/data/site.ts` (`pricing`). The GA id is set; the Freemius plan ids are still empty, and a
+   production build stops until they are filled in. For a local build: `ALLOW_INCOMPLETE_CHECKOUT=1`.
 
 ## Deploy (GitHub Pages, apex domain)
 

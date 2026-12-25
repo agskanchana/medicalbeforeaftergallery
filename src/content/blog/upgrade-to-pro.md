@@ -1,11 +1,12 @@
 ---
 title: "What MBA Gallery Pro Adds to the Free Plugin"
-description: "The free Medical Before After Gallery plugin covers a small gallery. Here is what the Pro add-on adds: no limits, layouts, case windows, progress timelines, ways to browse, embeds and photo protection."
+description: "The free Medical Before After Gallery plugin covers a small gallery. Here is what the Pro add-on adds: no limits, several galleries with their own design, a body map, case windows, progress timelines, privacy covers, consent records and backup."
 date: 2026-01-06
+updated: 2026-12-25
 author: "MBA Gallery Team"
 category: "Product"
 image: "/images/features/window-cinema.webp"
-imageAlt: "A demo case open in the Pro Cinema case window"
+imageAlt: "A demo case open in the Full screen case window"
 tags: ["MBA Gallery Pro","Upgrade","WordPress Plugin","Medical Marketing","Before-After Gallery"]
 ---
 
@@ -15,53 +16,66 @@ MBA Gallery Pro is an add-on to it. Here is what it adds, and where you can try 
 
 ## No limits
 
-Pro removes the 12-case and 4-category limits. A case can also hold **several before/after pairs**, for more angles or sessions, each with its own label.
+Pro removes the 12-case and 4-category limits. A case can also hold **several before/after pairs**, for more views or sessions, each with its own label.
+
+## Several galleries, each with its own design
+
+You can make as many galleries as you like and put each on its own page. Start from one of **thirteen ready-made looks**, such as the large body map, the flip wall or a clean grid. Then change what you want while you see your own cases, as on a computer, a tablet and a phone. Your colours, fonts and booking link are set once for all galleries, or taken from one of your pages with **Match my website**.
+
+Read more: [Your galleries](/docs/your-galleries/)
+
+## Layouts and cards
+
+- **Seven layouts**: Clean grid, Cards, Masonry, Rows by treatment, One per row, Flip wall and Open row.
+- **Six ways to compare photos**: slider, switch, side by side, stacked, after then before, before then after.
+- **Styles and dark mode.**
+
+Read more: [Layouts](/docs/layouts/)
 
 ## Case windows and the progress timeline
 
-The case window is where visitors look closely. Pro adds four window styles: **Cinema** (full screen), **Drawer**, **Comparison desk** with a linked magnifier, and **Case story**.
+The case window is where visitors look closely. Next to the Standard window, Pro has **Full screen**, **Comparison desk** with a linked magnifier, and **Case story**.
 
 Every window can show a **progress timeline**: real, dated photos for each stage (6 weeks, 3 months, 1 year…). Photos are never blended or invented.
 
-Try it: [Cinema window](https://demo.medicalbeforeaftergallery.com/pro-demos/window-cinema/) · [Case windows in the docs](/docs/case-windows/)
-
-## Layouts, cards and templates
-
-- **Seven more layouts**: Masonry, Spotlight, Procedure rows, Editorial, Angles, Uncropped and Collections.
-- **Four more card styles**: slider, photo, before/after switch and stacked.
-- **Six design templates** (Clinical, Modern, Luxury, Editorial, Compact and Photo-first), previewed with your own cases and applied in one click, with Undo.
-- **Style presets and dark mode.**
-
-Read more: [Layouts](/docs/layouts/) · [Design templates and preview](/docs/design-templates-and-preview/)
+Try it: [Full screen window](https://demo.medicalbeforeaftergallery.com/pro-demos/window-cinema/) · [Case windows in the docs](/docs/case-windows/)
 
 ## Helping visitors find their case
 
-- **Eight more category styles**, with 92 built-in icons or your own image.
+- **A large body map** of the face, body and smile. Visitors point at an area and see its results.
+- **Someone like you**: the results closest to a visitor's gender, age and concern come first.
+- **Start with a treatment or a doctor.**
+- **Help me choose**: up to three short questions of your own.
+- **Five more category styles**, with 92 built-in icons or your own image.
 - **Case filters**: gender, age range, recovery time, treatment duration, results visibility, procedure type, the doctor, and your own filters.
-- **Treatment hub, concerns and doctor portfolios** as starting points, plus hand-picked **collections**.
-- **Find by area** (a face, body and smile map) and **Help me choose** (up to three short questions of your own).
 - **Compare two cases** side by side.
 
-Read more: [Category styles and icons](/docs/category-styles-and-icons/) · [Case filters](/docs/case-filters/) · [Page structures and collections](/docs/page-structures-and-collections/)
+Read more: [Ways to find cases](/docs/ways-to-find-cases/) · [Category bar and icons](/docs/category-styles-and-icons/) · [Case filters](/docs/case-filters/)
 
 ## Cases on your treatment pages
 
-`[mba_case]` puts one case, with its stages, on any page. `[mba_category_carousel]` shows a sliding row of one category's cases. `[mba_body_map]` puts the face and body map on a page of its own.
+Put one case, with its stages, on any page, or a sliding row of one category's cases. There are blocks for the WordPress editor, widgets for Elementor and shortcodes for everything else.
 
-Read more: [Single-case embed](/docs/single-case-embed/) · [Category carousel](/docs/category-carousel/)
+Read more: [A single case on a page](/docs/single-case-embed/) · [Category carousel](/docs/category-carousel/)
 
 ## Protecting the photos
 
 - **Watermarks**: your text or logo on every gallery photo. Originals are never changed; the plugin saves watermarked copies.
-- **Protect the originals** (optional): visitors can only open the watermarked copies, on Apache and LiteSpeed servers.
-- **Sensitive-content notice**: photo by photo, each photo blurred with its own Show button, or a whole-page notice.
+- **Block original files** (optional): visitors can only open the watermarked copies, on Apache and LiteSpeed servers.
+- **Privacy covers**: a bar or a blur over eyes, faces or any other area, on a copy of the photo.
+- **Patient consent**: what each patient agreed to and until when. A new case goes on the website only with consent on file.
+- **Notice for sensitive photos**: photo by photo, each photo blurred with its own Show button, or a whole-page notice.
 
 These tools help you publish with care. They do not replace written patient consent or legal advice.
 
-Read more: [Watermarking](/docs/watermarking/) · [Consent and protection](/docs/consent-and-protection/)
+Read more: [Watermarking](/docs/watermarking/) · [Privacy covers](/docs/privacy-covers/) · [Patient consent](/docs/patient-consent/)
+
+## Export and backup
+
+Download your cases with their photos, consent records and galleries as ZIP files, and import them on this or another website. [How it works](/docs/export-and-backup/)
 
 ## Upgrading
 
 Install Pro next to the free plugin and activate your license; your existing cases and categories stay as they are. If you deactivate Pro, they remain, but the free plugin's limits of 12 cases and 4 categories apply again.
 
-Pro plans start at $149/year (or add the guided [Photo app](/photo-app/) with Pro + Photo app), with [free setup](/setup/) on yearly plans and a 30-day money-back guarantee. See [pricing](/pricing/), or [try the live demos](/demo/) first.
+Pro plans start at $149/year (or add the guided [Photo app](/photo-app/) with Pro + Photo app) with a 30-day money-back guarantee. See [pricing](/pricing/), or [try the live demos](/demo/) first.

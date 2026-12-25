@@ -40,7 +40,7 @@ function toCard(main: Demo): DemoCard | null {
     title: main.card ?? main.title,
     line: main.line ?? main.description,
     url: demoUrl(first.path),
-    image: `/images/demos/${demoSlug(first.path)}.webp`,
+    image: `/images/demos/${demoSlug(first.picture ?? first.path)}.webp`,
     alt: `Screenshot: ${first.shot}`,
     variants: pages.length > 1 ? pages.map((d) => ({ tab: d.tab ?? d.title, title: d.title, url: demoUrl(d.path) })) : [],
   };
@@ -56,10 +56,10 @@ export const demoSections: DemoSection[] = demoGroups
   }))
   .filter((s) => s.cards.length > 0);
 
-/** The "Start here" row: one page each, without the variants. */
+/** The "Start here" row: one page each under its own name, without the variants. */
 export const startHere: DemoCard[] = featuredDemos
   .map((p) => demos.find((d) => d.path === p))
-  .map((d) => (d && isLive(d.path) ? toCard(d) : null))
+  .map((d) => (d && isLive(d.path) ? toCard({ ...d, card: undefined, line: undefined }) : null))
   .filter(isCard)
   .map((c) => ({ ...c, variants: [] }));
 

@@ -1,50 +1,48 @@
 ---
 title: Photo protection
-description: Watermarks that never touch your originals, protecting the original files, and the sensitive-content notice — photo by photo or for the whole page.
+description: Watermarks that never touch your originals, blocking the original files, and a notice for sensitive photos.
 group: Media & Protection
 groupOrder: 6
 order: 1
 ---
 
-Pro protects case photos in three ways, all in the **Protection** section of the Pro workspace.
+Pro protects case photos in several ways. The screen **MBA Gallery → Patient privacy** has a switch for each of the first three; its settings are further down on the same screen. Choose **Save changes** when you are done.
 
-## Watermarks
+| Protection | Where |
+| --- | --- |
+| **Watermark photos** | Patient privacy |
+| **Cover sensitive photos** (a notice first) | Patient privacy |
+| **Block original files** | Patient privacy |
+| [Privacy covers](/docs/privacy-covers/) for eyes, faces or any other area | In each case |
+| [Patient consent](/docs/patient-consent/) | In each case |
 
-Your clinic’s name or logo on every gallery photo. Pro saves **watermarked copies**; your original uploads are never changed. Details: [Watermarking](/docs/watermarking/).
+## Watermark photos
 
-- **Size as a share of the photo’s width** (recommended), so the watermark looks the same on large and small photos — or a fixed size.
-- A **live preview** of unsaved watermark settings on one of your photos.
-- Copies at thumbnail and card sizes, so gallery cards load a small watermarked photo.
-- After a settings change, watermarks are brought up to date in the background. Each photo keeps its current watermark until the new one is ready; **Update them now** does it straight away.
-- Stage photos of the [progress timeline](/docs/case-windows/#progress-timeline) are watermarked too.
+Your clinic’s name or logo on every gallery photo. Pro shows **watermarked copies**; your original uploads are never changed. See [Watermarking](/docs/watermarking/).
 
-## Protect the originals
+## Block original files
 
-**Protect the originals** (opt-in) makes sure visitors can only open the watermarked photos:
+With this switch on, visitors can open only the watermarked copies:
 
 - on Apache and LiteSpeed servers, the original files of gallery photos are refused to visitors;
-- the media API, attachment pages and image tags hand out the watermarked copies;
-- editors still see the originals in the Media Library.
+- WordPress hands out the watermarked copies in its media list, on attachment pages and in image tags;
+- your editors still see the originals in the Media Library.
 
-On nginx or IIS the screen tells you that the files stay reachable by their exact address. The rules are lifted automatically whenever Pro is not running, so the gallery never links to refused files. **Check protection** tests it with a visitor request.
+On nginx or IIS the screen tells you that the files stay reachable by their exact address. **Check protection** tests it the way a visitor would.
 
-## Sensitive-content notice
+You can also turn off right-click saving and dragging photos away. That only discourages copying.
 
-For graphic results, turn on the **Sensitive Content Notice** under **Protection → Privacy** and choose **How it looks**:
+## Cover sensitive photos
+
+For graphic results, visitors see a notice first and choose when to see the photos:
 
 | Style | What visitors see |
 | --- | --- |
-| **Photo by photo** (recommended) | Each case photo is blurred with its own **Show** button, and one **Show all photos** line sits above the gallery. The rest of the page stays readable. |
-| **Whole page** | A dialog covers the page until the visitor agrees. |
+| **Photo by photo** (recommended) | Each photo is blurred with its own **Show** button, and one line above the gallery shows all of them. The rest of the page stays readable. |
+| **Whole page** | A notice covers the page until the visitor agrees. |
 
-You set the heading, message and button text, whether the answer is remembered, and for how many days (0 = until the visitor clears their browser). Changing the wording asks visitors again. Sites that already used the whole-page notice keep it until you choose otherwise.
+All settings are in [Notice for sensitive photos](/docs/consent-and-protection/).
 
-The notice also applies to the single-case and carousel embeds and to shared case links. With Photo by photo, the photos are still downloaded (blurred): the notice is about what visitors see, not about access.
+Try them: [notice, photo by photo](https://demo.medicalbeforeaftergallery.com/pro-demos/sensitive-photos-notice/) · [notice, whole page](https://demo.medicalbeforeaftergallery.com/pro-demos/sensitive-content-notice/) · [watermarks](https://demo.medicalbeforeaftergallery.com/pro-demos/automatic-watermarks/).
 
-## Image protection
-
-**Image protection** turns off right-click saving and dragging photos away. It deters casual copying; for real protection use watermarks and Protect the originals.
-
-Try them: [photo-by-photo notice](https://demo.medicalbeforeaftergallery.com/pro-demos/sensitive-photos-notice/) · [whole-page notice](https://demo.medicalbeforeaftergallery.com/pro-demos/sensitive-content-notice/) · [watermarks](https://demo.medicalbeforeaftergallery.com/pro-demos/automatic-watermarks/).
-
-> These tools help you present sensitive photos responsibly; they do not replace written patient consent. Follow the privacy rules that apply to your practice.
+> These tools help you present photos with care. They do not replace your patients’ written consent or legal advice.

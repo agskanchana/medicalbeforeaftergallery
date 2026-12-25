@@ -1,46 +1,47 @@
 ---
 title: Find by area & Help me choose
-description: A body and face map and a short guided search, for visitors who don’t know the name of a treatment.
+description: A body map and a short set of questions, for visitors who don’t know the name of a treatment.
 group: Finding Cases
 groupOrder: 4
-order: 4
+order: 2
 ---
 
-Both are Pro features in the **Discovery** section of the Pro workspace. A **How it works** guide at the top of that section ticks off each step and says plainly when visitors will not see anything yet.
+Two buttons (Pro) help visitors who do not know the name of a treatment. **Find by area** opens the body map in a window. **Help me choose** asks up to three short questions. Both lead to the right cases.
 
-## Find by area
+## Show the buttons
 
-A **Find by area** button above any gallery opens a map of the face, body and smile. Visitors point at an area to see its treatments, its two newest results and how many cases there are; **See cases** lists them.
+Each gallery decides: **MBA Gallery → Galleries → Edit → Finding cases**, switches **Button “Find by area”** and **Button “Help me choose”**. The links next to them lead to the screen **Body map and “Help me choose”**, where you set the areas and the questions for all galleries.
 
-For a gallery that starts from the map, with the results changing beside it, use the [Live map](/docs/page-structures-and-collections/#live-map).
+A gallery can also start with the map itself; see [Ways to find cases](/docs/ways-to-find-cases/#large-body-map).
 
-1. Turn on the map.
-2. Choose the figures to show: **Face**, **Body front**, **Body back** and **Smile**.
-3. Link each area to one or more categories. Child categories are included automatically; areas with no category are disabled.
+## Areas of the body map
 
-The areas include, on the face: scalp / hair, forehead, eyes & brows, nose, cheeks, lips, chin & jaw, ears, neck and whole face / skin; on the body: chest / breast, abdomen, waist / flanks, arms, hands, hips, thighs, lower legs, upper and lower back, buttocks, back of arms, back of thighs and calves; and teeth / smile.
+1. Choose the **figures to show**: **Face**, **Body front**, **Body back** and **Smile**.
+2. Choose the categories that belong to each area. Their subcategories come along. **Suggest matches** finds categories by their names and adds them.
+3. Check the result and choose **Save changes**.
+
+Areas without cases are not shown. The areas are, for example, scalp, forehead, eyes, nose, cheeks, lips, chin and jaw, ears and neck on the face; chest, abdomen, waist, arms, hands, hips, thighs, back and buttocks on the body; and teeth and gums on the smile.
 
 ### The map on any page
 
-`[mba_body_map]` shows the map on any page. Choosing an area shows its newest results, and **See cases** lists them all under the map. With `url` it opens your gallery page with the area chosen instead. On a page that already has a gallery, the map works that gallery.
+`[mba_body_map]` puts the map on any page. Choosing an area shows its newest results, and all its cases open under the map. On a page that already has a gallery, the map works that gallery.
 
 | Attribute | Description |
 | --- | --- |
-| `url` | Optional: your gallery page, to open it instead of listing the cases here. |
-| `figures` | Which figures to show, comma-separated: `face`, `body-front`, `body-back`, `smile`. Defaults to the figures chosen in Discovery. |
+| `url` | Optional: the address of your gallery page. The map then opens that page with the area chosen, instead of listing the cases here. |
+| `figures` | The figures to show, with commas: `face`, `body-front`, `body-back`, `smile`. Empty: the ones you chose above. |
 | `items_per_page`, `layout`, `card_style`, `columns`, `preset` | Optional: how the cases under the map look. |
 
 ```text
 [mba_body_map figures="face,body-front"]
 ```
 
-## Help me choose
+## Questions of “Help me choose”
 
-A short guided search with your own questions and answers. Each answer is linked to categories and, if you like, filter values; the gallery shows the cases that match the answers chosen.
+- Write up to three questions with up to eight answers each. **Start from my categories** writes a first one for you.
+- Each answer shows the cases of the categories you link to it and, if you like, only those with certain details.
+- Choose the words on the button and a line above the questions.
 
-- Turn it on, set the button label (default “Help me choose”) and an intro line.
-- Write up to three questions with up to eight answers each, or start from the ready-made question, which leaves out categories that have no cases yet.
+The address of the page keeps the area or the answers, so a result can be shared.
 
-Both features keep their state in the address (`?mbarea=` and `?mbguide=`), so the result can be shared.
-
-Try them: [Find by area](https://demo.medicalbeforeaftergallery.com/pro-demos/find-by-area/) · [Help me choose](https://demo.medicalbeforeaftergallery.com/pro-demos/help-me-choose/) · [body map on its own page](https://demo.medicalbeforeaftergallery.com/pro-demos/body-map-embed/).
+Try them: [Find by area](https://demo.medicalbeforeaftergallery.com/pro-demos/find-by-area/) · [Help me choose](https://demo.medicalbeforeaftergallery.com/pro-demos/help-me-choose/) · [large body map](https://demo.medicalbeforeaftergallery.com/pro-demos/body-map-embed/).

@@ -1,43 +1,50 @@
 ---
 title: Where the settings are
-description: The free plugin’s Design settings, and the Pro workspace — Overview, Design, Discovery, Filters, Protection, Embeds and Settings.
+description: The menu “MBA Gallery” with the free plugin and with Pro, and what each screen is for.
 group: Display & Layout
 groupOrder: 2
 order: 2
 ---
 
+Everything is in the WordPress menu **MBA Gallery**.
+
 ## Free plugin
 
-**Medical Before After Gallery → Dashboard** holds the gallery settings:
-
-- **Design** — brand colour (a colour or a gradient), **Card Style** (side by side, hover reveal or refined), **Category Navigation** (carousel, grid, buttons or drop-down), **Case Window Background** (a blurred copy of the photo, or plain black) and **Category Counts** (count subcategory cases toward their parent category).
-- **Image Cropping** — see [Image cropping](/docs/image-cropping/).
-- **Data & Uninstall** — your cases and categories are kept when the plugin is deleted, unless you tick “Also delete all cases, categories and their images when this plugin is deleted” first.
-
-## Pro workspace
-
-With Pro active, the dashboard becomes a workspace with a section list on the left, an unsaved-changes bar and a live preview:
-
-| Section | What’s in it |
+| Screen | What it is for |
 | --- | --- |
-| **Overview** | The gallery shortcode with a copy button, the pages that show it, counts, a getting-started checklist and the cases that need attention |
-| **Design → Templates** | Six ready-made looks ([Design templates](/docs/design-templates-and-preview/)) |
-| **Design → Gallery** | How visitors find cases, how cases are shown, how photos compare, card frame and extras, motion, concerns and Compare two cases |
-| **Design → Categories & filters** | Category style, counts, filter sidebar or drawer, search and sort |
-| **Design → Case window** | Window style and its features, background, starting view, labels, case details, booking button, height, shareable links |
-| **Design → Colours & style** | Brand colour, dark mode, style preset |
-| **Discovery** | [Find by area & Help me choose](/docs/find-by-area-and-help-me-choose/) |
-| **Filters** | [Case filters](/docs/case-filters/) |
-| **Protection** | Watermark, and Privacy: the sensitive-content notice and image protection ([Photo protection](/docs/photo-protection/)) |
-| **Embeds** | Builders for the [category carousel](/docs/category-carousel/) and the [single-case embed](/docs/single-case-embed/) |
-| **Settings** | Image cropping, data and uninstall |
+| **Dashboard** | The settings of your gallery |
+| **All Cases**, **Add New Case** | [Your cases](/docs/creating-a-case/) |
+| **Categories** | Names, order and pictures of your categories |
+| **Doctors** | [Your doctors](/docs/doctors/) |
 
-Each setting lives in one place; values saved before 1.6.0 carry over.
+On the Dashboard:
 
-## Dark mode (Pro)
+- **Design** — **Gallery Color** (a colour or a gradient), **Card Style** (side by side, hover reveal or refined), **Category Navigation** (carousel, grid, buttons or drop-down), **Case Window Background** (a blurred copy of the photo, or plain black) and **Category Counts** (count the cases of subcategories too).
+- **Image Cropping** — see [Image cropping](/docs/image-cropping/).
+- **Data & Uninstall** — whether the photos of a case go when you delete the case permanently, and whether your cases go when you delete the plugin. Without that second tick your cases stay. Deleting the plugin never deletes photos.
 
-Off, always on, or following each visitor’s device setting (updating live if they switch).
+## With Pro
 
-## Case window height (Pro)
+| Screen | What it is for |
+| --- | --- |
+| **Overview** | What needs attention: cases with missing or unsuitable photos, after photos to take, consents that end soon |
+| **Cases** | All cases, with the button **Add case** |
+| **Categories** | Two tabs: **Categories** and **Doctors** |
+| **Galleries** | [Your galleries](/docs/your-galleries/) and the tab **Shared settings** |
+| **Patient privacy** | [Watermarks, the notice for sensitive photos and the protection of original files](/docs/photo-protection/) |
+| **Photo app** | [Connect phones](/docs/photo-app/) and choose the app’s settings |
+| **After photos to take** | [Cases that still need their after photo](/docs/photo-app/#after-photos-to-take) |
+| **Help & account** | Shortcodes for other pages, photo size, what happens to photos of deleted cases, [export & backup](/docs/export-and-backup/), your licence, and the setup wizard once more |
 
-Set the case window’s maximum height on desktop. On phones it always uses the full screen height.
+## Where to change what
+
+| You want to change | Go to |
+| --- | --- |
+| How a gallery looks, its category bar, filters or case window | **Galleries → Edit** |
+| Dark mode, style, movement | **Galleries → Edit → Colours and movement** |
+| The main colour, fonts and corners of all galleries | **Galleries → Shared settings → Your brand** |
+| The words on the photos, the booking link | **Galleries → Shared settings** |
+| What visitors can filter by | **Galleries → Shared settings**, link **Fields and choices** ([Case filters](/docs/case-filters/)) |
+| The areas of the body map, the questions of “Help me choose” | The links under **Finding cases** in a gallery ([more](/docs/find-by-area-and-help-me-choose/)) |
+
+If you know the screens of Pro 1.6.0: [What happened to styles that are gone](/docs/styles-that-are-gone/#screens-that-moved) shows where each one went.

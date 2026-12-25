@@ -1,0 +1,21 @@
+{
+  "_note": "Demo pages of styles that Pro 1.7.0 no longer has. The site never links them; scripts/check-site.mjs reads this list. Take a page off the list once the demo site has dropped it.",
+  "pages": {
+    "/pro-demos/window-drawer/": "Drawer window: opens the Standard window now",
+    "/pro-demos/expanding-strips/": "layout: shows Clean grid now",
+    "/pro-demos/spotlight-layout/": "layout: shows Cards now",
+    "/pro-demos/uncropped-layout/": "layout: shows Cards now",
+    "/pro-demos/angles/": "layout: shows Cards with small photos of the other views now",
+    "/pro-demos/area-then-treatment/": "category bar: shows Icon pills now",
+    "/pro-demos/treatment-cards/": "category bar: shows Photo pills now",
+    "/pro-demos/filter-bar/": "category bar: shows Drop-down now",
+    "/pro-demos/concern-first/": "way to find cases: shows Someone like you now",
+    "/pro-demos/collections/": "layout: shows Rows by treatment now",
+    "/pro-demos/template-luxury/": "design template: replaced by the thirteen looks",
+    "/pro-demos/template-modern/": "design template: replaced by the thirteen looks",
+    "/pro-demos/template-editorial/": "design template: replaced by the thirteen looks",
+    "/pro-demos/template-photo-first/": "design template: replaced by the thirteen looks",
+    "/pro-demos/template-compact/": "design template: replaced by the thirteen looks",
+    "/pro-demos/template-clinical/": "design template: replaced by the thirteen looks"
+  }
+}

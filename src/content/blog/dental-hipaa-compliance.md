@@ -129,7 +129,7 @@ Digital photos contain hidden metadata (EXIF data) that can inadvertently expose
 -   Use tools like Adobe Photoshop (File → Export → Export As → uncheck metadata)
 -   Online tools: https://www.verexif.com/en/
 -   Batch processing tools for multiple images
--   MBA Gallery Pro automatically strips potentially sensitive EXIF data during upload
+-   The Photo app of MBA Gallery Pro removes location and camera data from the photos you take with it. Photos you upload yourself keep their metadata
 
 ## Best Practice #5: Clear Website Disclaimers
 

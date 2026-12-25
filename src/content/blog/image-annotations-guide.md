@@ -34,7 +34,7 @@ Annotations work on every image in a case, and they're stored **per image pair**
 - Up to **30 markers per image side** (before and after).
 - Each marker has a **title** and an optional longer **note**.
 - Positions are stored as percentages, so markers stay perfectly placed at any screen size.
-- They display in both the **Classic** and **Masonry** case modals.
+- They show in every case window.
 
 ## How to add annotations
 
@@ -66,6 +66,6 @@ Annotations pair naturally with the rest of the Pro toolkit — [multiple image 
 
 > ### Ready to guide every visitor's eye?
 >
-> Image annotations are included in **MBA Gallery Pro** — starting at $149/year with free setup included and a 30-day money-back guarantee.
+> Image annotations are included in **MBA Gallery Pro** — starting at $149/year with a 30-day money-back guarantee.
 >
 > [See pricing](/pricing/) · [View the live demos](/demo/)

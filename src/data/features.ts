@@ -1,4 +1,4 @@
-// Feature inventory for free 1.5.0 and Pro 1.6.0, written from the two readme.txt files and
+// Feature inventory for free 1.6.0 and Pro 1.7.0, written from the two readme.txt files and
 // the plugin code (option and attribute names are the real ones).
 // tier: 'both' = in the free plugin (and so in Pro too), 'pro' = Pro add-on only.
 
@@ -22,6 +22,49 @@ export interface FeatureGroup {
 }
 
 export const featureGroups: FeatureGroup[] = [
+  {
+    id: 'galleries',
+    title: 'Your galleries',
+    description: 'One gallery for free; with Pro as many as you like, each with its own design.',
+    icon: 'fa-solid fa-images',
+    features: [
+      {
+        title: 'Several galleries',
+        description: 'Give each gallery a name and its own design, for example one for your smile page and one for the home page. The cases, categories and doctors are the same for all.',
+        icon: 'fa-solid fa-clone',
+        tier: 'pro',
+        href: '/docs/your-galleries/',
+      },
+      {
+        title: 'Thirteen ready-made looks',
+        description: 'Start from a look, such as the large body map, the flip wall or a clean grid, and change anything afterwards.',
+        icon: 'fa-solid fa-swatchbook',
+        tier: 'pro',
+        href: '/docs/your-galleries/#the-thirteen-looks',
+      },
+      {
+        title: 'Live preview',
+        description: 'Every setting is in view, and you see your own cases change with it, as on a computer, a tablet and a phone. Nothing changes on your website until you save, and Undo takes a step back.',
+        icon: 'fa-solid fa-eye',
+        tier: 'pro',
+        href: '/docs/your-galleries/#change-a-gallery',
+      },
+      {
+        title: 'A block and an Elementor widget',
+        description: 'Add “Before & After Gallery” in the block editor or in Elementor and see the gallery while you edit the page. Everywhere else, use the shortcode.',
+        icon: 'fa-solid fa-cube',
+        tier: 'both',
+        href: '/docs/embedding-the-gallery/',
+      },
+      {
+        title: 'Shared settings',
+        description: 'Main colour, fonts, corners, the words Before and After and your booking link are set once for every gallery. “Match my website” takes the colours, fonts and corners from one of your pages.',
+        icon: 'fa-solid fa-palette',
+        tier: 'pro',
+        href: '/docs/your-galleries/#shared-settings',
+      },
+    ],
+  },
   {
     id: 'comparison',
     title: 'Before & after comparison',
@@ -68,40 +111,40 @@ export const featureGroups: FeatureGroup[] = [
   {
     id: 'layout',
     title: 'Layouts, cards & style',
-    description: 'A gallery that fits your site, set up in one place.',
+    description: 'How your cases look on the page.',
     icon: 'fa-solid fa-table-cells-large',
     features: [
       {
-        title: 'Classic grid',
-        description: 'An even, responsive grid of cases — the free plugin’s layout.',
+        title: 'An even grid',
+        description: 'Even, responsive cards: side by side, with a hover reveal, or as portrait photos without boxes.',
         icon: 'fa-solid fa-table-cells',
         tier: 'both',
         href: '/docs/layouts/',
       },
       {
-        title: 'Eleven more layouts',
-        description: 'Flip wall, Expanding strips, Open row, Refined grid, Masonry, Spotlight, Procedure rows, Editorial, Angles, Uncropped and Collections.',
+        title: 'Seven layouts',
+        description: 'Clean grid, Cards, Masonry, Rows by treatment, One per row, Flip wall and Open row.',
         icon: 'fa-solid fa-grip',
         tier: 'pro',
         href: '/docs/layouts/',
       },
       {
         title: 'How photos compare',
-        description: 'Side by side, hover reveal and refined cards in the free plugin. Pro adds slider, after first, click to switch and stacked, in every layout, boxed, framed or open.',
+        description: 'Side by side and hover reveal in the free plugin. Pro adds a slider, the after photo first, a Before / After switch and stacked photos, with a box, a frame or no box.',
         icon: 'fa-solid fa-clone',
         tier: 'pro',
         href: '/docs/layouts/',
       },
       {
         title: 'Card extras',
-        description: 'The doctor, a New badge, a Progress badge for cases with stages, and duration, recovery and results chips.',
+        description: 'The doctor, small photos of the other views, a New badge, a Progress badge for cases with stages, and duration, recovery and results.',
         icon: 'fa-solid fa-id-badge',
         tier: 'pro',
         href: '/docs/layouts/',
       },
       {
-        title: 'Style presets and dark mode',
-        description: 'Clinical, Luxury, Spa and Midnight presets, dark mode (always on or following the visitor’s device) and three motion levels.',
+        title: 'Styles and dark mode',
+        description: 'Clear, Clinical, Luxury, Spa and Midnight, dark mode (always on, or like the visitor’s device) and three levels of movement.',
         icon: 'fa-solid fa-palette',
         tier: 'pro',
         href: '/docs/appearance/',
@@ -112,13 +155,6 @@ export const featureGroups: FeatureGroup[] = [
         icon: 'fa-solid fa-fill-drip',
         tier: 'both',
         href: '/docs/appearance/',
-      },
-      {
-        title: 'Design templates with a live preview',
-        description: 'Six ready-made looks — Clinical, Modern, Luxury, Editorial, Compact and Photo-first — previewed with your own cases at desktop, tablet and phone size, applied in one click, with Undo.',
-        icon: 'fa-solid fa-swatchbook',
-        tier: 'pro',
-        href: '/docs/design-templates-and-preview/',
       },
       {
         title: 'Theme-proof, and restylable',
@@ -143,8 +179,8 @@ export const featureGroups: FeatureGroup[] = [
         href: '/docs/category-styles-and-icons/',
       },
       {
-        title: 'Eight more category styles',
-        description: 'Tabs with counts, photo pills, treatment cards, area then treatment, icon chips, side menu, search first and a filter bar.',
+        title: 'Five more category styles',
+        description: 'Tabs with counts, photo pills, icon pills, a side menu and a search box that suggests treatments.',
         icon: 'fa-solid fa-icons',
         tier: 'pro',
         href: '/docs/category-styles-and-icons/',
@@ -171,39 +207,39 @@ export const featureGroups: FeatureGroup[] = [
         href: '/docs/case-filters/',
       },
       {
-        title: 'Live map',
-        description: 'A face, body and smile beside the results. Visitors point at an area and its cases appear at once; on phones the page goes to them.',
+        title: 'Large body map',
+        description: 'A gallery can start with a wide map of the face, body and smile. The names stand around the figure, the area lights up, and its cases open right under the map.',
+        icon: 'fa-solid fa-street-view',
+        tier: 'pro',
+        href: '/docs/ways-to-find-cases/#large-body-map',
+      },
+      {
+        title: 'Body map with cases',
+        description: 'The map stays beside the cases, which change with every area. On phones a tap goes to them.',
         icon: 'fa-solid fa-location-crosshairs',
         tier: 'pro',
-        href: '/docs/page-structures-and-collections/',
+        href: '/docs/ways-to-find-cases/#body-map-with-cases',
       },
       {
         title: 'Someone like you',
         description: 'Visitors give their gender and age and what they would like to improve; people closest to them come first. Nothing they choose is stored or sent.',
         icon: 'fa-solid fa-user-group',
         tier: 'pro',
-        href: '/docs/page-structures-and-collections/',
+        href: '/docs/ways-to-find-cases/#someone-like-you',
       },
       {
         title: 'Find by area and Help me choose',
-        description: 'The map behind a button above any gallery. Or up to three short questions of your own.',
+        description: 'Two buttons above any gallery: one opens the body map, the other asks up to three short questions of your own.',
         icon: 'fa-solid fa-person',
         tier: 'pro',
         href: '/docs/find-by-area-and-help-me-choose/',
       },
       {
-        title: 'Treatment hub, treatment index, concerns and doctor portfolios',
-        description: 'Start visitors from a card per treatment, a large quiet list, what they want to improve, or a doctor.',
+        title: 'Start with a treatment or a doctor',
+        description: 'A large picture per treatment, a list of treatment names that show their newest result, or your doctors with their own cases.',
         icon: 'fa-solid fa-sitemap',
         tier: 'pro',
-        href: '/docs/page-structures-and-collections/',
-      },
-      {
-        title: 'Collections',
-        description: 'Hand-picked rows of cases; a case can sit in several collections.',
-        icon: 'fa-solid fa-layer-group',
-        tier: 'pro',
-        href: '/docs/page-structures-and-collections/',
+        href: '/docs/ways-to-find-cases/',
       },
       {
         title: 'Compare two cases',
@@ -228,8 +264,8 @@ export const featureGroups: FeatureGroup[] = [
         href: '/docs/case-windows/',
       },
       {
-        title: 'Four more window styles',
-        description: 'Cinema, Drawer, Comparison desk with a linked magnifier, and Case story — plus a full-screen Story mode on phones.',
+        title: 'Three more case windows',
+        description: 'Full screen, Comparison desk with a linked magnifier, and Case story. On phones, visitors can swipe through cases like a story.',
         icon: 'fa-solid fa-display',
         tier: 'pro',
         href: '/docs/case-windows/',
@@ -266,27 +302,27 @@ export const featureGroups: FeatureGroup[] = [
   },
   {
     id: 'embed',
-    title: 'Embeds & doctors',
+    title: 'Other pages & doctors',
     description: 'Put cases where patients read about a treatment.',
     icon: 'fa-solid fa-code',
     features: [
       {
         title: 'Gallery shortcode',
-        description: '[medbeafgallery] with options for the first category, cases per page, category style, card style and the category bar.',
+        description: '[medbeafgallery] works on any page and in any page builder, with options for the category to start with and the number of cases.',
         icon: 'fa-solid fa-cube',
         tier: 'both',
         href: '/docs/embedding-the-gallery/',
       },
       {
         title: 'Single-case embed',
-        description: '[mba_case] places one case on a treatment page or blog post: split, stacked, compact, or as a scroll story that counts the months while the photo changes.',
+        description: 'One case on a treatment page or blog post: with a block, an Elementor widget or [mba_case]. Side by side, stacked, compact, photos only, or as a scroll story that counts the months.',
         icon: 'fa-solid fa-id-card',
         tier: 'pro',
         href: '/docs/single-case-embed/',
       },
       {
         title: 'Category carousel',
-        description: '[mba_category_carousel] shows a sliding row of one category’s cases; a slide opens the full case window.',
+        description: 'A sliding row of one category’s cases, with a block, an Elementor widget or [mba_category_carousel]. A slide opens the full case window.',
         icon: 'fa-solid fa-images',
         tier: 'pro',
         href: '/docs/category-carousel/',
@@ -306,7 +342,7 @@ export const featureGroups: FeatureGroup[] = [
         href: '/docs/doctors/',
       },
       {
-        title: 'Doctor filter and portfolios',
+        title: 'Doctor filter and doctor pages',
         description: 'Visitors filter by doctor, or start from a doctor and see that doctor’s results.',
         icon: 'fa-solid fa-users',
         tier: 'pro',
@@ -321,6 +357,20 @@ export const featureGroups: FeatureGroup[] = [
     icon: 'fa-solid fa-shield-halved',
     features: [
       {
+        title: 'Privacy covers',
+        description: 'Cover the eyes, the whole face, a tattoo or a name badge with a bar or a blur. Your browser finds the face and suggests the cover; no photo is uploaded for it. Visitors see a copy, and the original photo stays as it is.',
+        icon: 'fa-solid fa-user-shield',
+        tier: 'pro',
+        href: '/docs/privacy-covers/',
+      },
+      {
+        title: 'Patient consent',
+        description: 'Record for each case what the patient agreed to, and until when. A new case can go on the website only with consent for the website gallery on file. “Consent withdrawn” takes it off at once.',
+        icon: 'fa-solid fa-file-signature',
+        tier: 'pro',
+        href: '/docs/patient-consent/',
+      },
+      {
         title: 'Watermarks',
         description: 'Your text or logo on every gallery photo, sized as a share of the photo’s width, with a live preview. Originals are never changed — the plugin saves watermarked copies.',
         icon: 'fa-solid fa-stamp',
@@ -328,7 +378,7 @@ export const featureGroups: FeatureGroup[] = [
         href: '/docs/watermarking/',
       },
       {
-        title: 'Protect the originals',
+        title: 'Block original files',
         description: 'Optional: visitors can only open the watermarked copies; the original files are refused on Apache and LiteSpeed servers.',
         icon: 'fa-solid fa-lock',
         tier: 'pro',
@@ -342,8 +392,8 @@ export const featureGroups: FeatureGroup[] = [
         href: '/docs/consent-and-protection/',
       },
       {
-        title: 'Image protection',
-        description: 'Blocks right-click saving and dragging on gallery photos. A deterrent; watermarks are the real protection.',
+        title: 'Right-click saving off',
+        description: 'Discourages right-click saving and dragging on gallery photos. A deterrent; watermarks are the real protection.',
         icon: 'fa-solid fa-hand',
         tier: 'pro',
         href: '/docs/consent-and-protection/',
@@ -386,14 +436,14 @@ export const featureGroups: FeatureGroup[] = [
       },
       {
         title: 'Setup wizard',
-        description: 'Practice type, starter categories, a look and a gallery page, in a few steps.',
+        description: 'Practice type, starter categories, one of the thirteen looks and a gallery page, in a few steps.',
         icon: 'fa-solid fa-wand-magic-sparkles',
         tier: 'pro',
         href: '/docs/setup-wizard-and-ready-to-publish/',
       },
       {
-        title: 'Ready-to-publish checks',
-        description: 'Missing photos or alt text, small or mismatched photos and pending watermarks, listed per case.',
+        title: 'Ready-to-publish checks and Gallery health',
+        description: 'Missing photos or alt text, small, blurry or mismatched photos, missing watermarks and consents that end soon, listed case by case.',
         icon: 'fa-solid fa-clipboard-check',
         tier: 'pro',
         href: '/docs/setup-wizard-and-ready-to-publish/',
@@ -404,6 +454,42 @@ export const featureGroups: FeatureGroup[] = [
         icon: 'fa-solid fa-camera',
         tier: 'pro',
         href: '/docs/creating-a-case/',
+      },
+      {
+        title: 'Export & backup',
+        description: 'Download your cases with their photos, consent records and saved galleries as ZIP files, and import them here or on another website. Nothing you have is overwritten.',
+        icon: 'fa-solid fa-box-archive',
+        tier: 'pro',
+        href: '/docs/export-and-backup/',
+      },
+    ],
+  },
+  {
+    id: 'photo-app',
+    title: 'Photo app',
+    description: 'In the Pro + Photo app plan: matching photos from a clinic phone.',
+    icon: 'fa-solid fa-mobile-screen-button',
+    features: [
+      {
+        title: 'Guided after photos',
+        description: 'The app overlays the before photo’s guide and says “Step closer” or “Move left” until both photos line up.',
+        icon: 'fa-solid fa-camera',
+        tier: 'pro',
+        href: '/photo-app/',
+      },
+      {
+        title: 'After photos to take',
+        description: 'In both Pro plans: a list of every case that has a before photo but no after photo yet, the longest wait first. The app shows the same cases.',
+        icon: 'fa-solid fa-clipboard-list',
+        tier: 'pro',
+        href: '/docs/photo-app/#after-photos-to-take',
+      },
+      {
+        title: 'Straight to your own website',
+        description: 'Photos arrive as drafts, never go to the phone’s photo gallery and wait in the app while there is no connection.',
+        icon: 'fa-solid fa-cloud-arrow-up',
+        tier: 'pro',
+        href: '/photo-app/#privacy',
       },
     ],
   },

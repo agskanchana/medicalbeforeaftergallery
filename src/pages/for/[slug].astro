@@ -18,7 +18,7 @@ const demoCards = specialty.demos
   .map((p) => {
     const d = demos.find((x) => x.path === p);
     const url = liveDemoUrl(p);
-    return d && url ? { ...d, url, image: `/images/demos/${demoSlug(p)}.webp` } : null;
+    return d && url ? { ...d, url, image: `/images/demos/${demoSlug(d.picture ?? p)}.webp` } : null;
   })
   .filter((d): d is NonNullable<typeof d> => d !== null);
 
@@ -100,7 +100,7 @@ const jsonLd = {
           {specialty.wizard.categories.map((c) => <li>{c}</li>)}
         </ul>
         <p class="muted small">
-          Then you choose one of six <a href="/docs/design-templates-and-preview/">design templates</a> and the page for the
+          Then you choose one of thirteen <a href="/docs/your-galleries/">ready-made looks</a> and the page for the
           gallery.
         </p>
       </div>
@@ -113,7 +113,7 @@ const jsonLd = {
           {specialty.icons.map((c) => <li>{c}</li>)}
         </ul>
         <p class="muted small">
-          <a href="/docs/find-by-area-and-help-me-choose/">Find by area</a> (Pro): {specialty.areas}
+          <a href="/docs/find-by-area-and-help-me-choose/">Body map</a> (Pro): {specialty.areas}
         </p>
       </div>
     </div>

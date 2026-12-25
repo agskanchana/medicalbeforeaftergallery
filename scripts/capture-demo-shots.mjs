@@ -55,7 +55,6 @@ const ACTION = {
   '/free/plain-case-window/': 'open',
   '/pro-demos/doctors/': 'open',
   '/pro-demos/window-cinema/': 'cinema-stage',
-  '/pro-demos/window-drawer/': 'open',
   '/pro-demos/window-comparison-desk/': 'open',
   '/pro-demos/window-case-story/': 'open',
   '/pro-demos/comparison-labels/': 'open',
@@ -82,14 +81,14 @@ const ACTION = {
 // Pages also saved at 1600×900 for the home and features pages.
 const FEATURE = new Set([
   '/free/', '/pro-demos/masonry-layout/', '/pro-demos/card-slider/', '/pro-demos/icon-chips/', '/pro-demos/window-cinema/',
-  '/pro-demos/window-drawer/', '/pro-demos/window-comparison-desk/', '/pro-demos/window-case-story/', '/pro-demos/progress-stages/',
+  '/pro-demos/window-comparison-desk/', '/pro-demos/window-case-story/', '/pro-demos/progress-stages/',
   '/pro-demos/single-case-stages/', '/pro-demos/single-case-embed/', '/pro-demos/category-carousel/', '/pro-demos/doctors/',
-  '/pro-demos/doctor-portfolios/', '/pro-demos/treatment-hub/', '/pro-demos/concern-first/', '/pro-demos/collections/',
-  '/pro-demos/compare-two-cases/', '/pro-demos/find-by-area/', '/pro-demos/help-me-choose/', '/pro-demos/template-luxury/',
-  '/pro-demos/template-modern/', '/pro-demos/sensitive-photos-notice/', '/pro-demos/automatic-watermarks/', '/pro-demos/area-then-treatment/',
-  '/pro-demos/story-mode-on-phones/', '/pro-demos/card-extras/', '/pro-demos/spotlight-layout/',
+  '/pro-demos/doctor-portfolios/', '/pro-demos/treatment-hub/',
+  '/pro-demos/compare-two-cases/', '/pro-demos/find-by-area/', '/pro-demos/help-me-choose/',
+  '/pro-demos/sensitive-photos-notice/', '/pro-demos/automatic-watermarks/',
+  '/pro-demos/story-mode-on-phones/', '/pro-demos/card-extras/',
   '/pro-demos/image-annotations/', '/pro-demos/card-stacked/', // blog covers
-  '/pro-demos/live-map/', '/pro-demos/someone-like-you/', '/pro-demos/flip-wall/', '/pro-demos/expanding-strips/', '/pro-demos/open-row/',
+  '/pro-demos/live-map/', '/pro-demos/someone-like-you/', '/pro-demos/flip-wall/', '/pro-demos/open-row/',
   '/pro-demos/scroll-story/', '/pro-demos/refined-grid/', '/pro-demos/treatment-index/', '/pro-demos/body-map-embed/',
 ]);
 const DESKTOP = { viewport: { width: 1536, height: 864 }, deviceScaleFactor: 1.25 }; // = 1920×1080 pixels
@@ -98,7 +97,7 @@ const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, has
 // ── In-page helpers (run inside the demo pages) ─────────────────────────────────────────────
 const visibleCards = () => {
   const seen = new Set();
-  document.querySelectorAll('.medbeafgallery-gallery-item, .mba-pro-mcard, .mba-pro-organise-treatment:not(.mba-pro-organise-ghost), .mba-pro-organise-concerns > *, .mba-pro-organise-profile, .mba-pro-index-row').forEach((e) => {
+  document.querySelectorAll('.medbeafgallery-gallery-item, .mba-pro-mcard, .mba-pro-organise-treatment:not(.mba-pro-organise-ghost), .mba-pro-organise-profile, .mba-pro-index-row').forEach((e) => {
     const r = e.getBoundingClientRect();
     if (r.width > 40 && r.height > 40 && getComputedStyle(e).visibility !== 'hidden') seen.add(e);
   });
@@ -348,12 +347,6 @@ for (const demo of pages) {
       await page.waitForSelector('.mba-pro-discovery-region', { timeout: 8000 }).catch(() => {});
       ok('the map renders', (await page.locator('.mba-pro-discovery-region').count()) > 3);
     }
-    // Concern first opens with text buttons only: a concern has to be chosen before any photo shows.
-    if (/concern-first/.test(demo.path)) {
-      await page.locator('.mba-pro-organise-concern').first().click().catch(() => {});
-      await page.waitForSelector('.medbeafgallery-gallery-item', { state: 'visible', timeout: 6000 }).catch(() => {});
-      ok('a concern shows its cases', (await page.locator('.medbeafgallery-gallery-item:visible').count()) > 0);
-    }
     const scroll = await page.evaluate(() => ({ w: document.documentElement.scrollWidth, v: document.documentElement.clientWidth }));
     warn('no sideways scroll at 1536 px', scroll.w <= scroll.v, `page is ${scroll.w - scroll.v}px wider than the window`);
     const images = await brokenImages(page);
@@ -377,7 +370,7 @@ for (const demo of pages) {
         ok('the case window closes', await closeCase(page));
       }
       if (/treatment-(hub|index)/.test(demo.path)) {
-        // Back to the page's first view for the screenshot (Concern first keeps the chosen concern).
+        // Back to the page's first view for the screenshot.
         await page.goto(BASE + demo.path, { waitUntil: 'load' });
         await settle(page);
       }

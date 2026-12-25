@@ -5,7 +5,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBanner from '../components/CtaBanner.astro';
 import DemoCard from '../components/DemoCard.astro';
-import { site } from '../data/site';
 import { demoUrl } from '../data/demos';
 import { demoSections, liveDemos, startHere } from '../utils/demos';
 
@@ -23,7 +22,7 @@ const itemListJsonLd = {
 
 <BaseLayout
   title="Live demos"
-  description={`${liveDemos.length} working demos of the Medical Before After Gallery plugin: Pro case windows, layouts and cards, category styles with icons, embeds, design templates and photo protection, and the free plugin.`}
+  description={`${liveDemos.length} working demos of the Medical Before After Gallery plugin: Pro case windows, layouts and cards, category bars with icons, body maps, single cases on other pages, styles and photo protection, and the free plugin.`}
   jsonLd={itemListJsonLd}
 >
   <section class="page-hero">
@@ -111,7 +110,7 @@ const itemListJsonLd = {
       <h2>About the demo site</h2>
       <p>
         The demos run on demo.medicalbeforeaftergallery.com, a static copy of a WordPress site with the free plugin
-        {' '}{site.freeVersion} and Pro {site.proVersion}. Each page says how to turn its feature on. The cases are sample
+        and Pro. The <a href="/docs/">documentation</a> says how to turn each feature on. The cases are sample
         content: the doctors are fictional, some photos were created with an image model, and three cases use photos from
         Wikimedia Commons (Alexander Rivkin, CC BY-SA 3.0; Yvul, CC BY-SA 4.0), as each of those cases says.
       </p>

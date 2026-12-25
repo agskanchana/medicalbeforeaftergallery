@@ -1,56 +1,53 @@
 ---
 title: Case windows & progress timeline
-description: The default case window, the four Pro window styles, Story mode on phones, and the progress timeline with dated stage photos.
+description: The Standard window, the three other Pro windows, swiping like a story on phones, and the progress timeline with dated photos.
 group: Case Window
 groupOrder: 3
 order: 1
 ---
 
-The case window opens when a visitor chooses a case. Every style has the comparison (Slider, Before, After), the case details and the doctor card.
+The case window opens when a visitor chooses a case. Every window has the comparison (Slider, Before, After) and can show the case details and the doctor.
 
-## Default window (Free & Pro)
+## Free plugin
 
-The free plugin’s window shows a draggable slider with labelled **Slider**, **Before** and **After** views, a doctor card under the photo on wide screens, and arrows to move between cases without closing the window. A blurred copy of the photo fills the space around it instead of black bars — choose a plain background under **Design → Case Window Background**.
+The free window shows a slider with the buttons **Slider**, **Before** and **After**, a doctor card, and arrows to the next case. A blurred copy of the photo fills the space around it; you can choose plain black instead under **Dashboard → Design → Case Window Background**.
 
-With Pro, the default window also shows a **progress timeline** under the photo for cases photographed over time.
+## The four windows (Pro)
 
-## Pro window styles
+Each gallery has its own window: **MBA Gallery → Galleries → Edit → When a case opens**.
 
-Choose the style under **Design → Case window** (setting **Window style**). It applies to galleries and carousels.
-
-| Style | What it does |
+| Window | What it is |
 | --- | --- |
-| **Default** | Keeps the classic or masonry case window. |
-| **Cinema** | A dark full-screen stage, a filmstrip and a details sheet. The controls rest when the mouse is still. |
-| **Drawer** | Cases open in a side panel that keeps the gallery in view; a bottom sheet on phones. |
-| **Comparison desk** | Before and after side by side with a linked magnifier and a compact facts rail. |
-| **Case story** | A scrolling case study: comparison, treatment details and progress, ending in your booking button. |
+| **Standard** | Photo and details next to each other |
+| **Full screen** | The photo large on black, with a filmstrip and a sheet with details |
+| **Comparison desk** | Both photos at once with a linked magnifier, facts below |
+| **Case story** | A page to read: photos, timeline, text, ending in your booking button |
 
-**Story mode on phones** (its own switch) opens cases full screen on phones under 768 px, also when Default is selected: press and hold to see the before photo, swipe between cases.
+**Swipe like a story on phones** is a switch of its own: cases fill the phone screen, visitors press and hold to see the before photo and swipe to the next case.
 
-### Viewer features
+## What the window shows
 
-Each can be switched off in the same section:
+In the same place you choose:
 
-- Show sharing controls
-- Show progress timelines
-- Show the “What to notice” tour (see [Image annotations](/docs/image-annotations/))
-- Show doctor cards
-- Show image thumbnails
+- what it **starts with**: the slider, the before photo, the after photo or both side by side;
+- the words Before and After on the photos;
+- a blurred photo or black around the photo, and the height of the window;
+- patient and treatment details, the doctor, the progress timeline, small photos of the other views;
+- **What to notice** (see [Image annotations](/docs/image-annotations/)), the share button and the booking button.
 
-Before/after labels, the starting view, case details, the booking button and shareable links are set in the same section — see [Comparison & labels](/docs/comparison-and-labels/).
+What a window always shows, or cannot show, is greyed out with the reason.
 
 ## Progress timeline
 
-Some results take months. With Pro, the **Progress timeline** box in the case editor adds a photo for each stage of a case — for example 6 weeks, 3 months and 1 year — up to 12 added stages. Reorder them with Move up / Move down.
+Some results take months. With Pro, the box **Progress timeline** in the case editor adds a photo for each stage of a case, for example 6 weeks, 3 months and 1 year, up to 12 added stages.
 
-- Visitors step from **Before** through every stage to **After** on a timeline under the photo, in every window style and in the [single-case embed](/docs/single-case-embed/).
-- The photos are your real stage photos: nothing is blended or generated.
-- Stage photos are watermarked like every other case photo.
-- Cards of cases with recorded stages can show a **Progress** badge (Design → Gallery, card extras).
+- Visitors step from **Before** through every stage to **After** under the photo, in every window and in a [single case on a page](/docs/single-case-embed/).
+- The photos are your real photos: nothing is blended or generated.
+- Stage photos get your watermark like every other case photo.
+- Cards can show a **Progress photos** badge for cases with photos of at least three dates (**Galleries → Edit → On each card**).
 
-Try it: [default window with stages](https://demo.medicalbeforeaftergallery.com/pro-demos/progress-stages/) · [Cinema](https://demo.medicalbeforeaftergallery.com/pro-demos/window-cinema/) · [Drawer](https://demo.medicalbeforeaftergallery.com/pro-demos/window-drawer/) · [Comparison desk](https://demo.medicalbeforeaftergallery.com/pro-demos/window-comparison-desk/) · [Case story](https://demo.medicalbeforeaftergallery.com/pro-demos/window-case-story/).
+Try it: [Standard, with stages](https://demo.medicalbeforeaftergallery.com/pro-demos/progress-stages/) · [Full screen](https://demo.medicalbeforeaftergallery.com/pro-demos/window-cinema/) · [Comparison desk](https://demo.medicalbeforeaftergallery.com/pro-demos/window-comparison-desk/) · [Case story](https://demo.medicalbeforeaftergallery.com/pro-demos/window-case-story/) · [like a story on phones](https://demo.medicalbeforeaftergallery.com/pro-demos/story-mode-on-phones/).
 
 ## Keyboard
 
-Escape closes the window. Alt + Left or Right Arrow changes case. On the slider, the arrow keys move the divider.
+Escape closes the window. Alt + Left or Right Arrow changes the case. On the slider, the arrow keys move the line.
