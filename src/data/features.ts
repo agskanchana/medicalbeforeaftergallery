@@ -32,10 +32,10 @@ export const featureGroups: FeatureGroup[] = [
         href: '/docs/your-galleries/',
       },
       {
-        title: 'Thirteen ready-made looks',
+        title: 'Fourteen ready-made looks',
         description: 'Start from a look, such as the large body map, the flip wall or a clean grid, and change anything afterwards.',
         tier: 'pro',
-        href: '/docs/your-galleries/#the-thirteen-looks',
+        href: '/docs/your-galleries/#the-ready-made-looks',
       },
       {
         title: 'Live preview',
@@ -189,6 +189,12 @@ export const featureGroups: FeatureGroup[] = [
         description: 'The map stays beside the cases, which change with every area. On phones a tap goes to them.',
         tier: 'pro',
         href: '/docs/ways-to-find-cases/#body-map-with-cases',
+      },
+      {
+        title: 'Dental map',
+        description: 'For dental practices: four pictures of teeth, roots, gums and jaw with the names of treatments around them. A tap on implants, root canals or crowns shows your cases. X-rays can be the before and the after.',
+        tier: 'pro',
+        href: '/docs/set-up-the-dental-map/',
       },
       {
         title: 'Someone like you',
@@ -376,7 +382,7 @@ export const featureGroups: FeatureGroup[] = [
       },
       {
         title: 'Setup wizard',
-        description: 'Practice type, starter categories, one of the thirteen looks and a gallery page, in a few steps.',
+        description: 'Practice type, starter categories, a ready-made look and a gallery page, in a few steps.',
         tier: 'pro',
         href: '/docs/setup-wizard-and-ready-to-publish/',
       },

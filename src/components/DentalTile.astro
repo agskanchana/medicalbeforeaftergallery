@@ -1,0 +1,38 @@
+---
+// The Dental map in one tile, next to the body map on Home and Features. The page for dentists says the rest.
+import { dentalPicture } from '../data/dental';
+---
+
+<div class="tile span-12 on-blue dental">
+  <div>
+    <h3>For dentists: the Dental map</h3>
+    <p>
+      Teeth, roots, gums and jaw in four pictures. Patients tap on implants, root canals, crowns or aligners and see your cases for them.
+      Included in Pro.
+    </p>
+    <p class="to"><a class="go" href="/for/dental/">For dental practices</a></p>
+  </div>
+  <img src={dentalPicture.src} width={dentalPicture.width} height={dentalPicture.height} loading="lazy" decoding="async" alt={dentalPicture.alt} />
+</div>
+
+<style>
+  .dental {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 28px 6%;
+    align-items: center;
+  }
+  .dental img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+  }
+  .to {
+    margin-top: 16px;
+  }
+  @media (max-width: 800px) {
+    .dental {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

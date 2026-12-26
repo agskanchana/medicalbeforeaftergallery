@@ -3,7 +3,7 @@ title: Compare two cases
 description: Let visitors put two cases side by side, with their photos and recorded details.
 group: Finding cases
 groupOrder: 4
-order: 5
+order: 6
 plan: pro
 ---
 

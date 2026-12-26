@@ -24,7 +24,7 @@ export const comparisonGroups: { name: string; rows: ComparisonRow[] }[] = [
     name: 'How it looks',
     rows: [
       ['Galleries, each with its own design', '1', 'Unlimited'],
-      ['Ready-made looks, with a live preview of your own cases', false, '13'],
+      ['Ready-made looks, with a live preview of your own cases', false, '14'],
       ['Comparison line, with Slider, Before and After views', true, true],
       ['Cards that show the other photo under the pointer', true, true],
       ['Portrait cards without boxes', true, true],
@@ -44,6 +44,7 @@ export const comparisonGroups: { name: string; rows: ComparisonRow[] }[] = [
     name: 'How patients find their result',
     rows: [
       ['Body map: large, beside the cases, or on any page', false, true],
+      ['Dental map for dentists: teeth, roots, gums and jaw', false, true],
       ['Someone like you: the closest results first', false, true],
       ['Start with your treatments or your doctors', false, true],
       ['Find by area and Help me choose', false, true],
@@ -83,8 +84,8 @@ export const comparisonShort: ComparisonRow[] = [
   ['Comparison line', true, true],
   ['Doctor cards', true, true],
   ['Photo cropping', true, true],
-  ['Ready-made looks', false, '13'],
-  ['Body map and Someone like you', false, true],
+  ['Ready-made looks', false, '14'],
+  ['Body map, Dental map and Someone like you', false, true],
   ['Filters and search', false, true],
   ['Progress photos with dates', false, true],
   ['Consent, privacy covers, watermarks', false, true],

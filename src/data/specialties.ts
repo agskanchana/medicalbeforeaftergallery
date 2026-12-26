@@ -27,6 +27,8 @@ export interface Specialty {
   icons: string[];
   /** Find by area: the figures and areas that fit. */
   areas: string;
+  /** This practice has a map of its own (Pro's Dental map): its part stands first on the page, src/components/DentalMap.astro. */
+  dental?: true;
   points: SpecialtyPoint[];
   /** Demo paths, in order of relevance. */
   demos: string[];
@@ -37,26 +39,30 @@ export const specialties: Specialty[] = [
     slug: 'dental',
     name: 'dental practices',
     example: 'aligners',
+    dental: true,
     title: 'Before and after gallery for dental practices',
     description:
-      'Smile makeovers, implants, veneers, whitening and orthodontics: a before and after gallery for dental practices on WordPress, free with a Pro add-on.',
-    lead: 'Show smile makeovers, implants, veneers, whitening and orthodontic results on your own WordPress site — with a comparison slider in the free plugin, and dental icons, stacked cards and a map of the smile in Pro.',
-    wizard: { practice: 'Dental', categories: ['Smile makeovers', 'Dental implants', 'Veneers', 'Teeth whitening', 'Orthodontics'] },
+      'A before and after gallery for dental practices on WordPress. On the Dental map patients tap on implants, root canals, crowns, veneers or aligners and see your cases. Free plugin with a Pro add-on.',
+    lead: 'Show your results on your own WordPress website. On the Dental map patients tap on a tooth, a root or the jaw and see your cases for it.',
+    wizard: {
+      practice: 'Dental',
+      categories: ['Smile makeovers', 'Dental implants', 'Veneers', 'Teeth whitening', 'Orthodontics', 'Crowns & bridges', 'Root canals', 'Gum treatments'],
+    },
     icons: [
       'Teeth', 'Smile', 'Smile makeover', 'Teeth whitening', 'Dental implants', 'Crowns', 'Veneers', 'Bonding', 'Bridges',
       'Dentures', 'Braces', 'Clear aligners', 'Retainers', 'Root canal', 'Fillings', 'Extractions', 'Gums',
       'Cleaning and hygiene', 'Check-up', 'X-ray', 'Children’s dentistry', 'Jaw and TMJ',
     ],
-    areas: 'The Smile figure has a “Teeth / smile” area; the Face figure adds lips and chin & jaw.',
+    areas: 'the areas find your categories by their names. “Root canals” goes to the root canal, “Crowns & bridges” to the crowns and the bridges. Or you link them yourself.',
     points: [
       { title: 'Comparison slider', text: 'Visitors drag between the before and after smile, or switch to Before or After.', tier: 'free', docs: '/docs/comparison-and-labels/' },
       { title: 'Doctor cards', text: 'Name the dentist who treated each case, with photo, credentials and location.', tier: 'free', docs: '/docs/doctors/' },
-      { title: 'Stacked cards', text: 'Before above after, both whole — a card style meant for wide photos such as smiles.', tier: 'pro', docs: '/docs/layouts/' },
+      { title: 'Stacked cards', text: 'Before above after, both whole: made for wide photos such as smiles.', tier: 'pro', docs: '/docs/layouts/' },
       { title: 'A Dental icon set', text: '22 dental icons for the Icon pills category bar, chosen for you by category name.', tier: 'pro', docs: '/docs/category-styles-and-icons/' },
       { title: 'Progress timeline', text: 'Dated photos for each stage of a longer treatment, such as aligners or braces.', tier: 'pro', docs: '/docs/case-windows/#progress-timeline' },
       { title: 'Cases on treatment pages', text: 'Put one case on your veneers page, or a row of implant cases, with a block, an Elementor widget or a shortcode.', tier: 'pro', docs: '/docs/single-case-embed/' },
     ],
-    demos: ['/pro-demos/card-stacked/', '/pro-demos/icon-chips/', '/pro-demos/find-by-area/', '/pro-demos/category-carousel/', '/pro-demos/single-case-embed/', '/free/'],
+    demos: ['/pro-demos/dental-map/', '/pro-demos/card-stacked/', '/pro-demos/icon-chips/', '/pro-demos/category-carousel/', '/pro-demos/single-case-embed/', '/free/'],
   },
   {
     slug: 'plastic-surgery',
@@ -136,7 +142,7 @@ export const specialties: Specialty[] = [
       { title: 'Treatment hub', text: 'A large before/after picture for each treatment, then its cases.', tier: 'pro', docs: '/docs/ways-to-find-cases/' },
       { title: 'Icon pills', text: 'Each treatment as a button with its own icon and the number of cases.', tier: 'pro', docs: '/docs/category-styles-and-icons/' },
       { title: 'Treatment and wellness icons', text: 'Injection, laser, microneedling, IV therapy, hormone therapy, spa and more.', tier: 'pro', docs: '/docs/category-styles-and-icons/' },
-      { title: 'Spa style', text: 'Sage and cream with soft, rounded cards. Or start from any of thirteen ready-made looks and take the colours from your website.', tier: 'pro', docs: '/docs/your-galleries/' },
+      { title: 'Spa style', text: 'Sage and cream with soft, rounded cards. Or start from any ready-made look and take the colours from your website.', tier: 'pro', docs: '/docs/your-galleries/' },
       { title: 'Help me choose', text: 'A short guided search with your own questions and answers.', tier: 'pro', docs: '/docs/find-by-area-and-help-me-choose/' },
       { title: 'Hover-reveal cards', text: 'Each card wipes from the before photo to the after photo.', tier: 'free', docs: '/docs/layouts/' },
     ],

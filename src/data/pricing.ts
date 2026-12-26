@@ -42,7 +42,7 @@ export const proPlan = {
   ] satisfies PlanPrice[] as PlanPrice[],
   features: [
     'As many cases and categories as you need',
-    'Thirteen looks and the body map',
+    'Fourteen looks, with a body map and a map for dentists',
     'Consent, privacy covers and watermarks',
     'Progress photos with dates',
     'MBA Capture for the phones and tablets of your clinic',

@@ -1,0 +1,173 @@
+---
+// The first and main part of the page for dentists: what the Dental map is, which treatments have a place on it,
+// X-rays and smile photos. Everything it says is in src/data/dental.ts.
+import Pair from './Pair.astro';
+import { dentalAlso, dentalDemo, dentalDocs, dentalFigures, dentalTreatments } from '../data/dental';
+import { liveDemoUrl } from '../utils/demos';
+
+const demo = liveDemoUrl(dentalDemo);
+const list = (words: string[]) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : words[0]);
+---
+
+<section class="section" id="dental-map" aria-labelledby="dental-map-title">
+  <div class="container">
+    <div class="head">
+      <h2 id="dental-map-title">Patients point at a tooth. Your cases appear.</h2>
+      <p class="lead">
+        Most patients do not know the name of a treatment. The Dental map shows them four pictures with names around them. They tap a
+        name and see your before and after cases for it. Included in Pro.
+      </p>
+    </div>
+    <ul class="tiles">
+      {
+        dentalFigures.map((f) => (
+          <li class="tile span-6 on-tint2 figure">
+            <h3>{f.name}</h3>
+            <p>{f.text}</p>
+            <img src={f.image} width="960" height="600" loading="lazy" decoding="async" alt={f.alt} />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="links">
+      {
+        demo && (
+          <a class="go" href={demo} target="_blank" rel="noopener">
+            Try the Dental map<span class="sr-only"> (new tab)</span>
+          </a>
+        )
+      }
+      <a class="go" href={dentalDocs}>How to set it up</a>
+    </p>
+  </div>
+</section>
+
+<section class="section block on-tint" id="dental-treatments" aria-labelledby="dental-treatments-title">
+  <div class="container">
+    <div class="head">
+      <h2 id="dental-treatments-title">Your treatments have a place</h2>
+      <p class="lead">
+        The map finds your categories by their names. Only treatments with a published case are shown, so patients never tap on
+        something empty.
+      </p>
+    </div>
+    <ul class="places">
+      {
+        dentalTreatments.map((t) => (
+          <li>
+            <h3>
+              {t.name}
+              <span class:list={['tag', 'shows', { dark: t.show === 'X-ray' }]}>{t.show === 'Seldom' ? 'Seldom a picture' : t.show}</span>
+            </h3>
+            <p>{t.text}</p>
+            <p class="where">{t.on.length === dentalFigures.length ? 'On all four pictures' : `On “${t.on.join('”, “')}”`}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="also">
+      Also on the map: {list(dentalAlso)}. Categories without a place, such as children’s dentistry, stay reachable in your gallery.
+    </p>
+    <p class="links">
+      <a class="go" href="/blog/dental-before-and-after-photo-or-x-ray/">Which treatments need an X-ray?</a>
+    </p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="dental-photos-title">
+  <div class="container">
+    <h2 class="big-head" id="dental-photos-title">X-rays and smile photos</h2>
+    <div class="tiles">
+      <div class="tile span-6 on-ink">
+        <h3>An X-ray can be the before and the after</h3>
+        <p>
+          A root canal cannot be seen in a photo of the mouth. Add the <span class="nowrap">X-ray</span> before the treatment and the one
+          after it, just as you add two photos. Patients compare them with the same line.
+        </p>
+        <ul class="ticks">
+          <li>Use X-rays you have taken for the treatment anyway</li>
+          <li>Save them as JPG or PNG</li>
+          <li>Cut off the edge with the name and the date of birth</li>
+        </ul>
+      </div>
+      <div class="tile span-6 on-tint2 smile">
+        <h3>Smile photos that fit</h3>
+        <p>
+          The <a href="/photo-app/">Photo app</a> has a photo set for smiles: from the front, and with the lips held back. For the after
+          photo it lines up on the eyes and the nose, not on the teeth, because the teeth are what you changed.
+        </p>
+        <Pair id="aligners" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .figure,
+  .smile {
+    display: flex;
+    flex-direction: column;
+  }
+  .figure img {
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    margin-top: auto;
+    border-radius: 18px;
+  }
+  .figure p {
+    margin-bottom: 26px;
+  }
+  .places {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 7%;
+  }
+  .places li {
+    padding: 22px 0 24px;
+    border-top: 1px solid #c3d6f7;
+  }
+  .places h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+  .places p {
+    max-width: 35em;
+    margin-top: 6px;
+  }
+  .places .where {
+    color: var(--text-light);
+  }
+  .shows {
+    background: #fff;
+    color: var(--ink);
+  }
+  .shows.dark {
+    background: var(--ink);
+    color: #fff;
+  }
+  .also {
+    max-width: 46em;
+    padding-top: 24px;
+  }
+  .ticks {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .smile :global(.pair) {
+    margin-top: auto;
+    padding-top: 26px;
+  }
+  .smile :global(.pair img) {
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+  }
+  @media (max-width: 800px) {
+    .places {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

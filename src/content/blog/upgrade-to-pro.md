@@ -26,7 +26,7 @@ Pro removes the 12-case and 4-category limits. A case can also hold **several be
 
 ## Several galleries, each with its own design
 
-You can make as many galleries as you like and put each on its own page. Start from one of **thirteen ready-made looks**, such as the large body map, the flip wall or a clean grid. Then change what you want while you see your own cases, as on a computer, a tablet and a phone. Your colours, fonts and booking link are set once for all galleries, or taken from one of your pages with **Match my website**.
+You can make as many galleries as you like and put each on its own page. Start from one of **fourteen ready-made looks**, such as the large body map, the flip wall or a clean grid. Then change what you want while you see your own cases, as on a computer, a tablet and a phone. Your colours, fonts and booking link are set once for all galleries, or taken from one of your pages with **Match my website**.
 
 Read more: [Your galleries](/docs/your-galleries/)
 
@@ -49,6 +49,7 @@ Try it: [Full screen window](https://demo.medicalbeforeaftergallery.com/pro-demo
 ## Helping visitors find their case
 
 - **A large body map** of the face, body and smile. Visitors point at an area and see its results.
+- **A Dental map** for dentists: teeth, roots, gums and jaw, with your cases for each treatment.
 - **Someone like you**: the results closest to a visitor's gender, age and concern come first.
 - **Start with a treatment or a doctor.**
 - **Help me choose**: up to three short questions of your own.

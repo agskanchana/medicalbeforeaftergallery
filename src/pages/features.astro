@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkingGallery from '../components/WorkingGallery.astro';
+import DentalTile from '../components/DentalTile.astro';
 import Stages from '../components/Stages.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import { cases, closest, photo } from '../data/demo-cases';
@@ -17,11 +18,11 @@ const alike = closest(
 
 <BaseLayout
   title="Features"
-  description={`Features of Medical Before After Gallery (MBA Gallery) free ${site.freeVersion} and Pro ${site.proVersion}: several galleries with their own design, a large body map, comparison slider, layouts, case windows, blocks and Elementor widgets, privacy covers, consent, and export and backup.`}
+  description={`Features of Medical Before After Gallery (MBA Gallery) free ${site.freeVersion} and Pro ${site.proVersion}: several galleries with their own design, a large body map, a Dental map for dentists, comparison slider, layouts, case windows, blocks and Elementor widgets, privacy covers, consent, and export and backup.`}
 >
   <section class="page-head block on-blue">
     <div class="container">
-      <h1>Try every look</h1>
+      <h1>Try the looks</h1>
       <p class="lead">
         The gallery below works. Pick a look, open a case, move the line, change the colour. With Pro, yours does the same with your
         photos.
@@ -31,10 +32,11 @@ const alike = closest(
 
   <section class="section bench" id="looks">
     <div class="container">
-      <h2 class="sr-only">The thirteen looks</h2>
+      <h2 class="sr-only">Thirteen looks to try</h2>
       <WorkingGallery beside />
       <p class="demos">
-        This is a small copy with sample photos. <a href="/demo/">See the plugin itself in {liveDemos.length} live demos</a>
+        This is a small copy with sample photos. <a href="/demo/">See the plugin itself in {liveDemos.length} live demos</a>.
+        The fourteenth look, the Dental map, is on <a href="/for/dental/">the page for dentists</a>.
       </p>
     </div>
   </section>
@@ -70,6 +72,7 @@ const alike = closest(
           <Stages id="shoulder-tribal" />
           <p>Real photos with dates. Never blended.</p>
         </div>
+        <DentalTile />
         <div class="tile span-5 on-tint">
           <h3>You keep order</h3>
           <ul class="points">

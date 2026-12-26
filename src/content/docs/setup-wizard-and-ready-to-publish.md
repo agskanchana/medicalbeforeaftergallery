@@ -12,8 +12,8 @@ plan: pro
 On a site with no cases yet, Pro offers **Set up your gallery**. It has five steps, and you can go back at any point:
 
 1. **Practice type** — Dental, Plastic surgery, Dermatology & skin, Hair restoration, Med spa & aesthetics, Weight loss, or Other.
-2. **Starter categories** — suggestions for your practice type. For example, Dental suggests Smile makeovers, Dental implants, Veneers, Teeth whitening and Orthodontics. Change them or add your own.
-3. **Look** — one of the [thirteen ready-made looks](/docs/your-galleries/#the-thirteen-looks), with a full-screen preview.
+2. **Starter categories** — suggestions for your practice type. For example, Dental suggests Smile makeovers, Dental implants, Veneers, Teeth whitening, Orthodontics, Crowns & bridges, Root canals and Gum treatments. Change them or add your own.
+3. **Look** — one of the [ready-made looks](/docs/your-galleries/#the-ready-made-looks), with a full-screen preview. For a dental practice the [Dental map](/docs/set-up-the-dental-map/) comes first.
 4. **Gallery page** — choose a page that already shows the gallery, or let Pro make one, as a draft or published.
 5. **Done**.
 

@@ -3,7 +3,7 @@ title: Case filters
 description: Use the six built-in filters, the doctor filter or your own, and fill them in for each case.
 group: Finding cases
 groupOrder: 4
-order: 3
+order: 4
 plan: pro
 ---
 

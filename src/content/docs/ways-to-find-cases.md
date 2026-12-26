@@ -27,6 +27,8 @@ Everything except “The cases” takes the place of the category bar.
 
 A wide map of the face, the body and the smile, with the names of the areas around the figure. Pointing at an area lights it up and shows its newest results; choosing it opens its cases under the map. It suits a home page or the first page of your gallery.
 
+**For dentists:** the look **Dental map** is this map with four dental pictures: teeth and roots, the inside of a tooth, all teeth from above, and the face with the jaw. See [Set up the Dental map](/docs/set-up-the-dental-map/).
+
 ## Body map with cases
 
 The same map, smaller and beside the cases. Pointing at an area shows its cases at once; **All areas** shows every case again. On tablets and phones the cases are under the map: a tap goes to them, and **Change area** goes back.

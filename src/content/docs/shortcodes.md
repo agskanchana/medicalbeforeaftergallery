@@ -92,7 +92,7 @@ Details: [Category carousel](/docs/category-carousel/).
 | Attribute | Default | Values |
 | --- | --- | --- |
 | `url` | *(none)* | Your gallery page, to open it instead of listing the cases under the map |
-| `figures` | as set | `face`, `body-front`, `body-back`, `smile`, with commas |
+| `figures` | as set | `face`, `body-front`, `body-back`, `smile`; for dentists `dental-jaw`, `dental-tooth`, `dental-arches`, `dental-face`; with commas |
 | `items_per_page`, `layout`, `card_style`, `columns`, `preset` | `8`, as set | How the cases under the map look |
 
 ```text

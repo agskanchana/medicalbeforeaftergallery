@@ -24,12 +24,15 @@ For each gallery the list shows a picture, its name, a short summary and the num
 3. **Choose a look to start with**, or copy one of your galleries.
 4. Choose **Create the gallery**. The editor opens.
 
-### The thirteen looks
+### The ready-made looks
+
+There are fourteen:
 
 | Look | What visitors see |
 | --- | --- |
 | **Large body map** | Names around the figure; the chosen area lights up, with results beside it |
 | **Body map with cases** | The map stays beside the cases, which change with every area |
+| **Dental map** | For dentists: names around pictures of the teeth, roots and jaw; a tap shows the cases ([set it up](/docs/set-up-the-dental-map/)) |
 | **Someone like you** | Visitors say who they are; the people closest to them come first |
 | **Flip wall** | One switch turns the whole wall of photos from before to after |
 | **Open row** | A dense wall of photos; a case opens in place |

@@ -46,7 +46,7 @@ export interface Demo {
 
 // The order is the order on the site: Pro first, the free plugin's demos last.
 export const demoGroups: DemoGroup[] = [
-  { id: 'looks', title: 'Ready-made looks', intro: 'Thirteen complete designs to start a gallery from.', tier: 'pro' },
+  { id: 'looks', title: 'Ready-made looks', intro: 'Complete designs to start a gallery from.', tier: 'pro' },
   { id: 'window', title: 'Case windows', intro: 'What opens when a visitor chooses a case.', tier: 'pro' },
   { id: 'layouts', title: 'Cards', intro: 'How photos compare, how many columns, and what a card shows.', tier: 'pro' },
   { id: 'categories', title: 'Category bars & icons', intro: 'Five more ways to show your categories, with 92 built-in icons.', tier: 'pro' },
@@ -66,6 +66,7 @@ export const demos: Demo[] = [
   { path: '/pro-demos/large-body-map/', title: 'Large body map', description: 'Names around the figure; the chosen area lights up, with its newest results beside it. Good for a home page.', group: 'looks', line: 'Choose an area; its results appear beside it.', shot: 'a large face with the names of the areas on both sides and before and after results beside it' },
   { path: '/pro-demos/look-body-map-with-cases/', title: 'Look: Body map with cases', description: 'The map stays beside the cases, which change with every area.', group: 'looks', card: 'Body map with cases', line: 'Point at an area; the cases beside the map change.', tab: 'Ready-made look', shot: 'a face map beside before and after cases' },
   { path: '/pro-demos/live-map/', title: 'Body map with cases', description: 'The map stays beside the cases, which change with every area.', group: 'looks', of: '/pro-demos/look-body-map-with-cases/', tab: 'Without booking button', shot: 'a face map beside before and after cases' },
+  { path: '/pro-demos/dental-map/', title: 'Dental map', description: 'For dental practices: names around a picture of the teeth, roots and jaw; a tap shows the cases.', group: 'looks', line: 'For dentists: tap on a treatment, see its cases.', shot: 'a see-through model of both jaws with the names of dental treatments around it' },
   { path: '/pro-demos/look-someone-like-you/', title: 'Look: Someone like you', description: 'Visitors say who they are; people closest to them come first.', group: 'looks', card: 'Someone like you', line: 'People closest to the visitor come first.', tab: 'Ready-made look', shot: 'a short form beside the closest results' },
   { path: '/pro-demos/someone-like-you/', title: 'Someone like you', description: 'Visitors describe themselves and people like them come first.', group: 'looks', of: '/pro-demos/look-someone-like-you/', tab: 'Full screen window', shot: 'a short form beside the closest results' },
   { path: '/pro-demos/look-flip-wall/', title: 'Look: Flip wall', description: 'One switch turns the whole wall from before to after.', group: 'looks', card: 'Flip wall', line: 'One switch turns the whole wall.', tab: 'Ready-made look', shot: 'a wall of photos with a Before and After switch above it' },

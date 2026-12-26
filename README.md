@@ -28,17 +28,18 @@ NODE_OPTIONS=--use-system-ca npm install
 public/            CNAME, favicon, robots.txt, OG image, logo, GSC verification, .nojekyll, old addresses (redirects)
   fonts/           Poppins 400-700, from our own server
   images/cases/    before and after pictures of the sample cases (generated people, no patients)
-  images/looks/, map/, photo-app/   pictures of the thirteen looks, the figures of the body map, screens of the app
+  images/looks/, map/, photo-app/   pictures of the looks, the figures of the body map, screens of the app
+  images/dental/   the pictures of the Dental map (named in src/data/dental.ts)
   images/demos/    one screenshot per demo page (800×450 WebP)      ← scripts/capture-demo-shots.mjs
   images/features/ larger screenshots (1600×900)                    ← scripts/capture-demo-shots.mjs
   video/film/      the hero loop, the film with sound, captions, two still pictures     (named in src/data/film.ts)
 src/
   components/      Header, Footer, Brand, Icon (own drawings, no icon font), Seo, Analytics,
-                   HeroFilm, WorkingGallery, BodyMap, Covers, Stages, LineUp, Pair, Plans, FreemiusCheckout,
+                   HeroFilm, WorkingGallery, BodyMap, DentalTile, DentalMap, Covers, Stages, LineUp, Pair, Plans, FreemiusCheckout,
                    ComparisonTable, Faq, Testimonials, ContactForm, DemoCard, BlogCard, DocsSidebar
   scripts/         what the browser runs: gallery.ts (the working gallery), body-map.ts, line-up.ts
   layouts/         BaseLayout, BlogPostLayout, DocsLayout
-  data/            site, nav, features, looks, demo-cases, film, comparison, pricing, faq, testimonials,
+  data/            site, nav, features, looks, demo-cases, dental, film, comparison, pricing, faq, testimonials,
                    demos (+ demo-check.json, demo-retired.json), specialties                (edit copy here)
   content/
     blog/          Markdown blog posts  (add a .md file = a new post)

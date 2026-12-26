@@ -1,4 +1,5 @@
-// The thirteen ready-made looks of Pro 1.7.0: names, sentences and settings as in the plugin
+// The ready-made looks of Pro 1.7.0 that the working gallery can draw: names, sentences and settings as in the plugin.
+// Thirteen of the fourteen: the Dental map needs dental sample cases and stands on the page for dentists (/for/dental/).
 // (includes/pro-gallery-looks.php). The working gallery on Home and Features draws them (src/scripts/gallery.ts).
 
 export interface Look {

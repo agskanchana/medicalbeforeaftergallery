@@ -1,9 +1,11 @@
 ---
 // Specialty pages: /for/dental/, /for/plastic-surgery/ … (content in src/data/specialties.ts).
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DentalMap from '../../components/DentalMap.astro';
 import Pair from '../../components/Pair.astro';
 import { specialties, type Specialty } from '../../data/specialties';
 import { demos, demoSlug } from '../../data/demos';
+import { dentalDocs, dentalPicture, dentalTreatments } from '../../data/dental';
 import { liveDemoUrl, liveDemos } from '../../utils/demos';
 import { site } from '../../data/site';
 
@@ -31,7 +33,17 @@ const jsonLd = {
   name: specialty.title,
   description: specialty.description,
   url: pageUrl,
-  about: { '@type': 'SoftwareApplication', name: site.legalName, alternateName: site.name, operatingSystem: 'WordPress' },
+  about: {
+    '@type': 'SoftwareApplication',
+    name: site.legalName,
+    alternateName: site.name,
+    operatingSystem: 'WordPress',
+    ...(specialty.dental && { featureList: ['Dental map', ...dentalTreatments.map((t) => `Cases by treatment: ${t.name}`)] }),
+  },
+  ...(specialty.dental && {
+    audience: { '@type': 'BusinessAudience', audienceType: 'Dental practices' },
+    primaryImageOfPage: { '@type': 'ImageObject', url: site.url + dentalPicture.src, width: dentalPicture.width, height: dentalPicture.height },
+  }),
   publisher: { '@id': `${site.url}/#organization` },
   breadcrumb: {
     '@type': 'BreadcrumbList',
@@ -54,11 +66,19 @@ const jsonLd = {
           <a class="btn btn-line" href={site.wpOrgUrl} target="_blank" rel="noopener noreferrer">Get the free plugin</a>
         </p>
       </div>
-      <Pair id={specialty.example} eager />
+      {
+        specialty.dental ? (
+          <img class="map" src={dentalPicture.src} width={dentalPicture.width} height={dentalPicture.height} fetchpriority="high" alt={dentalPicture.alt} />
+        ) : (
+          <Pair id={specialty.example} eager />
+        )
+      }
     </div>
   </section>
 
-  <section class="section" aria-labelledby="what-title">
+  {specialty.dental && <DentalMap />}
+
+  <section class:list={['section', { 'section-next': specialty.dental }]} aria-labelledby="what-title">
     <div class="container">
       <div class="head">
         <h2 id="what-title">What it does for {specialty.name}</h2>
@@ -104,8 +124,23 @@ const jsonLd = {
         </div>
         <div class="tile span-5 on-sky look">
           <h3>2. Your look</h3>
-          <p>Choose one of thirteen <a href="/docs/your-galleries/">ready-made looks</a> and the page for the gallery.</p>
-          <img src="/images/looks/map-large.webp" width="960" height="600" loading="lazy" alt="Look: Large body map" />
+          {
+            specialty.dental ? (
+              <>
+                <p>
+                  The <a href={dentalDocs}>Dental map</a> stands first, with a star. You can also take another look, for example the Clean grid. Then choose the page.
+                </p>
+                <img src="/images/looks/dental.webp" width="960" height="600" loading="lazy" alt="Look: Dental map" />
+              </>
+            ) : (
+              <>
+                <p>
+                  Choose a <a href="/docs/your-galleries/">ready-made look</a> and the page for the gallery.
+                </p>
+                <img src="/images/looks/map-large.webp" width="960" height="600" loading="lazy" alt="Look: Large body map" />
+              </>
+            )
+          }
         </div>
         <div class="tile span-12 on-ink icons">
           <div>
@@ -113,7 +148,10 @@ const jsonLd = {
             <p>
               Pro has 92 <a href="/docs/category-styles-and-icons/">category icons</a>, or upload your own. These fit your practice.
             </p>
-            <p><a href="/docs/find-by-area-and-help-me-choose/">Body map</a> (Pro): {specialty.areas}</p>
+            <p>
+              <a href={specialty.dental ? dentalDocs : '/docs/find-by-area-and-help-me-choose/'}>{specialty.dental ? 'Dental map' : 'Body map'}</a>
+              (Pro): {specialty.areas}
+            </p>
           </div>
           <ul class="pills is-names">
             {specialty.icons.map((c) => <li>{c}</li>)}
@@ -185,6 +223,12 @@ const jsonLd = {
   }
   .field :global(.pair img) {
     aspect-ratio: 4 / 5;
+    border-radius: 26px;
+  }
+
+  .field .map {
+    width: 100%;
+    height: auto;
     border-radius: 26px;
   }
 

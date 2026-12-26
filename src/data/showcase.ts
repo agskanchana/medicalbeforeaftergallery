@@ -35,7 +35,7 @@ export const showcase: ShowcaseItem[] = [
     description:
       'Your smile page and your home page do not have to look the same. With Pro you add as many galleries as you like. Start each one from a ready-made look, change what you want while you see your own cases, and put it on a page.',
     points: [
-      'Thirteen ready-made looks, all editable afterwards',
+      'Fourteen ready-made looks, all editable afterwards',
       'A live preview as on a computer, a tablet and a phone, with Undo',
       'Colours, fonts, corners and your booking link are shared by all galleries',
     ],
@@ -260,7 +260,7 @@ export const featureCards: ShowcaseItem[] = [
 
 /** The setup wizard and ready-to-publish checks are admin screens: shown as a list, not a screenshot. */
 export const setupSteps = {
-  wizard: ['Practice type', 'Starter categories', 'Look (one of thirteen)', 'Gallery page'],
+  wizard: ['Practice type', 'Starter categories', 'Look, with a preview', 'Gallery page'],
   checks: [
     'Main before or after photo missing',
     'Alt text missing',

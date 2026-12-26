@@ -35,7 +35,7 @@ To see what your visitors see now, open **MBA Gallery → Galleries** and choose
 | Filter bar | Drop-down |
 | Area, then treatment | Icon pills |
 | **Looks** | |
-| The six design templates (Clinical, Modern, Luxury, Editorial, Compact, Photo-first) | [Thirteen ready-made looks](/docs/your-galleries/#the-thirteen-looks). A gallery made with a template keeps its settings. |
+| The six design templates (Clinical, Modern, Luxury, Editorial, Compact, Photo-first) | [Fourteen ready-made looks](/docs/your-galleries/#the-ready-made-looks). A gallery made with a template keeps its settings. |
 
 The collections you made are still stored in WordPress, but the gallery no longer shows them. If you want one page for hand-picked cases, make a category for them and [put a gallery on a page](/docs/your-galleries/#put-it-on-a-page) that shows only this category.
 

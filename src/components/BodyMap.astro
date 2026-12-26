@@ -1,5 +1,6 @@
 ---
 // "No medical words needed": the body map with the result of the chosen area.
+import DentalTile from './DentalTile.astro';
 import { drawMap, resultHtml } from '../scripts/body-map';
 ---
 
@@ -14,9 +15,15 @@ import { drawMap, resultHtml } from '../scripts/body-map';
     </div>
     <div class="map" data-map data-figure="face" data-area="skin" set:html={drawMap('face', 'skin')} />
   </div>
+  <div class="container dentists">
+    <DentalTile />
+  </div>
 </section>
 
 <style is:global>
+  .dentists {
+    margin-top: clamp(40px, 5vw, 76px);
+  }
   .point {
     display: grid;
     grid-template-columns: 4fr 7fr;

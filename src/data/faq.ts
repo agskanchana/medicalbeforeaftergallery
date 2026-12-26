@@ -16,7 +16,7 @@ export const faqGroups: { heading: string; items: FaqItem[] }[] = [
       {
         question: 'What’s the difference between the free plugin and Pro?',
         answer:
-          `The free plugin gives you a working gallery: the comparison slider with Slider, Before and After views, side-by-side, hover-reveal or refined cards, doctor cards, four category styles, a category manager, image cropping and a brand colour, for up to 12 cases and 4 categories. ${p.pro.product} removes those limits. You can make <a href="/docs/your-galleries/">several galleries</a>, each with its own design from thirteen ready-made looks, and see your own cases change while you edit. It also adds the large body map, Someone like you, seven layouts, five more category styles with icons, three more case windows, progress timelines, single cases and carousels on other pages, filters and search, watermarks, privacy covers, consent records, and export and backup. The guided <a href="/photo-app/">Photo app</a> for clinic phones is part of Pro. The <a href="/pricing/#compare">comparison table</a> lists everything.`,
+          `The free plugin gives you a working gallery: the comparison slider with Slider, Before and After views, side-by-side, hover-reveal or refined cards, doctor cards, four category styles, a category manager, image cropping and a brand colour, for up to 12 cases and 4 categories. ${p.pro.product} removes those limits. You can make <a href="/docs/your-galleries/">several galleries</a>, each with its own design from fourteen ready-made looks, and see your own cases change while you edit. It also adds the large body map, a map for dentists, Someone like you, seven layouts, five more category styles with icons, three more case windows, progress timelines, single cases and carousels on other pages, filters and search, watermarks, privacy covers, consent records, and export and backup. The guided <a href="/photo-app/">Photo app</a> for clinic phones is part of Pro. The <a href="/pricing/#compare">comparison table</a> lists everything.`,
       },
       {
         question: 'Do I need the free plugin to use Pro?',
@@ -181,7 +181,12 @@ export const faqGroups: { heading: string; items: FaqItem[] }[] = [
       {
         question: 'Which practices is it for?',
         answer:
-          'Any practice that shows before and after results: plastic surgery, dermatology, cosmetic dentistry, medical spas, weight loss, hair restoration and other aesthetic or medical clinics.',
+          'Any practice that shows before and after results: plastic surgery, dermatology, dentistry, medical spas, weight loss, hair restoration and other aesthetic or medical clinics.',
+      },
+      {
+        question: 'Is it good for dentists?',
+        answer:
+          'Yes. The free plugin shows your before and after photos with the comparison slider. Pro has a look made for dental practices, the Dental map: patients tap on implants, root canals, crowns, fillings, gums or aligners and see your cases for them. X-rays can be the before and after pictures of a case, and the Photo app has a photo set for smiles. <a href="/for/dental/">For dental practices</a>.',
       },
       {
         question: 'Something is missing. How do I ask for a feature?',
