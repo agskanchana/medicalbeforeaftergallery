@@ -35,7 +35,7 @@ Then tap **Use photo**. If it does not fit, tap **Retake**.
 ## After the photos
 
 - **Send for review**: someone at the clinic looks at the case in WordPress and publishes it.
-- **Publish**: editors and administrators can publish from the app. They give the case a title for the website and confirm that the patient agreed to the photos being shown there.
+- **Publish**: only if **Publishing from the app** is on in the [settings](/docs/photo-app/#settings). Editors and administrators then give the case a title for the website and confirm that the patient agreed to the photos being shown there.
 
 ## After photos to take
 

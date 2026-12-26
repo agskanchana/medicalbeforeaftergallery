@@ -61,7 +61,7 @@ export const faqGroups: { heading: string; items: FaqItem[] }[] = [
       {
         question: 'Do I have to download the app from an app store?',
         answer:
-          'No. The app comes from your own website. You scan a code in WordPress with the phone and add the app to the Home Screen. After that it opens like any other app. <a href="/docs/photo-app/">How to connect a phone</a>.',
+          'No. The app comes from your own website. You scan a code in WordPress with the phone and add the app to the Home Screen; the app shows you how. After that it opens like any other app. <a href="/docs/photo-app/">How to connect a phone</a>.',
       },
       {
         question: 'Does the Photo app work without internet?',
