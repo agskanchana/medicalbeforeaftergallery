@@ -2,8 +2,8 @@
   "checked": "2026-12-26",
   "export": "demo-site/out",
   "note": "Written by scripts/capture-demo-shots.mjs. A page with ok:false is left off /demo/.",
-  "passed": 83,
-  "total": 83,
+  "passed": 84,
+  "total": 84,
   "pages": {
     "/pro-demos/large-body-map/": {
       "ok": true,
@@ -21,6 +21,11 @@
       "notes": []
     },
     "/pro-demos/dental-map/": {
+      "ok": true,
+      "problems": [],
+      "notes": []
+    },
+    "/pro-demos/dental-map-with-cases/": {
       "ok": true,
       "problems": [],
       "notes": []
