@@ -11,7 +11,7 @@ export const dentalPicture = {
   src: '/images/dental/map.webp',
   width: 1440,
   height: 960,
-  alt: 'The Dental map: a see-through model of both jaws, with the teeth, their roots, the gums and an implant',
+  alt: 'The Dental map: a see-through model of both jaws with the names of the areas around it. Dental implants is chosen, and a before and after photo stands beside it',
 };
 
 export const dentalFigures = [
