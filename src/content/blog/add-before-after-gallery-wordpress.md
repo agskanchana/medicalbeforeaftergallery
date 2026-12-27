@@ -94,5 +94,3 @@ You do not always need a gallery. A slider plugin is the simpler choice when:
 - you do not need the **doctor** or other details with the photos.
 
 A gallery makes sense when you have several cases from more than one treatment, and visitors should find the one that is like theirs.
-
-[BEAF](https://wordpress.org/plugins/beaf-before-and-after-gallery/) is a well-known plugin for sliders. We make MBA Gallery, so read our [comparison of MBA Gallery and BEAF](/compare/beaf/) with that in mind: it says where BEAF is the better choice.
