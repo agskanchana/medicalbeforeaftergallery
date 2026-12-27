@@ -28,6 +28,7 @@ const configured = Boolean(fs.productId && fs.publicKey && planCfg.planId && pla
   data-plan-id={planCfg.planId}
   data-pricing-id={planCfg.pricingId}
   data-billing-cycle={planCfg.billingCycle}
+  data-licenses={planCfg.licenses}
   data-public-key={fs.publicKey}
   data-product-name={fs.productName}
   data-image={fs.image}
@@ -68,7 +69,7 @@ const configured = Boolean(fs.productId && fs.publicKey && planCfg.planId && pla
         event.preventDefault();
         handler.open({
           name: cfg.productName,
-          licenses: 1,
+          licenses: Number(cfg.licenses) || 1,
           pricing_id: cfg.pricingId,
           billing_cycle: cfg.billingCycle,
         });

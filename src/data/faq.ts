@@ -1,6 +1,6 @@
 // FAQ written from the readmes and the plugin code.
 // Answers are plain text or inline HTML; rendered into an accordion and FAQPage JSON-LD.
-import { site, proPriceText } from './site';
+import { site, proPriceText, severalPriceText } from './site';
 
 export interface FaqItem {
   question: string;
@@ -36,7 +36,7 @@ export const faqGroups: { heading: string; items: FaqItem[] }[] = [
       {
         question: 'Is the price for one website or for several?',
         answer:
-          'For one website. On that website you can have as many galleries, cases, staff accounts and phones as you like. If your clinic has several websites, <a href="/contact/">write to us</a> before you buy.',
+          `${proPriceText} is for one website. On that website you can have as many galleries, cases, staff accounts and phones as you like. For agencies, and for practices with several websites, one licence covers more: ${severalPriceText}. All of them have the same features. See <a href="/pricing/#several-websites">prices for several websites</a>.`,
       },
       {
         question: 'How do I cancel, and what happens when my plan ends?',
@@ -236,7 +236,7 @@ export const pricingFaqItems: FaqItem[] = [
   },
   {
     question: 'Is the price for one website?',
-    answer: 'Yes. On that website you can have as many galleries, cases, staff accounts and phones as you like. If you have several websites, <a href="/contact/">write to us</a> before you buy.',
+    answer: `${proPriceText} is for one website, with as many galleries, cases, staff accounts and phones as you like. For agencies and practices with several websites there are <a href="#several-websites">prices for ${p.several.map((s) => s.sites).join(' and ')} websites</a>.`,
   },
   {
     question: 'Monthly or yearly: which should I take?',

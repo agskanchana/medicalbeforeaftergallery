@@ -3,8 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Plans from '../components/Plans.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import Faq from '../components/Faq.astro';
+import FreemiusCheckout from '../components/FreemiusCheckout.astro';
 import { pricingFaqItems } from '../data/faq';
-import { site, proPriceText } from '../data/site';
+import { site, proPriceText, dollars } from '../data/site';
 
 const p = site.pricing;
 
@@ -31,6 +32,16 @@ const jsonLd = {
       availability: 'https://schema.org/InStock',
       url: site.url + '/pricing/',
     },
+    ...p.several.flatMap((s) =>
+      (['monthly', 'annual'] as const).map((cycle) => ({
+        '@type': 'Offer',
+        name: `${p.pro.name}, ${s.sites} websites (${cycle === 'annual' ? 'yearly' : 'monthly'})`,
+        price: String(s[cycle]),
+        priceCurrency: p.currency,
+        availability: 'https://schema.org/InStock',
+        url: site.url + '/pricing/#several-websites',
+      })),
+    ),
   ],
 };
 ---
@@ -56,7 +67,51 @@ const jsonLd = {
     </div>
   </section>
 
-  <section class="section" id="compare">
+  <section class="section" id="several-websites">
+    <div class="container">
+      <h2 class="big-head">For agencies and several websites</h2>
+      <p class="several-lead">
+        You build websites for dentists, surgeons or med spas? Or your practice has more than one website? One licence puts the
+        same {p.pro.name} on all of them.
+      </p>
+      <div class="tiles">
+        {
+          p.several.map((s, i) => (
+            <div class:list={['tile', 'span-6', 'several', i ? 'on-tint2' : 'on-tint']}>
+              <h3>{s.sites} websites</h3>
+              <p class="several-sum">
+                {dollars(s.monthly)} <small>a month</small>
+              </p>
+              <p>
+                or {dollars(s.annual)} a year: {p.pro.annualNote}. That is about ${Math.round(s.monthly / s.sites)} a month for each website.
+              </p>
+              <p class="several-buy">
+                <FreemiusCheckout plan={s.plan} class="btn">
+                  Get Pro for {s.sites} websites
+                </FreemiusCheckout>
+                <FreemiusCheckout plan={s.planAnnual} class="btn btn-line">
+                  Pay {dollars(s.annual)} a year<span class="sr-only"> for {s.sites} websites</span>
+                </FreemiusCheckout>
+              </p>
+            </div>
+          ))
+        }
+        <div class="tile span-12 on-blue">
+          <h3>How it works</h3>
+          <ul class="ticks several-how">
+            <li>Every website has its own galleries, cases, staff accounts and phones.</li>
+            <li>You can use the licence on the websites of your clients.</li>
+            <li>When a website goes, deactivate the licence there and use it on another one.</li>
+            <li>Copies on localhost and on common staging addresses, such as staging.example.com, do not count.</li>
+            <li>{p.guaranteeDays}-day money-back guarantee, as for one website.</li>
+            <li>More than {p.several[p.several.length - 1].sites} websites? <a href="/contact/">Write to us</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-next" id="compare">
     <div class="container">
       <h2>Free or Pro?</h2>
       <ComparisonTable />
@@ -128,6 +183,42 @@ const jsonLd = {
     gap: 12px;
     margin-top: 18px;
   }
+  .several-lead {
+    max-width: 44em;
+    margin: 0 0 clamp(22px, 2.6vw, 36px);
+    font-size: 1.15rem;
+  }
+  .several {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .several-sum {
+    margin: 2px 0 10px;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    line-height: 1;
+    letter-spacing: -0.06em;
+  }
+  .several-sum small {
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .several-buy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .tile .several-how {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 40px;
+  }
+  .several-how a {
+    color: #fff;
+  }
   .cancel {
     display: grid;
     grid-template-columns: 5fr 7fr;
@@ -139,6 +230,7 @@ const jsonLd = {
   }
   @media (max-width: 800px) {
     .prices > .container,
+    .tile .several-how,
     .cancel {
       grid-template-columns: minmax(0, 1fr);
     }

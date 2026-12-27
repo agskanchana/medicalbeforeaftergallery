@@ -26,7 +26,15 @@ Subscriptions renew automatically unless cancelled. **Existing $99 lifetime lice
 
 ### More than one website
 
-Each website needs its own licence. For several websites, [write to us](/contact/) before you buy.
+A licence for one website works on one website. Agencies, and practices with several websites, can take one licence for more of them, with the same features:
+
+| Websites | A month | A year (2 months free) |
+| --- | --- | --- |
+| 1 | $49 | $490 |
+| 5 | $129 | $1,290 |
+| 20 | $299 | $2,990 |
+
+You enter the same license key on each website. Copies on localhost and on common staging addresses, such as staging.example.com, do not count. For more than 20 websites, [write to us](/contact/). The buttons are on the [pricing page](/pricing/#several-websites).
 
 You can move your licence to another website, for example when your address changes: deactivate the licence on the old website under **MBA Gallery → Help & account**, then enter the key on the new one.
 

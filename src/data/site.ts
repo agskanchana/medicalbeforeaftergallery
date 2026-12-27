@@ -40,17 +40,13 @@ export const site = {
     productName: 'Medical Before After Gallery',
     image: 'https://medicalbeforeaftergallery.com/100-100.jpg',
     plans: {
-      // One paid plan: the same plan and pricing id for both billing cycles.
-      proMonthly: {
-        planId: '90097',
-        pricingId: '141915',
-        billingCycle: 'monthly',
-      },
-      proAnnual: {
-        planId: '90097',
-        pricingId: '141915',
-        billingCycle: 'annual',
-      },
+      // One paid plan. The pricing id belongs to the number of websites, the same one for both billing cycles.
+      proMonthly: { planId: '90097', pricingId: '141915', billingCycle: 'monthly', licenses: 1 },
+      proAnnual: { planId: '90097', pricingId: '141915', billingCycle: 'annual', licenses: 1 },
+      five: { planId: '90097', pricingId: '143321', billingCycle: 'monthly', licenses: 5 },
+      fiveAnnual: { planId: '90097', pricingId: '143321', billingCycle: 'annual', licenses: 5 },
+      twenty: { planId: '90097', pricingId: '143322', billingCycle: 'monthly', licenses: 20 },
+      twentyAnnual: { planId: '90097', pricingId: '143322', billingCycle: 'annual', licenses: 20 },
     },
   },
 
@@ -74,6 +70,11 @@ export const site = {
       annual: 490,
       annualNote: '2 months free',
     },
+    // The same plan for several websites: agencies, and practices with more than one.
+    several: [
+      { sites: 5, monthly: 129, annual: 1290, plan: 'five', planAnnual: 'fiveAnnual' },
+      { sites: 20, monthly: 299, annual: 2990, plan: 'twenty', planAnnual: 'twentyAnnual' },
+    ],
   },
 
   currency: 'USD',
@@ -96,13 +97,19 @@ export const ratingText = `Rated ${site.wpOrg.rating} on WordPress.org by ${site
 /** The Pro price in words, for sentences: "$49 a month, or $490 a year (2 months free)". */
 export const proPriceText = `$${site.pricing.pro.monthly} a month, or $${site.pricing.pro.annual} a year (${site.pricing.pro.annualNote})`;
 
+/** 1290 -> "$1,290" */
+export const dollars = (n: number) => `$${n.toLocaleString('en-US')}`;
+/** The prices for several websites in words, for sentences. */
+export const severalPriceText = site.pricing.several.map((s) => `${dollars(s.monthly)} a month or ${dollars(s.annual)} a year for ${s.sites} websites`).join(', and ');
+
 export type Site = typeof site;
 export type FreemiusPlanKey = keyof typeof site.freemius.plans;
 
 /** The address of the checkout itself: the buy buttons lead there when the Freemius window cannot open. */
 export const checkoutUrl = (plan: FreemiusPlanKey): string => {
   const { productId, plans } = site.freemius;
-  return `https://checkout.freemius.com/product/${productId}/plan/${plans[plan].planId}/?billing_cycle=${plans[plan].billingCycle}`;
+  const { planId, billingCycle, licenses } = plans[plan];
+  return `https://checkout.freemius.com/product/${productId}/plan/${planId}/${licenses > 1 ? `licenses/${licenses}/` : ''}?billing_cycle=${billingCycle}`;
 };
 
 export function getMissingFreemiusFields(): string[] {
