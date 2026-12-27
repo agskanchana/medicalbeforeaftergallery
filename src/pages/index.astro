@@ -15,11 +15,11 @@ import { liveDemos } from '../utils/demos';
 
 const p = site.pricing;
 
-const homeTitle = 'Medical Before After Gallery (MBA Gallery) — before and after galleries for clinics';
+const homeTitle = 'Medical Before After Gallery: WordPress plugin for before and after photos';
 const homeDescription =
   'Medical Before After Gallery (MBA Gallery) is a WordPress plugin for before and after photo galleries in clinics: free on WordPress.org, with MBA Gallery Pro adding several galleries with their own design, a body map, privacy covers, consent records, backup and a guided Photo app.';
 
-// Software + rating, the same rating as in the line under the film.
+// The software. No rating here: the reviews are on WordPress.org, and Google does not want ratings taken over from other websites.
 const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -53,14 +53,6 @@ const softwareJsonLd = {
       url: site.url + '/pricing/',
     },
   ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: site.wpOrg.rating,
-    ratingCount: site.wpOrg.ratingCount,
-    reviewCount: site.wpOrg.ratingCount,
-    bestRating: '5',
-    worstRating: '1',
-  },
 };
 
 // The film (src/data/film.ts).
@@ -87,7 +79,7 @@ const lookPictures = [
   <section class="hero block on-blue">
     <div class="container">
       <div class="top">
-        <h1>Before and after, beautifully shown</h1>
+        <h1>Before and after gallery for medical and dental websites</h1>
         <div>
           <p class="lead">
             Medical Before After Gallery puts your before and after photos on your WordPress website. Beautiful for patients, easy for
