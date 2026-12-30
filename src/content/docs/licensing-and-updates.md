@@ -22,7 +22,7 @@ The 12-case / 4-category limits are removed and the Pro screens appear.
 - **Free** ($0): on WordPress.org, up to 12 cases and 4 categories.
 - **Pro + Photo app** ($49 a month, or $490 a year with 2 months free): unlimited cases and categories, several galleries with their own design, every layout and case window, blocks and widgets, photo protection, consent records, export and backup, the guided [Photo app](/photo-app/) for clinic phones, updates and support. The price is for one website.
 
-Subscriptions renew automatically unless cancelled. **Existing $99 lifetime licence holders** keep everything they paid for, including the Photo app and updates.
+Subscriptions renew automatically unless cancelled. **People with the earlier lifetime licence** keep everything they paid for, including the Photo app and updates.
 
 ### More than one website
 

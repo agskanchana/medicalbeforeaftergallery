@@ -17,7 +17,7 @@ export async function GET() {
 
   const text = `# ${site.legalName} (${site.name})
 
-> A WordPress plugin for before and after photo galleries in clinics: plastic surgery, dermatology, dental, hair restoration, med spa and weight loss practices. Free on WordPress.org; ${p.pro.product} has one plan, ${p.pro.name}: ${proPriceText} for one website. For agencies and practices with several websites: ${severalPriceText}. It has a ${p.guaranteeDays}-day money-back guarantee. People who bought the $${p.legacyLifetimePrice} lifetime licence keep everything, including the Photo app.
+> A WordPress plugin for before and after photo galleries in clinics: plastic surgery, dermatology, dental, hair restoration, med spa and weight loss practices. Free on WordPress.org; ${p.pro.product} has one plan, ${p.pro.name}: ${proPriceText} for one website. For agencies and practices with several websites: ${severalPriceText}. It has a ${p.guaranteeDays}-day money-back guarantee. People who bought the earlier lifetime licence keep everything, including the Photo app.
 
 Current versions: free ${site.freeVersion}, Pro ${site.proVersion}. Needs WordPress 5.0+ and PHP 7.4+ (HTTPS required for the Photo app). Rated ${site.wpOrg.rating} on WordPress.org (${site.wpOrg.ratingCount} reviews).
 

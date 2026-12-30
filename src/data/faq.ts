@@ -26,7 +26,7 @@ export const faqGroups: { heading: string; items: FaqItem[] }[] = [
       {
         question: 'How much does Pro cost?',
         answer:
-          `The free plugin is $0 on WordPress.org. ${p.pro.product} has one plan, <strong>${p.pro.name}</strong>: ${proPriceText}. Every feature and the Photo app are included, with a ${p.guaranteeDays}-day money-back guarantee. People who bought the $${p.legacyLifetimePrice} lifetime licence keep everything, including the Photo app and updates.`,
+          `The free plugin is $0 on WordPress.org. ${p.pro.product} has one plan, <strong>${p.pro.name}</strong>: ${proPriceText}. Every feature and the Photo app are included, with a ${p.guaranteeDays}-day money-back guarantee. People who bought the earlier lifetime licence keep everything, including the Photo app and updates.`,
       },
       {
         question: 'Monthly or yearly: which should I take?',
@@ -247,7 +247,7 @@ export const pricingFaqItems: FaqItem[] = [
     answer: 'No. <a href="/photo-app/">MBA Capture</a> is part of Pro, for the phones and tablets of your clinic.',
   },
   {
-    question: `I bought Pro for $${p.legacyLifetimePrice}. What changes for me?`,
+    question: 'I bought the earlier lifetime licence. What changes for me?',
     answer: 'Nothing. You keep everything, including the Photo app and updates.',
   },
   {
