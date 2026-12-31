@@ -96,3 +96,5 @@ You do not always need a gallery. A slider plugin is the simpler choice when:
 A gallery makes sense when you have several cases from more than one treatment, and visitors should find the one that is like theirs.
 
 More about this: [Before after slider or case gallery: what does a practice need?](/compare/slider-or-gallery/)
+
+BEAF is a well-known plugin for sliders. We make MBA Gallery, and we compared the two: [MBA Gallery or BEAF: which one for a practice website?](/compare/beaf/)
