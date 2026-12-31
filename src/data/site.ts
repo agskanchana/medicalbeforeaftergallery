@@ -83,7 +83,7 @@ export const site = {
   // Social profiles. Empty until the owner has them; filled ones appear in the footer and in
   // the Organization structured data (sameAs).
   social: {
-    facebook: '',
+    facebook: 'https://www.facebook.com/profile.php?id=61597994227401',
     twitter: '',
     instagram: 'https://www.instagram.com/medicalbeforeaftergallery/',
     linkedin: 'https://www.linkedin.com/company/medical-before-after-gallery/',
