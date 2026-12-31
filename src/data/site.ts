@@ -21,7 +21,7 @@ export const site = {
   // WordPress.org figures as shown on wordpress.org — update them by hand, never round up.
   wpOrg: {
     rating: '5.0',
-    ratingCount: 6,
+    ratingCount: 7,
     activeInstalls: '40+',
   },
 
