@@ -8,6 +8,7 @@ import type { DocEntry } from '../utils/docs';
 
 interface Props {
   title: string;
+  seoTitle?: string;
   description?: string;
   group?: string;
   /** Which plugin this page is about. */
@@ -17,7 +18,7 @@ interface Props {
   next?: DocEntry | null;
 }
 
-const { title, description, group, plan, headings = [], prev, next } = Astro.props;
+const { title, seoTitle, description, group, plan, headings = [], prev, next } = Astro.props;
 const planLabels = {
   free: { badge: 'Free', text: 'In the free plugin, and with Pro' },
   pro: { badge: 'Pro', text: 'Needs MBA Gallery Pro' },
@@ -27,7 +28,7 @@ const planLabel = plan && planLabels[plan];
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={seoTitle ?? title} description={description}>
   <header class="text-head block on-tint">
     <div class="container">
       <nav class="crumbs" aria-label="Breadcrumb">

@@ -32,6 +32,7 @@ export const footerNav: { heading: string; id?: string; links: NavLink[] }[] = [
     heading: 'For your practice',
     links: [
       { label: 'Dental', href: '/for/dental/' },
+      { label: 'Orthodontics', href: '/for/orthodontics/' },
       { label: 'Plastic surgery', href: '/for/plastic-surgery/' },
       { label: 'Dermatology', href: '/for/dermatology/' },
       { label: 'Hair restoration', href: '/for/hair-restoration/' },

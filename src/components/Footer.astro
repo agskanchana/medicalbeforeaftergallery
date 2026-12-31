@@ -6,11 +6,13 @@ import Icon from './Icon.astro';
 
 const year = new Date().getFullYear();
 const socials = [
-  { label: 'Facebook', href: site.social.facebook },
+  { label: 'Facebook', href: site.social.facebook, icon: 'facebook' },
+  { label: 'Instagram', href: site.social.instagram, icon: 'instagram' },
+  { label: 'LinkedIn', href: site.social.linkedin, icon: 'linkedin' },
+  { label: 'YouTube', href: site.social.youtube, icon: 'youtube' },
   { label: 'X', href: site.social.twitter },
-  { label: 'Instagram', href: site.social.instagram },
-  { label: 'LinkedIn', href: site.social.linkedin },
-  { label: 'YouTube', href: site.social.youtube },
+  { label: 'Bluesky', href: site.social.bluesky, icon: 'bluesky' },
+  { label: 'Mastodon', href: site.social.mastodon, icon: 'mastodon' },
 ].filter((s) => s.href);
 ---
 
@@ -28,7 +30,7 @@ const socials = [
         {
           socials.map((s) => (
             <a class="go" href={s.href} target="_blank" rel="noopener noreferrer">
-              {s.label === 'YouTube' && <Icon name="youtube" />}
+              {s.icon && <Icon name={s.icon} />}
               {s.label}
             </a>
           ))

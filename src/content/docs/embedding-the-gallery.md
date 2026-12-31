@@ -1,5 +1,6 @@
 ---
 title: Put the gallery on a page
+seoTitle: How to add a before and after gallery to a WordPress page
 description: Add the gallery with a block, an Elementor widget or the shortcode [medbeafgallery].
 group: Start here
 groupOrder: 1

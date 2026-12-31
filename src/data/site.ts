@@ -85,9 +85,11 @@ export const site = {
   social: {
     facebook: '',
     twitter: '',
-    instagram: '',
-    linkedin: '',
+    instagram: 'https://www.instagram.com/medicalbeforeaftergallery/',
+    linkedin: 'https://www.linkedin.com/company/medical-before-after-gallery/',
     youtube: 'https://www.youtube.com/@mba_gallery',
+    bluesky: 'https://bsky.app/profile/mba-gallery.bsky.social',
+    mastodon: 'https://mastodon.social/@mba_gallery',
   },
 } as const;
 

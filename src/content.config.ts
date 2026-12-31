@@ -22,6 +22,8 @@ const docs = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/docs' }),
   schema: z.object({
     title: z.string(),
+    // The <title> for search engines, when it should say more than the heading and the menu.
+    seoTitle: z.string().optional(),
     description: z.string().optional(),
     group: z.string().default('General'),
     order: z.number().default(999),

@@ -2,6 +2,7 @@
 // Specialty pages: /for/dental/, /for/plastic-surgery/ … (content in src/data/specialties.ts).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DentalMap from '../../components/DentalMap.astro';
+import Faq from '../../components/Faq.astro';
 import Pair from '../../components/Pair.astro';
 import { specialties, type Specialty } from '../../data/specialties';
 import { demos, demoSlug } from '../../data/demos';
@@ -23,6 +24,10 @@ const demoCards = specialty.demos
     return d && url ? { ...d, url, image: `/images/demos/${demoSlug(d.picture ?? p)}.webp` } : null;
   })
   .filter((d): d is NonNullable<typeof d> => d !== null);
+
+// Who chooses “Dental” in the setup wizard gets the Dental map there, orthodontists too.
+const dentalSetup = specialty.wizard.practice === 'Dental';
+const { categories, questions, picture } = specialty;
 
 const others = specialties.filter((s) => s.slug !== specialty.slug);
 const pageUrl = `${site.url}/for/${specialty.slug}/`;
@@ -107,6 +112,47 @@ const jsonLd = {
     </div>
   </section>
 
+  {
+    categories && (
+      <section class="section section-next" aria-labelledby="categories-title">
+        <div class:list={['container', { copy: picture }]}>
+          <div>
+            <h2 id="categories-title">Categories to copy</h2>
+            <p class="lead">{categories.intro}</p>
+            {categories.groups.map((g) => (
+              <div class="group">
+                <h3>{g.name}</h3>
+                <ul class="pills is-names">
+                  {g.list.map((c) => <li>{c}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+          {picture && (
+            <figure class="pair">
+              <div>
+                <img src={`/images/cases/${picture.before}.webp`} alt={`Before: ${picture.alt}`} width={picture.width} height={picture.height} loading="lazy" decoding="async" />
+                <img src={`/images/cases/${picture.after}.webp`} alt={`After: ${picture.alt}`} width={picture.width} height={picture.height} loading="lazy" decoding="async" />
+              </div>
+              <figcaption>{picture.caption}</figcaption>
+            </figure>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    questions && (
+      <section class="section section-next" aria-labelledby="questions-title">
+        <div class="container split">
+          <h2 id="questions-title">Questions and answers</h2>
+          <Faq items={questions} open />
+        </div>
+      </section>
+    )
+  }
+
   <section class="section section-next" aria-labelledby="setup-title">
     <div class="container">
       <h2 class="big-head" id="setup-title">Set up for {specialty.name}</h2>
@@ -125,7 +171,7 @@ const jsonLd = {
         <div class="tile span-5 on-sky look">
           <h3>2. Your look</h3>
           {
-            specialty.dental ? (
+            dentalSetup ? (
               <>
                 <p>
                   The <a href={dentalDocs}>Dental map</a> stands first, with a star. You can also take another look, for example the Clean grid. Then choose the page.
@@ -149,7 +195,7 @@ const jsonLd = {
               Pro has 92 <a href="/docs/category-styles-and-icons/">category icons</a>, or upload your own. These fit your practice.
             </p>
             <p>
-              <a href={specialty.dental ? dentalDocs : '/docs/find-by-area-and-help-me-choose/'}>{specialty.dental ? 'Dental map' : 'Body map'}</a>
+              <a href={dentalSetup ? dentalDocs : '/docs/find-by-area-and-help-me-choose/'}>{dentalSetup ? 'Dental map' : 'Body map'}</a>
               (Pro): {specialty.areas}
             </p>
           </div>
@@ -262,6 +308,32 @@ const jsonLd = {
     text-underline-offset: 4px;
   }
 
+  .copy {
+    display: grid;
+    grid-template-columns: 7fr 6fr;
+    gap: 34px 7%;
+    align-items: center;
+  }
+  .copy .pair img {
+    aspect-ratio: 4 / 5;
+  }
+  .copy .pair figcaption {
+    display: block;
+    color: var(--text-light);
+  }
+  .group {
+    margin-top: 28px;
+  }
+  .group .pills {
+    margin-top: 14px;
+  }
+  .group .pills > li {
+    background: var(--primary-50);
+  }
+  #categories-title + .lead {
+    margin-top: 16px;
+  }
+
   .tile .pills {
     margin-top: 24px;
   }
@@ -349,6 +421,7 @@ const jsonLd = {
   }
   @media (max-width: 800px) {
     .points,
+    .copy,
     .icons {
       grid-template-columns: minmax(0, 1fr);
     }

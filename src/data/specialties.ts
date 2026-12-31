@@ -5,6 +5,8 @@
 // and the readmes. Demo links are paths from src/data/demos.ts; a link is only shown while
 // that demo page passes its check (src/utils/demos.ts).
 
+import type { FaqItem } from './faq';
+
 export interface SpecialtyPoint {
   title: string;
   text: string;
@@ -30,6 +32,12 @@ export interface Specialty {
   /** This practice has a map of its own (Pro's Dental map): its part stands first on the page, src/components/DentalMap.astro. */
   dental?: true;
   points: SpecialtyPoint[];
+  /** Names of categories to copy, in groups. */
+  categories?: { intro: string; groups: { name: string; list: string[] }[] };
+  /** Real questions of this kind of practice. The answers may hold inline HTML. */
+  questions?: FaqItem[];
+  /** A second pair of a sample case, beside the categories: its file names in public/images/cases/. */
+  picture?: { before: string; after: string; width: number; height: number; alt: string; caption: string };
   /** Demo paths, in order of relevance. */
   demos: string[];
 }
@@ -65,6 +73,55 @@ export const specialties: Specialty[] = [
     demos: ['/pro-demos/dental-map/', '/pro-demos/card-stacked/', '/pro-demos/icon-chips/', '/pro-demos/category-carousel/', '/pro-demos/single-case-embed/', '/free/'],
   },
   {
+    slug: 'orthodontics',
+    name: 'orthodontic practices',
+    example: 'aligners',
+    title: 'Before and after gallery for orthodontists',
+    description:
+      'A before and after gallery for orthodontists on WordPress: braces and aligner cases sorted by crowding, gaps, overbite and underbite, with dated progress photos. Free plugin with a Pro add-on.',
+    lead: 'Orthodontists can show braces and aligner cases as before and after photos on a WordPress website, sorted by problem: crowding, gaps, overbite, underbite.',
+    // The wizard has no type of its own for orthodontists: they choose Dental.
+    wizard: {
+      practice: 'Dental',
+      categories: ['Smile makeovers', 'Dental implants', 'Veneers', 'Teeth whitening', 'Orthodontics', 'Crowns & bridges', 'Root canals', 'Gum treatments'],
+    },
+    icons: ['Braces', 'Clear aligners', 'Retainers', 'Teeth', 'Smile', 'Children’s dentistry', 'Jaw and TMJ', 'X-ray', 'Check-up'],
+    areas: '“Crowding”, “Gaps”, “Overbite”, “Underbite” and “Crossbite” go to “Braces & aligners” by their names. Or you link them yourself.',
+    points: [
+      { title: 'Comparison slider', text: 'Visitors drag the line between the first and the last photo, or switch to Before or After.', tier: 'free', docs: '/docs/comparison-and-labels/' },
+      { title: 'Doctor cards', text: 'Name the orthodontist who treated each case, with photo, credentials and location.', tier: 'free', docs: '/docs/doctors/' },
+      { title: 'Progress timeline', text: 'Dated photos from the check-ups, up to 12 between before and after.', tier: 'pro', docs: '/docs/case-windows/#progress-timeline' },
+      { title: 'Several views per case', text: 'Front, left, right, upper and lower teeth: each a before/after pair with its own label.', tier: 'pro', docs: '/docs/creating-a-case/' },
+      { title: 'Filters of your own', text: 'For example “Treated with”: metal braces, ceramic braces, clear aligners.', tier: 'pro', docs: '/docs/case-filters/' },
+      { title: 'Dental map', text: 'Visitors tap “Braces & aligners” on a picture of the teeth and see your cases.', tier: 'pro', docs: '/docs/set-up-the-dental-map/' },
+    ],
+    categories: {
+      intro: 'Sort by problem, so that visitors find teeth like their own. Braces or aligners can be a filter (Pro). Copy the names you need.',
+      groups: [
+        { name: 'Four to start with, also in the free plugin', list: ['Crowding', 'Gaps', 'Overbite', 'Underbite'] },
+        { name: 'More, with Pro', list: ['Crossbite', 'Open bite', 'Protruding teeth', 'Impacted teeth', 'Braces with jaw surgery'] },
+      ],
+    },
+    questions: [
+      {
+        question: 'Which photos belong to a braces or aligner case?',
+        answer:
+          'Five views of the teeth: the front with the teeth together, the left side, the right side, and the upper and the lower teeth from the biting side. The <a href="https://americanboardortho.com/orthodontists/become-certified/clinical-exam/mail-in-cre-submission-procedure/case-record-preparation/photograph-requirements/">American Board of Orthodontics</a> asks for the same five in its case records. For your website, one pair is enough to start: the front view with the lips held back. With Pro, one case can hold all five.',
+      },
+      {
+        question: 'How do I show a treatment that takes two years?',
+        answer:
+          'Show the way, not only the first and the last photo. Take a photo at the check-ups, always from the same place, and note the date. With Pro, these photos stand on a <a href="/docs/case-windows/#progress-timeline">progress timeline</a>, and visitors step from before to after. In the free plugin a case has one before and one after photo. Then put the time into the title, for example “Crowding, 14 months with aligners”.',
+      },
+      {
+        question: 'May I show photos of children and teenagers?',
+        answer:
+          'Only with a signed consent for your website. For a patient under age this is usually signed by a parent or guardian. Ask your adviser which rules apply where you work, and ask the young patient too. Often a photo of the teeth is enough, without the face. With Pro, you note the <a href="/docs/patient-consent/">consent</a> with each case and can give it an end date, for example the 18th birthday. After this day the case comes off the website by itself.',
+      },
+    ],
+    demos: ['/pro-demos/progress-stages/', '/pro-demos/custom-case-filters/', '/pro-demos/dental-map-with-cases/', '/pro-demos/category-carousel/', '/pro-demos/single-case-embed/', '/free/'],
+  },
+  {
     slug: 'plastic-surgery',
     name: 'plastic surgery practices',
     example: 'body-contouring',
@@ -82,6 +139,41 @@ export const specialties: Specialty[] = [
       { title: 'Start with a doctor', text: 'Visitors pick a surgeon and see that surgeon’s treatments and results.', tier: 'pro', docs: '/docs/ways-to-find-cases/' },
       { title: 'Comparison desk', text: 'Before and after side by side with a linked magnifier for fine detail.', tier: 'pro', docs: '/docs/case-windows/' },
       { title: 'Privacy covers and watermarks', text: 'Cover eyes, faces or tattoos, and put your practice’s name or logo on every gallery photo. The originals stay untouched.', tier: 'pro', docs: '/docs/privacy-covers/' },
+    ],
+    categories: {
+      intro: 'Use the words your patients use. Copy the names you need.',
+      groups: [
+        { name: 'Four to start with, also in the free plugin', list: ['Face', 'Nose', 'Breast', 'Body contouring'] },
+        {
+          name: 'By procedure, with Pro',
+          list: ['Facelift', 'Neck lift', 'Eyelid surgery', 'Nose surgery', 'Ear surgery', 'Chin surgery', 'Breast augmentation', 'Breast lift', 'Breast reduction', 'Breast reconstruction', 'Tummy tuck', 'Liposuction', 'Arm lift', 'Thigh lift'],
+        },
+      ],
+    },
+    picture: {
+      before: 'body-contouring-angle-before',
+      after: 'body-contouring-angle-after',
+      width: 448,
+      height: 560,
+      alt: 'body contouring from the front',
+      caption: 'The case from the top of this page, now from the front. With Pro, one case can hold both views. Sample photos, made with AI.',
+    },
+    questions: [
+      {
+        question: 'Which angles belong to a nose case?',
+        answer:
+          'At least four: the front, both profiles, and the view from below. Take the after photos from the same places and from the same distance. A phone held too close makes the nose look larger, so stand about 1.5 metres (5 feet) away. Our <a href="/blog/perfect-before-and-after-photos/">photo guide</a> shows how. With Pro, one case holds all these pairs, each with a label such as “Side view”.',
+      },
+      {
+        question: 'How do I cover a face?',
+        answer:
+          'With Pro, open the case and choose <strong>Cover for privacy</strong> under the photo. Take the suggested cover for the eyes or the face, or draw an area yourself: a bar or a blur. Visitors see a copy with the cover, and your original photo is not changed. Look at each photo before you publish it. A cover over the eyes alone may not be enough to make a person unrecognisable. <a href="/docs/privacy-covers/">How privacy covers work</a>.',
+      },
+      {
+        question: 'How do visitors see a warning before sensitive photos?',
+        answer:
+          'With Pro, turn on <strong>Cover sensitive photos</strong> under <strong>MBA Gallery → Patient privacy</strong>. Each photo is then blurred and has its own Show button. Or you choose a notice that covers the whole page until the visitor agrees. You can write the heading and the message yourself. <a href="/docs/consent-and-protection/">All settings of the notice</a>.',
+      },
     ],
     demos: ['/pro-demos/body-map-embed/', '/pro-demos/card-extras/', '/pro-demos/sensitive-photos-notice/', '/pro-demos/doctor-portfolios/', '/pro-demos/window-comparison-desk/', '/pro-demos/automatic-watermarks/'],
   },

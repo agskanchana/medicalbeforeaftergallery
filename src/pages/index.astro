@@ -79,8 +79,13 @@ const lookPictures = [
   <section class="hero block on-blue">
     <div class="container">
       <div class="top">
-        <h1>Before and after gallery for medical and dental websites</h1>
-        <div>
+        <div class="name">
+          <h1>Before and after gallery for medical and dental websites</h1>
+          <p>
+            A WordPress plugin for dentists, plastic surgeons, dermatologists, med spas, hair and weight loss practices. Free on WordPress.org.
+          </p>
+        </div>
+        <div class="more">
           <p class="lead">
             Medical Before After Gallery puts your before and after photos on your WordPress website. Beautiful for patients, easy for
             your team.
@@ -242,6 +247,11 @@ const lookPictures = [
   .top h1 {
     line-height: 1.02;
   }
+  .name p {
+    max-width: 40em;
+    margin-top: 16px;
+    font-weight: 500;
+  }
   .top .lead {
     margin-bottom: 20px;
   }
@@ -371,7 +381,7 @@ const lookPictures = [
     .top {
       grid-template-columns: minmax(0, 1fr);
     }
-    .top > div {
+    .top > .more {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 16px 32px;
@@ -395,12 +405,12 @@ const lookPictures = [
       gap: 14px;
       margin-bottom: 18px;
     }
-    .top > div,
+    .top > .more,
     .step-page,
     .app > .container {
       grid-template-columns: minmax(0, 1fr);
     }
-    .top > div {
+    .top > .more {
       gap: 18px;
     }
     .top .btn {
