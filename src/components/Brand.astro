@@ -3,7 +3,8 @@ import { site } from '../data/site';
 ---
 
 <a href="/" class="brand" aria-label={`${site.name} home`}>
-  <img src="/images/logo-120.webp" width="40" height="40" alt="" />
+  <img class="on-white" src="/images/logo-mark.svg" width="29" height="44" alt="" />
+  <img class="on-dark" src="/images/logo-mark-on-dark.svg" width="29" height="44" alt="" loading="lazy" />
   <span class="brand-name">MBA<span>Gallery</span></span>
 </a>
 
@@ -21,8 +22,17 @@ import { site } from '../data/site';
     color: var(--ink);
   }
   .brand img {
-    width: 40px;
-    height: 40px;
+    width: 29px;
+    height: 44px;
+  }
+  .brand .on-dark {
+    display: none;
+  }
+  :global(.on-ink) .brand .on-white {
+    display: none;
+  }
+  :global(.on-ink) .brand .on-dark {
+    display: block;
   }
   .brand-name span {
     color: var(--primary);
@@ -35,8 +45,8 @@ import { site } from '../data/site';
   }
   @media (max-width: 800px) {
     .brand img {
-      width: 36px;
-      height: 36px;
+      width: 26px;
+      height: 40px;
     }
   }
 </style>

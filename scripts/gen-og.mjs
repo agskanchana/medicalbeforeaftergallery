@@ -2,6 +2,7 @@
 // Run: node scripts/gen-og.mjs
 import sharp from 'sharp';
 import { mkdirSync } from 'node:fs';
+import { mark } from './logo.mjs';
 
 const W = 1200;
 const H = 630;
@@ -14,10 +15,6 @@ const svg = `
       <stop offset="0.55" stop-color="#2670e8"/>
       <stop offset="1" stop-color="#5b6cf6"/>
     </linearGradient>
-    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#dbe8ff"/>
-    </linearGradient>
   </defs>
 
   <rect width="${W}" height="${H}" fill="url(#bg)"/>
@@ -25,13 +22,9 @@ const svg = `
   <circle cx="120" cy="560" r="200" fill="#ffffff" opacity="0.07"/>
 
   <!-- logo mark -->
-  <g transform="translate(90,86)">
-    <rect width="92" height="92" rx="24" fill="url(#mark)"/>
-    <rect x="22" y="22" width="40" height="48" rx="8" fill="#2670e8" opacity="0.55"/>
-    <rect x="34" y="30" width="40" height="48" rx="8" fill="#2670e8"/>
-  </g>
+  <g transform="translate(90,62) scale(0.148) translate(-195,-40)">${mark('blue')}</g>
 
-  <text x="210" y="150" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#ffffff">MBA Gallery</text>
+  <text x="204" y="150" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#ffffff">MBA Gallery</text>
 
   <text x="90" y="330" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Before &amp; after galleries</text>
   <text x="90" y="408" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#dbe8ff">for medical practices</text>
